@@ -980,3 +980,16 @@ a.area-chip:hover { background: var(--sky-100); border-color: var(--sky-500); }
 .home-areas h3 a:hover { color: var(--sky-700); }
 @media (max-width: 760px) { .home-areas { grid-template-columns: minmax(0, 1fr); } }
 .area-more { margin-top: 18px; }
+/* 문의 접수(DB) 폼 — 동의 문구, 오류·완료 안내, 자동 등록 방지 칸 */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.chk.agree { display: flex; align-items: flex-start; font-weight: 400; font-size: .82rem; line-height: 1.55; color: var(--ink-600); min-height: 0; margin: 4px 0 12px; }
+.chk.agree input { flex: 0 0 auto; margin-top: 2px; }
+.chk.agree b { color: var(--ink-900); }
+.chk.agree a { color: var(--sky-700); text-decoration: underline; }
+.lead-msg { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: #FFF4E5; color: #8A4B00; font-size: .9rem; font-weight: 600; }
+.mq-alt { margin: 12px 0 0; font-size: .88rem; color: var(--ink-500); text-align: center; }
+.mq-alt a { color: var(--sky-700); font-weight: 700; }
+.btn-link { background: none; border: 0; padding: 0; font: inherit; color: var(--sky-700); text-decoration: underline; cursor: pointer; }
+.mq-ok, .lead-done { margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: #E8F6EE; color: #11603A; font-weight: 700; line-height: 1.6; }
+.lead-form { margin-top: 8px; }
+.lead-form .f { margin-bottom: 10px; }

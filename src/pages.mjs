@@ -317,7 +317,7 @@ export function business(u, posts) {
         <h2 id="contract">계약은 어떻게 하나요?</h2>
         <p>${BUSINESS.contract}</p>
         <div class="acct acct-inline"><span>${SITE.bank.name}</span><strong>${SITE.bank.no}</strong><span>예금주 ${SITE.bank.holder}</span><button class="btn btn-line btn-sm" type="button" data-copy="${SITE.bank.no}" data-copy-msg="계좌번호를 복사했습니다">${ico('copy')}계좌 복사</button></div>
-        <p><button class="btn btn-dark" type="button" data-open="drawerBiz">월 정산 조건 한눈에 보기${ico('arrow')}</button></p>
+        <p><button class="btn btn-dark" type="button" data-open="drawerBiz">월 정산 조건 보기·상담 신청${ico('arrow')}</button></p>
       </div>
       <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#who">이용 대상</a><a href="#what">포함 서비스</a><a href="#benefit">장점</a><a href="#contract">계약 방법</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>`,
@@ -384,8 +384,21 @@ export function privacyBody(u, raw) {
     const start = text.indexOf(h, pos); const next = i < H.length - 1 ? text.indexOf(H[i + 1], start + h.length) : text.length;
     pos = next; return { h, body: text.slice(start + h.length, next).trim() };
   });
-  return legalWrap(u, '개인정보처리방침', 'privacy/', `<p>${esc(intro)}</p><nav class="legal-toc"><ol>${secs.map((s, i) => `<li><a href="#p${i + 1}">${esc(s.h.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ol></nav>
+  return legalWrap(u, '개인정보처리방침', 'privacy/', `<p>${esc(intro)}</p><nav class="legal-toc"><ol>${secs.map((s, i) => `<li><a href="#p${i + 1}">${esc(s.h.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}<li><a href="#p10">홈페이지 문의 접수와 방문 통계</a></li></ol></nav>
     ${secs.map((s, i) => `<h2 id="p${i + 1}">${esc(s.h)}</h2>${paras(s.body.replace(/\s-(?=[가-힣])/g, '\n- ').replace(/ ([가-다])\. /g, '\n$1. ')).replace(/\n/g, '<br>')}`).join('')}
+
+    <h2 id="p10">10. 홈페이지 문의 접수와 방문 통계(퀵서비스다.kr)</h2>
+    <p>홈페이지의 요금 문의·기업 월 정산 상담 신청 양식으로 남긴 정보는 아래와 같이 처리합니다.</p>
+    <ul>
+      <li><b>수집 항목</b> — 요금 문의: [필수] 연락처, 출발지·도착지(동 이름) / [선택] 이름, 보낼 물건·대략 무게·보낼 시간·왕복 여부, 메모. 기업 월 정산 상담: [필수] 회사명, 연락처 / [선택] 담당자 이름, 한 달 예상 이용 금액, 문의 내용.</li>
+      <li><b>함께 기록되는 정보</b> — 접수한 페이지 주소, 같은 방문의 유입 경로(검색·직접 방문 등), 반복 접수를 막기 위한 접속 정보의 요약값(IP 주소 원문은 저장하지 않습니다).</li>
+      <li><b>이용 목적</b> — 요금 안내, 배차 상담, 기업 신용 거래(월 정산) 상담 연락. 이 밖의 목적으로 쓰지 않습니다.</li>
+      <li><b>보유 기간</b> — 접수일로부터 1년이 지나면 지웁니다. 이용자가 삭제를 요청하면 지체 없이 지웁니다.</li>
+      <li><b>보관 위치(국외 이전)</b> — 홈페이지 서버를 운영하는 Railway Corp.(미국)의 클라우드 서버에 접수할 때 전송되어 보관됩니다. 새 문의 알림을 켠 경우 접수 내용이 알림 메신저로 함께 전달됩니다.</li>
+      <li><b>동의를 거부할 권리</b> — 동의하지 않을 수 있으며, 이 경우 전화(${SITE.phone})나 카카오톡 채널로 문의하실 수 있습니다.</li>
+      <li><b>방문 통계</b> — 홈페이지는 쿠키 없이 브라우저 탭마다 임시 번호를 만들어 유입 경로, 본 페이지, 문의 버튼 클릭만 기록합니다(IP 주소 저장 없음). 이와 별도로 Google 애널리틱스와 네이버 애널리틱스가 각 회사의 쿠키로 방문 통계를 수집하며, 브라우저 설정에서 쿠키를 거부할 수 있습니다.</li>
+    </ul>
+    <p class="muted">10항 추가: 2026년 11월 30일</p>
     <p class="muted">시행일자: 2021년 10월 14일(Ver 1.0)</p>`);
 }
 export function termsBody(u, raw) {
@@ -446,8 +459,8 @@ export function blogPost(u, p) {
       ${p.html}
       ${p.faq.length ? `<section class="post-faq" aria-labelledby="pfq"><h2 id="pfq">자주 묻는 질문</h2>${faqList(p.faq.map(f => ({ q: f.q, a: f.a, cat: 'x' })), { id: 'pf' })}</section>` : ''}
       <aside class="post-cta">
-        <div><strong>${svc ? svc.name + ', 바로 접수하세요' : '보낼 물건이 있으신가요?'}</strong><p>출발·도착 동과 물건 크기를 알려 주시면 확정 요금을 먼저 안내합니다. 24시간 접수.</p></div>
-        <div class="post-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a>${svc ? `<a class="btn btn-line" href="${u(svc.slug)}">${svc.name} 안내</a>` : `<button class="btn btn-line" type="button" data-open="modalQuote">요금 문의</button>`}</div>
+        <div><strong>${svc ? svc.name + ', 바로 접수하세요' : '보낼 물건이 있으신가요?'}</strong><p>출발·도착 동과 연락처를 남기시면 상담원이 거리와 차량을 확인해 전화로 확정 요금을 안내합니다. 24시간 접수.</p></div>
+        <div class="post-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><button class="btn btn-line" type="button" data-open="modalQuote">${ico('receipt')}요금 문의 남기기</button>${svc ? `<a class="btn btn-text" href="${u(svc.slug)}">${svc.name} 안내</a>` : ''}</div>
       </aside>
       <p class="post-tags">${p.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</p>
     </div>

@@ -128,7 +128,7 @@ export function layers(p, u) {
   <div class="modal-box">
     <div class="modal-hd"><h2 id="mqTitle">요금 문의</h2><button class="icon-btn" type="button" data-close aria-label="닫기">${ico('x')}</button></div>
     <form class="mq-form" id="quoteForm" novalidate>
-      <p class="mq-lead">아래 내용을 채우면 상담원에게 보낼 문의 글이 만들어집니다. 입력한 내용은 이 브라우저 밖으로 전송되지 않습니다.</p>
+      <p class="mq-lead">출발·도착 동과 물건을 남기시면 상담원이 거리와 차량을 확인해 <b>전화로 확정 요금</b>을 안내합니다. 24시간 접수, ${SITE.vat}.</p>
       <div class="f-row f-2">
         <label class="f"><span>출발지 <em>동 이름</em></span><input name="from" required placeholder="예: 장안동" autocomplete="off"></label>
         <label class="f"><span>도착지 <em>동 이름</em></span><input name="to" required placeholder="예: 가산동" autocomplete="off"></label>
@@ -147,14 +147,23 @@ export function layers(p, u) {
       </div>
       <label class="f"><span>크기·메모 <em>선택</em></span><textarea name="memo" rows="2" placeholder="예: 60×40×40cm 상자 2개, 엘리베이터 있음"></textarea></label>
       <label class="chk"><input type="checkbox" name="round"><span>왕복으로 다녀와야 해요</span></label>
-      <button class="btn btn-signal btn-block" type="submit">문의 글 만들기${ico('arrow')}</button>
+      <div class="f-row f-2">
+        <label class="f"><span>연락처 <em>필수</em></span><input name="phone" type="tel" inputmode="tel" required placeholder="010-1234-5678" autocomplete="tel"></label>
+        <label class="f"><span>이름 <em>선택</em></span><input name="name" placeholder="예: 김민수" autocomplete="name"></label>
+      </div>
+      <label class="hp" aria-hidden="true">홈페이지<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="chk agree"><input type="checkbox" name="agree" required><span><b>[필수]</b> 개인정보 수집·이용 동의 — 연락처·이름·출발/도착 동·물건 정보을 요금 안내와 배차 상담에만 쓰고 접수일로부터 1년 뒤 지웁니다. 동의하지 않으면 전화(${SITE.phone})로 문의해 주세요. <a href="${u('privacy/')}#p10" target="_blank" rel="noopener">자세히</a></span></label>
+      <p class="lead-msg" role="alert" hidden></p>
+      <button class="btn btn-signal btn-block" type="submit">문의 접수하기${ico('arrow')}</button>
+      <p class="mq-alt">바로 통화하려면 <a href="tel:${SITE.tel}">${SITE.phone}</a> · 연락처 없이 <button class="btn-link" type="button" data-kakao-quote>카카오톡으로 보내기</button></p>
     </form>
     <div class="mq-done" id="quoteDone" hidden>
-      <div class="mq-preview" id="quotePreview" aria-live="polite"></div>
-      <p class="mq-hint">${ico('info', 'ico-s')}상담원이 거리와 차량을 확인해 확정 요금을 안내합니다. ${SITE.vat}.</p>
+      <p class="mq-ok" id="quoteOk" aria-live="polite"></p>
+      <div class="mq-preview" id="quotePreview"></div>
+      <p class="mq-hint">${ico('info', 'ico-s')}상담원이 거리와 차량을 확인해 확정 요금을 안내합니다. 급한 배송은 전화가 가장 빠릅니다. ${SITE.vat}.</p>
       <div class="mq-actions">
         <a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}전화로 문의</a>
-        <button class="btn btn-dark" type="button" data-copy-quote>${ico('chat')}복사하고 카카오톡 열기</button>
+        <button class="btn btn-dark" type="button" data-copy-quote>${ico('chat')}카카오톡으로도 보내기</button>
         <button class="btn btn-text" type="button" data-quote-back>다시 쓰기</button>
       </div>
     </div>
@@ -173,8 +182,22 @@ export function layers(p, u) {
       <h3>결제 계좌</h3>
       <div class="acct"><span>${SITE.bank.name}</span><strong>${SITE.bank.no}</strong><span>예금주 ${SITE.bank.holder}</span><button class="btn btn-line btn-sm" type="button" data-copy="${SITE.bank.no}" data-copy-msg="계좌번호를 복사했습니다">${ico('copy')}복사</button></div>
       <p class="muted">${PAYMENT.invoice}</p>
+      <h3 id="bizApply">월 정산 상담 신청</h3>
+      <form class="lead-form" id="bizForm" data-lead="biz" novalidate>
+        <label class="f"><span>회사명 <em>필수</em></span><input name="company" required autocomplete="organization" placeholder="예: ○○상사"></label>
+        <div class="f-row f-2">
+          <label class="f"><span>연락처 <em>필수</em></span><input name="phone" type="tel" inputmode="tel" required placeholder="010-1234-5678" autocomplete="tel"></label>
+          <label class="f"><span>담당자 <em>선택</em></span><input name="name" autocomplete="name"></label>
+        </div>
+        <label class="f"><span>한 달 예상 이용 금액</span><select name="volume"><option>50만 원 미만</option><option>50만~100만 원</option><option>100만~300만 원</option><option>300만 원 이상</option><option>아직 모름</option></select></label>
+        <label class="f"><span>문의 내용 <em>선택</em></span><textarea name="memo" rows="2" placeholder="예: 주 3회 서울↔판교 서류, 세금계산서 월 1회"></textarea></label>
+        <label class="hp" aria-hidden="true">홈페이지<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="chk agree"><input type="checkbox" name="agree" required><span><b>[필수]</b> 개인정보 수집·이용 동의 — 연락처·이름·회사명·문의 내용을 요금 안내와 배차 상담에만 쓰고 접수일로부터 1년 뒤 지웁니다. 동의하지 않으면 전화(${SITE.phone})로 문의해 주세요. <a href="${u('privacy/')}#p10" target="_blank" rel="noopener">자세히</a></span></label>
+        <p class="lead-msg" role="alert" hidden></p>
+        <button class="btn btn-signal btn-block" type="submit">상담 신청하기${ico('arrow')}</button>
+      </form>
     </div>
-    <div class="drawer-ft"><a class="btn btn-signal btn-block" href="tel:${SITE.tel}">${ico('phone')}월 정산 계약 문의 ${SITE.phone}</a></div>
+    <div class="drawer-ft"><a class="btn btn-line btn-block" href="tel:${SITE.tel}">${ico('phone')}바로 전화 ${SITE.phone}</a></div>
   </div>
 </div>
 

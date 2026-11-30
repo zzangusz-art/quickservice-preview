@@ -182,7 +182,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   // 관리자(유입·트래픽/콘텐츠)와 방문 기록 수집 — tools/admin/admin.mjs
-  if (req.url === '/api/t' || req.url.startsWith('/admin')) {
+  if (req.url === '/api/t' || req.url === '/api/lead' || req.url.startsWith('/admin')) {
     handleAdmin(req, res, { CANON, PROD, host }).catch(e => { console.error('[admin]', e.message); if (!res.headersSent) res.writeHead(500).end(); });
     return;
   }

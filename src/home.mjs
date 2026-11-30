@@ -368,7 +368,7 @@ function business() {
       <p>원하는 날짜에 한 달 이용액을 모아 한 번에 정산하고 세금계산서를 받습니다. 서울·수도권 오토바이·다마스·1톤 당일 배송부터 제주를 포함한 전국 당일 배송까지 같은 조건입니다.</p>
     </div>
     <div class="biz-act">
-      <button class="btn btn-signal btn-lg" type="button" data-open="drawerBiz">월 정산 조건 보기${ico('arrow')}</button>
+      <button class="btn btn-signal btn-lg" type="button" data-open="drawerBiz">월 정산 조건 보기·상담 신청${ico('arrow')}</button>
       <ul><li>${ico('building', 'ico-s')}법인·개인사업자·외국계 기업</li><li>${ico('receipt', 'ico-s')}세금계산서 발행</li><li>${ico('calendar', 'ico-s')}정산일 지정</li></ul>
     </div>
   </div>

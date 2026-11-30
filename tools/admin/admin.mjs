@@ -33,8 +33,8 @@ const pct = (a, b) => b ? `${Math.round(a / b * 1000) / 10}%` : '-';
 const clip = (s, len) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, len);
 const ipOf = (req) => String(req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket.remoteAddress || '').trim();
 
-const LEADS = new Set(['contact_call', 'contact_kakao', 'order_online', 'quote_submit']);
-const EVENTS = { contact_call: '전화', contact_kakao: '카카오톡', order_online: '온라인 접수', quote_submit: '요금 문의 완성', quote_start: '요금 문의 열기', quick_book: '빠른 접수', map_open: '지도 열기', vehicle_recommend: '차량 추천' };
+const LEADS = new Set(['contact_call', 'contact_kakao', 'order_online', 'quote_submit', 'lead_submit']);
+const EVENTS = { lead_submit: '문의 접수(DB)', contact_call: '전화', contact_kakao: '카카오톡', order_online: '온라인 접수', quote_submit: '요금 문의 완성', quote_start: '요금 문의 열기', quick_book: '빠른 접수', map_open: '지도 열기', vehicle_recommend: '차량 추천' };
 
 function readBody(req, max) {
   return new Promise((resolve) => { let size = 0; const parts = []; req.on('data', (c) => { size += c.length; if (size > max) { req.destroy(); resolve(null); } else parts.push(c); }); req.on('end', () => resolve(Buffer.concat(parts).toString('utf8'))); req.on('error', () => resolve(null)); });
@@ -287,6 +287,108 @@ function exportCsv(res, A) {
   res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="visits-${A.from}_${A.today}.csv"`, 'Cache-Control': 'no-store' }).end('﻿' + lines.join('\r\n'));
 }
 
+
+// ── 문의 접수(DB): 홈페이지 요금 문의·기업 월 정산 상담 폼 → DATA_DIR/leads.jsonl (상태·메모 변경은 leads-status.jsonl 에 덧붙임)
+//  알림(선택, Railway Variables): LEAD_WEBHOOK_URL(슬랙·디스코드·구글챗 등 {text|content}), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+const LEAD_FILE = () => path.join(DATA_DIR, 'leads.jsonl');
+const LEAD_STATUS_FILE = () => path.join(DATA_DIR, 'leads-status.jsonl');
+const LEAD_TYPES = { quote: '요금 문의', biz: '기업 월 정산 상담', callback: '전화 요청' };
+const LEAD_STATUS = { new: '새 문의', called: '연락함', done: '완료', cancel: '취소' };
+const phoneFmt = (d) => d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? (d.startsWith('02') ? `02-${d.slice(2, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`) : d.length === 9 ? `02-${d.slice(2, 5)}-${d.slice(5)}` : d;
+const leadRate = new Map();
+async function collectLead(req, res, ctx) {
+  const json = (code, o) => res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(o));
+  const origin = req.headers.origin;
+  if (isBot(String(req.headers['user-agent'] || '')) || (origin && ctx.CANON && origin !== ctx.CANON.origin)) { req.resume(); return json(403, { ok: false, error: '허용되지 않은 요청입니다' }); }
+  const ip = ipOf(req), now = Date.now(); const recent = (leadRate.get(ip) || []).filter(t => now - t < 10 * 60e3);
+  if (recent.length >= 5) { req.resume(); return json(429, { ok: false, error: '접수가 너무 많습니다. 잠시 뒤 다시 보내거나 1661-7462로 전화 주세요.' }); }
+  const raw = await readBody(req, 8 * 1024); let b = null; try { b = JSON.parse(raw || ''); } catch (_) { /* 아래에서 거절 */ }
+  if (!b || typeof b !== 'object') return json(400, { ok: false, error: '접수 형식이 맞지 않습니다' });
+  if (b.website) return json(200, { ok: true }); // 숨은 칸을 채운 자동 등록 — 저장하지 않고 성공처럼
+  const type = LEAD_TYPES[b.type] ? b.type : 'quote';
+  const digits = String(b.phone || '').replace(/\D/g, '');
+  if (!/^0\d{8,10}$/.test(digits)) return json(400, { ok: false, error: '연락처를 확인해 주세요(예: 010-1234-5678)' });
+  if (!(b.agree === true || b.agree === 'on' || b.agree === 'true')) return json(400, { ok: false, error: '개인정보 수집·이용에 동의해 주세요' });
+  if (type === 'quote' && (!clip(b.from, 40) || !clip(b.to, 40))) return json(400, { ok: false, error: '출발지와 도착지 동 이름을 적어 주세요' });
+  if (type === 'biz' && !clip(b.company, 40)) return json(400, { ok: false, error: '회사명을 적어 주세요' });
+  recent.push(now); leadRate.set(ip, recent); if (leadRate.size > 5000) leadRate.clear();
+  const rec = { id: now.toString(36) + crypto.randomBytes(3).toString('hex'), ts: kst(now).slice(0, 19), d: kstDate(now), type, name: clip(b.name, 20), phone: phoneFmt(digits),
+    from: clip(b.from, 40), to: clip(b.to, 40), item: clip(b.item, 30), weight: clip(b.weight, 20), when: clip(b.when, 20), round: !!b.round, memo: clip(b.memo, 300),
+    company: clip(b.company, 40), volume: clip(b.volume, 30), page: clip(b.page, 200), s: /^[a-z0-9]{8,40}$/i.test(String(b.s || '')) ? String(b.s) : '',
+    ip: crypto.createHash('sha256').update('qs-lead|' + ip).digest('hex').slice(0, 12) };
+  try { fs.appendFileSync(LEAD_FILE(), JSON.stringify(rec) + '\n'); } catch (e) { console.error('[lead] 저장 실패:', e.message); return json(500, { ok: false, error: '접수 중 오류가 났습니다. 1661-7462로 전화 주세요.' }); }
+  notifyLead(rec, ctx);
+  json(200, { ok: true, id: rec.id, phone: rec.phone });
+}
+function leadText(r, ctx) {
+  const site = ctx && ctx.CANON ? ctx.CANON.origin : '';
+  return [`[퀵서비스다 홈페이지 ${LEAD_TYPES[r.type]}] ${r.ts.slice(5, 16).replace('T', ' ')}`,
+    `${r.name || '(이름 없음)'} ${r.phone}${r.company ? ` · ${r.company}` : ''}`,
+    r.from || r.to ? `${r.from} → ${r.to}${r.item ? ` · ${r.item}` : ''}${r.weight ? `(${r.weight})` : ''}${r.when ? ` · ${r.when}` : ''}${r.round ? ' · 왕복' : ''}` : '',
+    r.volume ? `월 이용: ${r.volume}` : '', r.memo ? `메모: ${r.memo}` : '', site ? `관리자: ${site}/admin/?tab=leads` : ''].filter(Boolean).join('\n');
+}
+const LEAD_NOTIFY = { last: '', fail: '' };
+const HOOK_OK = /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/; // 로컬 시험용 http 만 허용
+function notifyLead(r, ctx) {
+  const text = leadText(r, ctx); const jobs = [];
+  const hook = process.env.LEAD_WEBHOOK_URL || '';
+  if (HOOK_OK.test(hook)) jobs.push(['웹훅', fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, content: text }) })]);
+  const tg = process.env.TELEGRAM_BOT_TOKEN || '', chat = process.env.TELEGRAM_CHAT_ID || '';
+  if (tg && chat) jobs.push(['텔레그램', fetch(`https://api.telegram.org/bot${tg}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text }) })]);
+  for (const [name, p] of jobs) p.then(res => { if (res.ok) LEAD_NOTIFY.last = `${stamp()} ${name}`; else { LEAD_NOTIFY.fail = `${stamp()} ${name} ${res.status}`; console.error('[lead] 알림 실패', name, res.status); } })
+    .catch(e => { LEAD_NOTIFY.fail = `${stamp()} ${name} ${e.message}`; console.error('[lead] 알림 실패', name, e.message); });
+}
+const notifyOn = () => [HOOK_OK.test(process.env.LEAD_WEBHOOK_URL || '') ? '웹훅' : '', process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID ? '텔레그램' : ''].filter(Boolean);
+function readLeads() {
+  const map = new Map();
+  const lines = (file) => { try { return fs.readFileSync(file, 'utf8').split('\n'); } catch (_) { return []; } };
+  for (const l of lines(LEAD_FILE())) { if (!l) continue; try { const r = JSON.parse(l); map.set(r.id, { ...r, status: 'new', note: '' }); } catch (_) { /* 깨진 줄 건너뜀 */ } }
+  for (const l of lines(LEAD_STATUS_FILE())) { if (!l) continue; try { const u = JSON.parse(l); const r = map.get(u.id); if (r) { if (u.status) r.status = u.status; if (typeof u.note === 'string') r.note = u.note; r.upd = u.ts; } } catch (_) { /* 깨진 줄 건너뜀 */ } }
+  return [...map.values()].filter(r => r.status !== 'deleted').sort((a, b) => b.ts.localeCompare(a.ts));
+}
+// 문의한 방문의 유입 출처(같은 탭의 방문 번호로 방문 기록과 잇는다)
+function leadSources(leads) {
+  const want = new Set(leads.map(r => r.s).filter(Boolean)); const out = new Map(); if (!want.size) return out;
+  for (const m of new Set(leads.map(r => r.d.slice(0, 7)))) {
+    const file = path.join(DATA_DIR, `hits-${m}.jsonl`); if (!fs.existsSync(file)) continue;
+    for (const l of fs.readFileSync(file, 'utf8').split('\n')) { if (!l || !l.includes('"k":"v"')) continue; try { const r = JSON.parse(l); if (want.has(r.s) && !out.has(r.s)) out.set(r.s, r); } catch (_) { /* 건너뜀 */ } }
+  }
+  return out;
+}
+async function setLeadStatus(req, res) {
+  const raw = await readBody(req, 4096); const q = new URLSearchParams(raw || '');
+  const id = clip(q.get('id'), 30), status = q.get('status'), note = q.get('note'), f = q.get('f') || '';
+  if (id && (LEAD_STATUS[status] || status === 'deleted')) fs.appendFileSync(LEAD_STATUS_FILE(), JSON.stringify({ id, status, ...(note == null ? {} : { note: clip(note, 300) }), ts: kst().slice(0, 19) }) + '\n');
+  res.writeHead(303, { Location: '/admin/?tab=leads' + (LEAD_STATUS[f] ? '&f=' + f : ''), 'Cache-Control': 'no-store' }).end();
+}
+function leadsCsv(res) {
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`; const L = readLeads(); const src = leadSources(L);
+  const lines = ['접수 시각,종류,상태,이름,연락처,회사,출발,도착,물건,무게,시간,왕복,월 이용,메모,처리 메모,유입,검색어,접수 페이지'].concat(L.map(r => { const v = src.get(r.s);
+    return [r.ts.replace('T', ' '), LEAD_TYPES[r.type], LEAD_STATUS[r.status] || r.status, r.name, r.phone, r.company, r.from, r.to, r.item, r.weight, r.when, r.round ? '예' : '', r.volume, r.memo, r.note, v ? v.src : '', v ? v.kw : '', r.page].map(q).join(','); }));
+  res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="leads-${kstDate()}.csv"`, 'Cache-Control': 'no-store' }).end('﻿' + lines.join('\r\n'));
+}
+const newLeads = () => readLeads().filter(r => r.status === 'new').length;
+function leadsHtml(url) {
+  const all = readLeads(); const src = leadSources(all); const f = LEAD_STATUS[url.searchParams.get('f')] ? url.searchParams.get('f') : '';
+  const L = f ? all.filter(r => r.status === f) : all;
+  const today = kstDate(), weekAgo = kstDate(Date.now() - 6 * 864e5), month = today.slice(0, 7);
+  const cnt = (fn) => all.filter(fn).length; const on = notifyOn();
+  const act = (r) => `<form method="post" action="/admin/leads/status" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><input type="hidden" name="id" value="${esc(r.id)}"><input type="hidden" name="f" value="${esc(f)}">
+<select name="status">${Object.entries(LEAD_STATUS).map(([k, v]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${v}</option>`).join('')}</select><input name="note" value="${esc(r.note || '')}" placeholder="처리 메모" style="width:130px"><button>저장</button></form>
+<form method="post" action="/admin/leads/status" onsubmit="return confirm('이 접수를 목록에서 지울까요? (잘못 들어온 접수·시험용)')" style="margin-top:4px"><input type="hidden" name="id" value="${esc(r.id)}"><input type="hidden" name="f" value="${esc(f)}"><input type="hidden" name="status" value="deleted"><button style="font-size:12px;color:#5d6b7c;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0">지우기</button></form>`;
+  const row = (r) => { const v = src.get(r.s);
+    return `<tr><td class="muted" style="white-space:nowrap">${esc(r.ts.slice(5, 16).replace('T', ' '))}</td><td>${r.status === 'new' ? '<span class="warn">●</span> ' : ''}${esc(LEAD_TYPES[r.type] || r.type)}</td>
+<td style="white-space:nowrap"><b>${esc(r.name || '-')}</b><br><a href="tel:${esc(r.phone.replace(/-/g, ''))}">${esc(r.phone)}</a>${r.company ? `<br>${esc(r.company)}` : ''}</td>
+<td>${r.from || r.to ? `${esc(r.from)} → ${esc(r.to)}<br>` : ''}<span class="muted">${[r.item, r.weight, r.when, r.round ? '왕복' : '', r.volume ? '월 ' + r.volume : ''].filter(Boolean).map(esc).join(' · ')}</span>${r.memo ? `<br>${esc(r.memo)}` : ''}</td>
+<td class="muted">${v ? `${esc(chLabel(v.ch))}<br>${esc(v.src)}${v.kw ? ` 「${esc(v.kw)}」` : ''}` : '-'}<br><span style="font-size:12px">${esc(r.page || '')}</span></td><td>${act(r)}</td></tr>`; };
+  return `<div class="kpi"><div><b>${n(cnt(r => r.status === 'new'))}</b><span>새 문의(아직 연락 전)</span></div><div><b>${n(cnt(r => r.d === today))}</b><span>오늘 접수</span></div><div><b>${n(cnt(r => r.d >= weekAgo))}</b><span>최근 7일</span></div><div><b>${n(cnt(r => r.d.startsWith(month)))}</b><span>이번 달</span></div><div><b>${n(all.length)}</b><span>전체</span></div></div>
+${on.length ? `<p class="muted">새 문의 알림: ${on.join('·')} 켜짐${LEAD_NOTIFY.last ? ` · 마지막 알림 ${esc(LEAD_NOTIFY.last)}` : ''}${LEAD_NOTIFY.fail ? ` · <span class="warn">마지막 실패 ${esc(LEAD_NOTIFY.fail)}</span>` : ''}</p>` : '<div class="note">새 문의 알림이 꺼져 있어 문의가 이 화면에만 쌓입니다. Railway → Variables 에 <b>TELEGRAM_BOT_TOKEN</b>·<b>TELEGRAM_CHAT_ID</b>(텔레그램) 또는 <b>LEAD_WEBHOOK_URL</b>(슬랙·디스코드 등)을 넣으면 접수될 때마다 바로 알림이 갑니다.</div>'}
+<h2>문의 접수 <small>홈페이지 요금 문의·기업 월 정산 상담 폼으로 남긴 연락처 · <a href="/admin/leads.csv">CSV 내려받기</a></small></h2>
+<p>${[['', '전체'], ...Object.entries(LEAD_STATUS)].map(([k, v]) => `<a class="tag" style="margin-right:4px;${k === f ? 'background:#1e88e5;color:#fff' : ''}" href="/admin/?tab=leads${k ? '&f=' + k : ''}">${v} ${n(k ? cnt(r => r.status === k) : all.length)}</a>`).join('')}</p>
+<div class="card">${tbl(['접수 시각', '종류', '이름·연락처', '내용', '유입', '처리'], L.slice(0, 300).map(row), '아직 접수된 문의가 없습니다')}</div>
+<p class="muted" style="font-size:12px">연락처는 요금 안내·배차 상담에만 쓰고 접수일로부터 1년이 지나면 지웁니다(개인정보처리방침 10항).</p>`;
+}
+
 // /healthz 용 저장 상태(serve.mjs). 비밀값 없음
 export function storageStatus() {
   const h = history();
@@ -296,23 +398,27 @@ export function storageStatus() {
 // serve.mjs 에서 부른다. 처리했으면 true
 export async function handleAdmin(req, res, ctx) {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/lead') { if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end(); return true; } await collectLead(req, res, ctx); return true; }
   if (url.pathname === '/api/t') { if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end(); return true; } await collect(req, res, ctx); return true; }
   if (url.pathname === '/admin') { res.writeHead(301, { Location: '/admin/' }).end(); return true; }
   if (!url.pathname.startsWith('/admin/')) return false;
   if (url.pathname === '/admin/login' && req.method === 'POST') { await login(req, res, ctx); return true; }
   if (url.pathname === '/admin/logout') { res.writeHead(303, { Location: '/admin/', 'Set-Cookie': 'qs_adm=; Path=/admin; Max-Age=0' }).end(); return true; }
+  if (url.pathname === '/admin/leads/status' && req.method === 'POST') { if (!authed(req)) { res.writeHead(303, { Location: '/admin/' }).end(); return true; } await setLeadStatus(req, res); return true; }
   if (url.pathname === '/admin/import' && req.method === 'POST') { if (!authed(req)) { res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' }).end('{"ok":false,"error":"로그인이 필요합니다"}'); return true; } await importHistory(req, res); return true; }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET' }).end(); return true; }
   if (!authed(req)) { page(res, loginHtml('')); return true; }
   const days = [7, 30, 90].includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 30;
   const A = aggregate(days);
   if (url.pathname === '/admin/export.csv') { exportCsv(res, A); return true; }
-  const tab = url.searchParams.get('tab') === 'content' ? 'content' : 'traffic';
+  if (url.pathname === '/admin/leads.csv') { leadsCsv(res); return true; }
+  const tab = ['content', 'leads'].includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'traffic';
+  const nNew = newLeads();
   const link = (t, d) => `/admin/?tab=${t}&days=${d}`;
   const warn = STORE.err
     ? `<div class="note"><b>방문 기록을 볼륨에 저장하지 못하고 있습니다</b>(${esc(WANTED)}: ${esc(STORE.err)}). 지금은 임시 폴더에 쌓이며 배포 때마다 초기화됩니다. Railway → 서비스 → Variables 에 <b>RAILWAY_RUN_UID</b> = <b>0</b> 을 추가하면(자동 재배포) 볼륨에 저장됩니다.</div>`
     : ctx.PROD && !VOLUME && !process.env.QS_DATA_DIR ? '<div class="note">Railway 볼륨이 연결되지 않아 방문 기록이 배포 때마다 초기화됩니다. Railway → 서비스 → Settings → Volumes 에서 볼륨(마운트 경로 /data)을 연결하면 계속 쌓입니다.</div>' : '';
-  page(res, shell('퀵서비스다 관리자', `<header><b>퀵서비스다 관리자</b><nav><a class="${tab === 'traffic' ? 'on' : ''}" href="${link('traffic', days)}">유입·트래픽</a><a class="${tab === 'content' ? 'on' : ''}" href="${link('content', days)}">콘텐츠</a></nav><span class="sp"></span><nav>${[7, 30, 90].map(d => `<a class="${d === days ? 'on' : ''}" href="${link(tab, d)}">${d}일</a>`).join('')}</nav><a href="/admin/logout">로그아웃</a></header>
-<main>${warn}${url.pathname === '/admin/import' ? importHtml() : tab === 'content' ? contentHtml(A) : trafficHtml(A)}${storeLine()}</main>`));
+  page(res, shell('퀵서비스다 관리자', `<header><b>퀵서비스다 관리자</b><nav><a class="${tab === 'traffic' ? 'on' : ''}" href="${link('traffic', days)}">유입·트래픽</a><a class="${tab === 'content' ? 'on' : ''}" href="${link('content', days)}">콘텐츠</a><a class="${tab === 'leads' ? 'on' : ''}" href="/admin/?tab=leads">문의 접수${nNew ? ` <b style="background:#e53935;color:#fff;border-radius:9px;padding:0 6px;font-size:12px">${nNew}</b>` : ''}</a></nav><span class="sp"></span><nav>${[7, 30, 90].map(d => `<a class="${d === days ? 'on' : ''}" href="${link(tab, d)}">${d}일</a>`).join('')}</nav><a href="/admin/logout">로그아웃</a></header>
+<main>${warn}${url.pathname === '/admin/import' ? importHtml() : tab === 'leads' ? leadsHtml(url) : tab === 'content' ? contentHtml(A) : trafficHtml(A)}${storeLine()}</main>`));
   return true;
 }
