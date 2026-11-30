@@ -296,6 +296,8 @@ const LEAD_TYPES = { quote: '요금 문의', biz: '기업 월 정산 상담', ca
 const LEAD_STATUS = { new: '새 문의', called: '연락함', done: '완료', cancel: '취소' };
 const phoneFmt = (d) => d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? (d.startsWith('02') ? `02-${d.slice(2, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`) : d.length === 9 ? `02-${d.slice(2, 5)}-${d.slice(5)}` : d;
 const leadRate = new Map();
+// 운영 점검용 접수(메모가 admin_check 로 시작)는 목록·알림에서 뺀다 — 방문 기록의 utm_campaign=admin_check 와 같은 약속
+const isCheck = (r) => String(r.memo || '').startsWith('admin_check');
 async function collectLead(req, res, ctx) {
   const json = (code, o) => res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(o));
   const origin = req.headers.origin;
@@ -317,7 +319,7 @@ async function collectLead(req, res, ctx) {
     company: clip(b.company, 40), volume: clip(b.volume, 30), page: clip(b.page, 200), s: /^[a-z0-9]{8,40}$/i.test(String(b.s || '')) ? String(b.s) : '',
     ip: crypto.createHash('sha256').update('qs-lead|' + ip).digest('hex').slice(0, 12) };
   try { fs.appendFileSync(LEAD_FILE(), JSON.stringify(rec) + '\n'); } catch (e) { console.error('[lead] 저장 실패:', e.message); return json(500, { ok: false, error: '접수 중 오류가 났습니다. 1661-7462로 전화 주세요.' }); }
-  notifyLead(rec, ctx);
+  if (!isCheck(rec)) notifyLead(rec, ctx);
   json(200, { ok: true, id: rec.id, phone: rec.phone });
 }
 function leadText(r, ctx) {
@@ -344,7 +346,7 @@ function readLeads() {
   const lines = (file) => { try { return fs.readFileSync(file, 'utf8').split('\n'); } catch (_) { return []; } };
   for (const l of lines(LEAD_FILE())) { if (!l) continue; try { const r = JSON.parse(l); map.set(r.id, { ...r, status: 'new', note: '' }); } catch (_) { /* 깨진 줄 건너뜀 */ } }
   for (const l of lines(LEAD_STATUS_FILE())) { if (!l) continue; try { const u = JSON.parse(l); const r = map.get(u.id); if (r) { if (u.status) r.status = u.status; if (typeof u.note === 'string') r.note = u.note; r.upd = u.ts; } } catch (_) { /* 깨진 줄 건너뜀 */ } }
-  return [...map.values()].filter(r => r.status !== 'deleted').sort((a, b) => b.ts.localeCompare(a.ts));
+  return [...map.values()].filter(r => r.status !== 'deleted' && !isCheck(r)).sort((a, b) => b.ts.localeCompare(a.ts));
 }
 // 문의한 방문의 유입 출처(같은 탭의 방문 번호로 방문 기록과 잇는다)
 function leadSources(leads) {
