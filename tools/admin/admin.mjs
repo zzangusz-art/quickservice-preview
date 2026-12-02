@@ -296,7 +296,7 @@ function exportCsv(res, A) {
 //  알림(선택, Railway Variables): LEAD_WEBHOOK_URL(슬랙·디스코드·구글챗 등 {text|content}), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
 const LEAD_FILE = () => path.join(DATA_DIR, 'leads.jsonl');
 const LEAD_STATUS_FILE = () => path.join(DATA_DIR, 'leads-status.jsonl');
-const LEAD_TYPES = { quote: '요금 문의', biz: '기업 월 정산 상담', callback: '전화 요청' };
+const LEAD_TYPES = { quote: '요금 문의', biz: '기업 월 정산 상담', callback: '전화 요청', driver: '기사 가입 상담' };
 const LEAD_STATUS = { new: '새 문의', called: '연락함', done: '완료', cancel: '취소' };
 const phoneFmt = (d) => d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? (d.startsWith('02') ? `02-${d.slice(2, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`) : d.length === 9 ? `02-${d.slice(2, 5)}-${d.slice(5)}` : d;
 const leadRate = new Map();
@@ -317,10 +317,11 @@ async function collectLead(req, res, ctx) {
   if (!(b.agree === true || b.agree === 'on' || b.agree === 'true')) return json(400, { ok: false, error: '개인정보 수집·이용에 동의해 주세요' });
   if (type === 'quote' && (!clip(b.from, 40) || !clip(b.to, 40))) return json(400, { ok: false, error: '출발지와 도착지 동 이름을 적어 주세요' });
   if (type === 'biz' && !clip(b.company, 40)) return json(400, { ok: false, error: '회사명을 적어 주세요' });
+  if (type === 'driver' && !clip(b.vehicle, 20)) return json(400, { ok: false, error: '운행할 차량을 골라 주세요' });
   recent.push(now); leadRate.set(ip, recent); if (leadRate.size > 5000) leadRate.clear();
   const rec = { id: now.toString(36) + crypto.randomBytes(3).toString('hex'), ts: kst(now).slice(0, 19), d: kstDate(now), type, name: clip(b.name, 20), phone: phoneFmt(digits),
     from: clip(b.from, 40), to: clip(b.to, 40), item: clip(b.item, 30), weight: clip(b.weight, 20), when: clip(b.when, 20), round: !!b.round, memo: clip(b.memo, 300),
-    company: clip(b.company, 40), volume: clip(b.volume, 30), page: clip(b.page, 200), s: /^[a-z0-9]{8,40}$/i.test(String(b.s || '')) ? String(b.s) : '',
+    company: clip(b.company, 40), volume: clip(b.volume, 30), vehicle: clip(b.vehicle, 20), insung: clip(b.insung, 20), area: clip(b.area, 40), page: clip(b.page, 200), s: /^[a-z0-9]{8,40}$/i.test(String(b.s || '')) ? String(b.s) : '',
     ip: crypto.createHash('sha256').update('qs-lead|' + ip).digest('hex').slice(0, 12) };
   try { fs.appendFileSync(LEAD_FILE(), JSON.stringify(rec) + '\n'); } catch (e) { console.error('[lead] 저장 실패:', e.message); return json(500, { ok: false, error: '접수 중 오류가 났습니다. 1661-7462로 전화 주세요.' }); }
   if (!isCheck(rec)) notifyLead(rec, ctx);
@@ -331,7 +332,7 @@ function leadText(r, ctx) {
   return [`[퀵서비스다 홈페이지 ${LEAD_TYPES[r.type]}] ${r.ts.slice(5, 16).replace('T', ' ')}`,
     `${r.name || '(이름 없음)'} ${r.phone}${r.company ? ` · ${r.company}` : ''}`,
     r.from || r.to ? `${r.from} → ${r.to}${r.item ? ` · ${r.item}` : ''}${r.weight ? `(${r.weight})` : ''}${r.when ? ` · ${r.when}` : ''}${r.round ? ' · 왕복' : ''}` : '',
-    r.volume ? `월 이용: ${r.volume}` : '', r.memo ? `메모: ${r.memo}` : '', site ? `관리자: ${site}/admin/?tab=leads` : ''].filter(Boolean).join('\n');
+    r.volume ? `월 이용: ${r.volume}` : '', r.vehicle ? `차량: ${r.vehicle}${r.insung ? ` · 인성 ${r.insung}` : ''}${r.area ? ` · 지역 ${r.area}` : ''}` : '', r.memo ? `메모: ${r.memo}` : '', site ? `관리자: ${site}/admin/?tab=leads` : ''].filter(Boolean).join('\n');
 }
 const LEAD_NOTIFY = { last: '', fail: '' };
 const HOOK_OK = /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/; // 로컬 시험용 http 만 허용
@@ -369,8 +370,8 @@ async function setLeadStatus(req, res) {
 }
 function leadsCsv(res) {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`; const L = readLeads(); const src = leadSources(L);
-  const lines = ['접수 시각,종류,상태,이름,연락처,회사,출발,도착,물건,무게,시간,왕복,월 이용,메모,처리 메모,유입,검색어,접수 페이지'].concat(L.map(r => { const v = src.get(r.s);
-    return [r.ts.replace('T', ' '), LEAD_TYPES[r.type], LEAD_STATUS[r.status] || r.status, r.name, r.phone, r.company, r.from, r.to, r.item, r.weight, r.when, r.round ? '예' : '', r.volume, r.memo, r.note, v ? v.src : '', v ? v.kw : '', r.page].map(q).join(','); }));
+  const lines = ['접수 시각,종류,상태,이름,연락처,회사,출발,도착,물건,무게,시간,왕복,월 이용,메모,처리 메모,유입,검색어,접수 페이지,차량,인성 경험,활동 지역'].concat(L.map(r => { const v = src.get(r.s);
+    return [r.ts.replace('T', ' '), LEAD_TYPES[r.type], LEAD_STATUS[r.status] || r.status, r.name, r.phone, r.company, r.from, r.to, r.item, r.weight, r.when, r.round ? '예' : '', r.volume, r.memo, r.note, v ? v.src : '', v ? v.kw : '', r.page, r.vehicle, r.insung, r.area].map(q).join(','); }));
   res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="leads-${kstDate()}.csv"`, 'Cache-Control': 'no-store' }).end('﻿' + lines.join('\r\n'));
 }
 const newLeads = () => readLeads().filter(r => r.status === 'new').length;
@@ -385,11 +386,11 @@ function leadsHtml(url) {
   const row = (r) => { const v = src.get(r.s);
     return `<tr><td class="muted" style="white-space:nowrap">${esc(r.ts.slice(5, 16).replace('T', ' '))}</td><td>${r.status === 'new' ? '<span class="warn">●</span> ' : ''}${esc(LEAD_TYPES[r.type] || r.type)}</td>
 <td style="white-space:nowrap"><b>${esc(r.name || '-')}</b><br><a href="tel:${esc(r.phone.replace(/-/g, ''))}">${esc(r.phone)}</a>${r.company ? `<br>${esc(r.company)}` : ''}</td>
-<td>${r.from || r.to ? `${esc(r.from)} → ${esc(r.to)}<br>` : ''}<span class="muted">${[r.item, r.weight, r.when, r.round ? '왕복' : '', r.volume ? '월 ' + r.volume : ''].filter(Boolean).map(esc).join(' · ')}</span>${r.memo ? `<br>${esc(r.memo)}` : ''}</td>
+<td>${r.from || r.to ? `${esc(r.from)} → ${esc(r.to)}<br>` : ''}<span class="muted">${[r.item, r.weight, r.when, r.round ? '왕복' : '', r.volume ? '월 ' + r.volume : '', r.vehicle ? '차량 ' + r.vehicle : '', r.insung ? '인성 ' + r.insung : '', r.area ? '지역 ' + r.area : ''].filter(Boolean).map(esc).join(' · ')}</span>${r.memo ? `<br>${esc(r.memo)}` : ''}</td>
 <td class="muted">${v ? `${esc(chLabel(v.ch))}<br>${esc(v.src)}${v.kw ? ` 「${esc(v.kw)}」` : ''}` : '-'}<br><span style="font-size:12px">${esc(r.page || '')}</span></td><td>${act(r)}</td></tr>`; };
   return `<div class="kpi"><div><b>${n(cnt(r => r.status === 'new'))}</b><span>새 문의(아직 연락 전)</span></div><div><b>${n(cnt(r => r.d === today))}</b><span>오늘 접수</span></div><div><b>${n(cnt(r => r.d >= weekAgo))}</b><span>최근 7일</span></div><div><b>${n(cnt(r => r.d.startsWith(month)))}</b><span>이번 달</span></div><div><b>${n(all.length)}</b><span>전체</span></div></div>
 ${on.length ? `<p class="muted">새 문의 알림: ${on.join('·')} 켜짐${LEAD_NOTIFY.last ? ` · 마지막 알림 ${esc(LEAD_NOTIFY.last)}` : ''}${LEAD_NOTIFY.fail ? ` · <span class="warn">마지막 실패 ${esc(LEAD_NOTIFY.fail)}</span>` : ''}</p>` : '<div class="note">새 문의 알림이 꺼져 있어 문의가 이 화면에만 쌓입니다. Railway → Variables 에 <b>TELEGRAM_BOT_TOKEN</b>·<b>TELEGRAM_CHAT_ID</b>(텔레그램) 또는 <b>LEAD_WEBHOOK_URL</b>(슬랙·디스코드 등)을 넣으면 접수될 때마다 바로 알림이 갑니다.</div>'}
-<h2>문의 접수 <small>홈페이지 요금 문의·기업 월 정산 상담 폼으로 남긴 연락처 · <a href="/admin/leads.csv">CSV 내려받기</a></small></h2>
+<h2>문의 접수 <small>홈페이지 요금 문의·기업 월 정산 상담·기사 가입 상담 폼으로 남긴 연락처 · <a href="/admin/leads.csv">CSV 내려받기</a></small></h2>
 <p>${[['', '전체'], ...Object.entries(LEAD_STATUS)].map(([k, v]) => `<a class="tag" style="margin-right:4px;${k === f ? 'background:#1e88e5;color:#fff' : ''}" href="/admin/?tab=leads${k ? '&f=' + k : ''}">${v} ${n(k ? cnt(r => r.status === k) : all.length)}</a>`).join('')}</p>
 <div class="card">${tbl(['접수 시각', '종류', '이름·연락처', '내용', '유입', '처리'], L.slice(0, 300).map(row), '아직 접수된 문의가 없습니다')}</div>
 <p class="muted" style="font-size:12px">연락처는 요금 안내·배차 상담에만 쓰고 접수일로부터 1년이 지나면 지웁니다(개인정보처리방침 10항).</p>`;

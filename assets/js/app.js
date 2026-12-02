@@ -571,7 +571,7 @@
     const form = e.target.closest('form[data-lead]'); if (!form) return;
     e.preventDefault();
     const type = form.dataset.lead;
-    const need = [...(form.elements.company ? [['company', filled, '회사명을 적어 주세요']] : []), ['phone', inp => phoneOk(inp.value), '연락받을 연락처를 적어 주세요(예: 010-1234-5678)'], ['agree', inp => inp.checked, '개인정보 수집·이용에 동의해 주세요']];
+    const need = [...(form.elements.company ? [['company', filled, '회사명을 적어 주세요']] : []), ...(form.elements.vehicle ? [['vehicle', filled, '운행할 차량을 골라 주세요']] : []), ['phone', inp => phoneOk(inp.value), '연락받을 연락처를 적어 주세요(예: 010-1234-5678)'], ['agree', inp => inp.checked, '개인정보 수집·이용에 동의해 주세요']];
     if (!checkLead(form, need)) return;
     const btn = $('button[type=submit]', form); btn.disabled = true;
     try {
@@ -579,6 +579,8 @@
       form.innerHTML = `<p class="lead-done">접수됐습니다. 담당자가 ${data.phone.replace(/[<>&"]/g, '')}(으)로 연락드립니다. 급하면 <a href="tel:${TEL.replace(/-/g, '')}">${TEL}</a>로 전화 주세요.</p>`;
     } catch (err) { leadMsg(form, err.message); btn.disabled = false; }
   });
+  // 안내가 떠 있는 상태에서 칸을 고치면 안내를 지운다(고른 뒤에도 「골라 주세요」가 남지 않게)
+  d.addEventListener('change', e => { const form = e.target.closest && e.target.closest('form[data-lead]'); if (form) leadMsg(form, ''); });
 
   // ── FAQ 분류 ──
   d.addEventListener('click', e => {

@@ -339,6 +339,7 @@ export function about(u) {
         <p class="sign">— 퀵서비스다 임직원 일동</p>
         <h2 id="what">하는 일</h2>
         <ul class="ticks">${SERVICES.map(s => `<li><strong><a href="${u(s.slug)}">${s.name}</a></strong><span>${s.card}</span></li>`).join('')}</ul>
+        <p>함께 달릴 오토바이·다마스·라보·1톤 용달 기사님도 모집합니다. 인성 프로그램으로 배차하며, 가입은 비대면입니다 — <a href="${u('recruit/')}">퀵서비스 기사모집 안내</a>.</p>
         <h2 id="info">사업자 정보</h2>
         <table class="tbl"><tbody>
           <tr><th scope="row">상호</th><td>${SITE.name} (${SITE.nameEn})</td></tr>
@@ -358,6 +359,90 @@ export function about(u) {
       <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#greet">인사말</a><a href="#what">하는 일</a><a href="#info">사업자 정보</a><a href="#map">오시는 길</a></nav>
     </div></section>`,
     ctaBand(u),
+  ].join('\n');
+}
+
+// ── 기사모집(퀵서비스 기사모집 · 인성퀵 기사모집) ──────────
+// 사실 근거: 고객사 네이버 블로그 기사모집 글(인성1 메인, 노란 번호판 용달, 양재동 신규 인성 교육 4시간, 완료 후 정산·자유 출금, 카카오톡 서류 제출).
+// 수입·수수료 숫자는 싣지 않는다(보장처럼 읽히지 않게, 상담 때 안내).
+export const RECRUIT_FAQ = [
+  { cat: 'recruit', q: '퀵 일이 처음인데 가입할 수 있나요?', a: '네. 오토바이, 다마스, 라보, 1톤 용달 가운데 운행할 차량이 있으면 운송 경험이 없어도 가입할 수 있습니다. 인성 프로그램을 처음 쓰는 분은 양재동에서 신규 인성 교육(4시간)을 받은 뒤 시작합니다.' },
+  { cat: 'recruit', q: '다른 회사에서 인성으로 일하고 있는데 바로 가입되나요?', a: '네. 이미 다른 회사에서 인성 기사로 일하고 있다면 교육 없이 서류만 보내고 바로 가입할 수 있습니다.' },
+  { cat: 'recruit', q: '사무실로 출근해야 하나요?', a: '아니요. 가입부터 배차까지 비대면입니다. 서류는 카카오톡으로 보내고, 일은 인성 기사 앱에서 원하는 시간에 오더를 골라서 합니다.' },
+  { cat: 'recruit', q: '1톤 용달로도 가입할 수 있나요?', a: '네. 다만 1톤 용달은 노란 번호판(영업용) 화물차를 가진 사업자만 가입할 수 있습니다. 차량 조건은 가입 상담 때 차량등록증을 보고 안내합니다.' },
+  { cat: 'recruit', q: '인성퀵은 회사 이름인가요?', a: '인성퀵은 퀵 업계에서 많이 쓰는 인성데이타 배차 프로그램(인성1·인성2)으로 오더를 주고받는 퀵을 흔히 부르는 말입니다. 퀵서비스다는 인성 프로그램(메인 인성1)으로 배차하는 화물운송주선 허가 업체(제90143호)입니다.' },
+  { cat: 'recruit', q: '정산은 언제 되나요?', a: '배송을 마치면 운행 요금이 바로 적립금으로 정산되고, 적립금은 원할 때 출금할 수 있습니다. 수수료와 정산 방식은 가입 상담 때 자세히 안내합니다.' },
+  { cat: 'recruit', q: '기사 가입 문의는 어디로 하나요?', a: '카카오톡 채널 ‘퀵서비스다’에서 1:1로 상담하거나, 이 페이지의 기사 가입 상담 양식에 연락처를 남기시면 됩니다. 전화는 [1661-7462](tel:16617462)입니다.' },
+];
+export function recruit(u) {
+  const crumbs = [{ name: '홈', href: '' }, { name: '퀵서비스 기사모집', href: 'recruit/' }];
+  const kakao = `<a class="btn btn-signal" href="${SITE.kakaoChat}" target="_blank" rel="noopener">${ico('chat')}카카오톡 가입 상담</a>`;
+  return [
+    subHero({}, u, { eyebrow: '인성퀵 기사모집 · 비대면 가입', h1: '퀵서비스 기사모집', crumbs,
+      lead: '퀵서비스다와 함께 달릴 오토바이·다마스·라보·1톤 용달 기사님을 모집합니다. 인성 프로그램(인성1)으로 배차하고, 출근 없이 앱에서 원하는 오더를 골라 운행합니다. 배송을 마치면 바로 정산되고, 가입 서류는 카카오톡으로 보내면 됩니다.',
+      cta: `${kakao}<a class="btn btn-line" href="#apply">${ico('receipt')}가입 상담 신청</a>`,
+      aside: specCard(`<div class="spec-icons">${ico('moto')}${ico('van')}${ico('truck')}</div>`, [['모집 차량', '오토바이·다마스·라보·1톤'], ['배차', '인성 프로그램(인성1)'], ['가입', '카카오톡 비대면'], ['정산', '배송 완료 후 바로']]) }),
+    `<section class="sec"><div class="wrap prose-grid">
+      <div class="prose">
+        <h2 id="vehicle">어떤 차량으로 가입할 수 있나요?</h2>
+        <p>오토바이, 다마스, 라보, 1톤 용달 기사님을 모집합니다. <strong>운송 경험이 없어도 됩니다.</strong> 처음 하시는 분은 인성 교육을 받고 시작합니다.</p>
+        <ul class="ticks ticks-2">
+          <li><strong>오토바이 퀵</strong><span>서류·소형 물품(25kg 이하) 위주, 서울·인천·경기 수도권</span></li>
+          <li><strong>다마스</strong><span>350kg 미만, 라면 상자 20개 안팎의 소형 화물</span></li>
+          <li><strong>라보</strong><span>450kg 미만, 짐칸이 열린 소형 트럭 화물</span></li>
+          <li><strong>1톤 용달</strong><span>노란 번호판(영업용) 화물차 사업자만 가입</span></li>
+        </ul>
+        <p>고객이 어떤 물건을 어떤 차로 보내는지는 <a href="${u('services/motorcycle/')}">오토바이 퀵</a>, <a href="${u('services/damas-labo/')}">다마스·라보 퀵</a>, <a href="${u('services/truck/')}">화물·용달</a> 안내에서 볼 수 있습니다.</p>
+        <h2 id="insung">인성퀵 기사모집 — 인성 프로그램으로 어떻게 일하나요?</h2>
+        <p>퀵서비스다는 퀵 업계에서 많이 쓰는 <strong>인성데이타 배차 프로그램(메인 인성1)</strong>으로 오더를 올립니다. 기사님은 스마트폰에 인성 기사 앱을 설치하고, 올라온 오더 가운데 동선과 차량에 맞는 것을 골라 운행합니다.</p>
+        <ul class="ticks">
+          <li><strong>출근 없음</strong><span>사무실에 나오지 않고 앱으로 출근합니다. 가입부터 배차까지 비대면입니다.</span></li>
+          <li><strong>시간 자유</strong><span>24시간 365일 오더가 올라옵니다. 주문이 가장 많은 때는 평일 오전 9시~오후 6시입니다.</span></li>
+          <li><strong>오더 선택</strong><span>원하는 콜만 골라 하루 일정을 직접 짭니다.</span></li>
+          <li><strong>꾸준한 물량</strong><span>서울과 수도권 전역에서 주문이 꾸준히 들어옵니다.</span></li>
+        </ul>
+        <p class="note">‘인성퀵’은 인성 프로그램으로 오더를 주고받는 퀵을 흔히 부르는 말입니다. 퀵서비스다는 인성 프로그램으로 배차하는 화물운송주선 허가 업체(제90143호)입니다.</p>
+        <h2 id="steps">퀵 기사 가입은 어떻게 하나요?</h2>
+        <ol class="steps-num">
+          <li><strong>상담 신청</strong> — 카카오톡에서 채널 ‘퀵서비스다’를 추가하고 기사 가입 상담을 남깁니다. <a href="#apply">아래 양식</a>이나 전화(<a href="tel:${SITE.tel}">${SITE.phone}</a>)도 됩니다.</li>
+          <li><strong>서류 제출</strong> — 신분증, 운전면허증, 차량등록증, 통장 사본을 카카오톡으로 보냅니다.</li>
+          <li><strong>인성 교육</strong> — 인성 프로그램을 처음 쓰는 분은 양재동에서 신규 인성 교육(4시간)을 받습니다. 다른 회사에서 인성 기사로 일하던 분은 교육 없이 바로 가입합니다.</li>
+          <li><strong>운행 시작</strong> — 인성 기사 앱을 설치하고 원하는 시간에 앱으로 출근해 오더를 받습니다.</li>
+        </ol>
+        <h2 id="pay">정산은 어떻게 되나요?</h2>
+        <p>배송을 마치면 운행 요금이 <strong>바로 적립금으로 정산</strong>되고, 적립금은 원할 때 출금할 수 있습니다. 수수료와 정산 방식은 가입 상담 때 자세히 안내합니다.</p>
+        <h2 id="area">어느 지역에서 일하나요?</h2>
+        <p>오토바이 퀵은 <a href="${u('area/')}">서울·인천·경기 수도권 전역</a>에서 일합니다. 서울, 인천, 수원, 분당, 고양처럼 사는 곳 가까이에서 시작할 수 있습니다. 다마스·라보와 용달·화물은 수도권과 전국 운행을 연결하고, KTX·고속버스·항공 <a href="${u('services/intercity/')}">연계배송</a> 오더도 있습니다.</p>
+      </div>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#vehicle">모집 차량</a><a href="#insung">인성 프로그램</a><a href="#steps">가입 절차</a><a href="#pay">정산</a><a href="#area">활동 지역</a><a href="#apply">가입 상담 신청</a><a href="#faq">자주 묻는 질문</a></nav>
+    </div></section>`,
+    `<section class="sec sec-soft" id="apply" aria-labelledby="applyH"><div class="wrap recruit-apply">
+      <div class="sec-hd sec-hd-left">
+        <p class="eyebrow">기사 가입 상담</p>
+        <h2 id="applyH">연락처를 남기시면 가입 절차를 안내해 드립니다</h2>
+        <p class="sec-lead">운행할 차량과 연락처만 있으면 됩니다. 바로 이야기하고 싶으면 카카오톡이 가장 빠릅니다.</p>
+        <p class="apply-alt">${kakao}<a class="btn btn-line" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a></p>
+      </div>
+      <form class="lead-form apply-card" id="driverForm" data-lead="driver" novalidate>
+        <fieldset class="f seg-f"><legend>운행할 차량 <em>필수</em></legend>
+          <div class="seg" role="radiogroup">${['오토바이', '다마스', '라보', '1톤 용달'].map(v => `<label><input type="radio" name="vehicle" value="${v}" required><span>${v}</span></label>`).join('')}</div>
+        </fieldset>
+        <div class="f-row f-2">
+          <label class="f"><span>연락처 <em>필수</em></span><input name="phone" type="tel" inputmode="tel" required placeholder="010-1234-5678" autocomplete="tel"></label>
+          <label class="f"><span>이름 <em>선택</em></span><input name="name" placeholder="예: 김민수" autocomplete="name"></label>
+        </div>
+        <div class="f-row f-2 f-stack-m">
+          <label class="f"><span>인성 프로그램</span><select name="insung"><option>처음이에요</option><option>다른 회사에서 쓰는 중</option><option>예전에 써 봤어요</option></select></label>
+          <label class="f"><span>활동 지역 <em>선택</em></span><input name="area" maxlength="40" placeholder="예: 성동구, 경기 남부" autocomplete="off"></label>
+        </div>
+        <label class="f"><span>문의 내용 <em>선택</em></span><textarea name="memo" rows="2" placeholder="예: 평일 낮에만 하고 싶어요, 노란 번호판 있어요"></textarea></label>
+        <label class="hp" aria-hidden="true">홈페이지<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="chk agree"><input type="checkbox" name="agree" required><span><b>[필수]</b> 개인정보 수집·이용 동의 — 연락처·이름·차량·인성 사용 경험·활동 지역·문의 내용을 기사 가입 절차와 교육 안내 연락에만 쓰고 접수일로부터 1년 뒤 지웁니다. 동의하지 않으면 카카오톡이나 전화(${SITE.phone})로 문의해 주세요. <a href="${u('privacy/')}#p10" target="_blank" rel="noopener">자세히</a></span></label>
+        <p class="lead-msg" role="alert" hidden></p>
+        <button class="btn btn-signal btn-block" type="submit">가입 상담 신청하기${ico('arrow')}</button>
+      </form>
+    </div></section>`,
+    `<section class="sec" id="faq"><div class="wrap faq-grid"><div class="sec-hd sec-hd-left"><p class="eyebrow">FAQ</p><h2>기사 가입 자주 묻는 질문</h2><p class="sec-lead">더 궁금한 점은 카카오톡 채널 ‘퀵서비스다’로 물어보세요.</p></div><div>${faqList(RECRUIT_FAQ, { id: 'faq-recruit' })}</div></div></section>`,
   ].join('\n');
 }
 
@@ -388,17 +473,17 @@ export function privacyBody(u, raw) {
     ${secs.map((s, i) => `<h2 id="p${i + 1}">${esc(s.h)}</h2>${paras(s.body.replace(/\s-(?=[가-힣])/g, '\n- ').replace(/ ([가-다])\. /g, '\n$1. ')).replace(/\n/g, '<br>')}`).join('')}
 
     <h2 id="p10">10. 홈페이지 문의 접수와 방문 통계(퀵서비스다.kr)</h2>
-    <p>홈페이지의 요금 문의·기업 월 정산 상담 신청 양식으로 남긴 정보는 아래와 같이 처리합니다.</p>
+    <p>홈페이지의 요금 문의·기업 월 정산 상담·기사 가입 상담 신청 양식으로 남긴 정보는 아래와 같이 처리합니다.</p>
     <ul>
-      <li><b>수집 항목</b> — 요금 문의: [필수] 연락처, 출발지·도착지(동 이름) / [선택] 이름, 보낼 물건·대략 무게·보낼 시간·왕복 여부, 메모. 기업 월 정산 상담: [필수] 회사명, 연락처 / [선택] 담당자 이름, 한 달 예상 이용 금액, 문의 내용.</li>
+      <li><b>수집 항목</b> — 요금 문의: [필수] 연락처, 출발지·도착지(동 이름) / [선택] 이름, 보낼 물건·대략 무게·보낼 시간·왕복 여부, 메모. 기업 월 정산 상담: [필수] 회사명, 연락처 / [선택] 담당자 이름, 한 달 예상 이용 금액, 문의 내용. 기사 가입 상담: [필수] 연락처, 운행할 차량 / [선택] 이름, 인성 프로그램 사용 경험, 활동 지역, 문의 내용.</li>
       <li><b>함께 기록되는 정보</b> — 접수한 페이지 주소, 같은 방문의 유입 경로(검색·직접 방문 등), 반복 접수를 막기 위한 접속 정보의 요약값(IP 주소 원문은 저장하지 않습니다).</li>
-      <li><b>이용 목적</b> — 요금 안내, 배차 상담, 기업 신용 거래(월 정산) 상담 연락. 이 밖의 목적으로 쓰지 않습니다.</li>
+      <li><b>이용 목적</b> — 요금 안내, 배차 상담, 기업 신용 거래(월 정산) 상담 연락, 기사 가입 절차·교육 안내 연락. 이 밖의 목적으로 쓰지 않습니다.</li>
       <li><b>보유 기간</b> — 접수일로부터 1년이 지나면 지웁니다. 이용자가 삭제를 요청하면 지체 없이 지웁니다.</li>
       <li><b>보관 위치(국외 이전)</b> — 홈페이지 서버를 운영하는 Railway Corp.(미국)의 클라우드 서버에 접수할 때 전송되어 보관됩니다. 새 문의 알림을 켠 경우 접수 내용이 알림 메신저로 함께 전달됩니다.</li>
       <li><b>동의를 거부할 권리</b> — 동의하지 않을 수 있으며, 이 경우 전화(${SITE.phone})나 카카오톡 채널로 문의하실 수 있습니다.</li>
       <li><b>방문 통계</b> — 홈페이지는 쿠키 없이 브라우저 탭마다 임시 번호를 만들어 유입 경로, 본 페이지, 문의 버튼 클릭만 기록합니다(IP 주소 저장 없음). 이와 별도로 Google 애널리틱스와 네이버 애널리틱스가 각 회사의 쿠키로 방문 통계를 수집하며, 브라우저 설정에서 쿠키를 거부할 수 있습니다.</li>
     </ul>
-    <p class="muted">10항 추가: 2026년 11월 30일</p>
+    <p class="muted">10항 추가: 2026년 11월 30일 · 기사 가입 상담 추가: 2026년 12월 2일</p>
     <p class="muted">시행일자: 2021년 10월 14일(Ver 1.0)</p>`);
 }
 export function termsBody(u, raw) {

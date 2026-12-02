@@ -173,6 +173,13 @@ for (const it of info) {
   emit({ out, section: 'about/', pri: '0.6', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, type: 'AboutPage' }), bc([['홈', ''], ['회사 소개', 'about/']])), body: u => P.about(u) });
 }
 {
+  // 기사모집: 검색어 「퀵서비스 기사모집」「인성퀵 기사모집」
+  const out = 'recruit/index.html', url = pageUrl(out);
+  const t = '퀵서비스 기사모집 · 인성퀵 기사모집 | 퀵서비스다';
+  const d = '오토바이·다마스·라보·1톤 용달 퀵서비스 기사모집. 인성 프로그램(인성1)으로 배차하는 인성퀵 기사모집으로, 출근 없이 앱에서 오더를 고르고 배송 완료 후 바로 정산됩니다. 가입 서류는 카카오톡으로 받습니다.';
+  emit({ out, section: 'recruit/', pri: '0.7', mod: '2026-12-02', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, modified: '2026-12-02' }), bc([['홈', ''], ['퀵서비스 기사모집', 'recruit/']]), S.faqPage(P.RECRUIT_FAQ, url)), body: u => P.recruit(u) });
+}
+{
   const out = 'faq/index.html', url = pageUrl(out);
   const t = `퀵서비스 자주 묻는 질문 ${FAQ.length}가지 | 퀵서비스다`;
   const d = '퀵 요금 계산, 할증 시간, 취소비, 두 곳 이상 보내기, 지방·제주 배송, 세금계산서와 월 정산까지 자주 묻는 질문에 답합니다.';
@@ -266,6 +273,7 @@ ${SERVICES.map(s => `- [${s.name}](${SITE.url}${s.slug}): ${s.desc}`).join('\n')
 - [기업 고객](${SITE.url}business/): 월 정산·세금계산서
 - [자주 묻는 질문](${SITE.url}faq/)
 - [회사 소개](${SITE.url}about/)
+- [퀵서비스 기사모집](${SITE.url}recruit/): 인성퀵 기사모집 — 오토바이·다마스·라보·1톤 용달(노란 번호판 사업자) 기사 비대면 가입, 인성 프로그램(인성1) 배차, 카카오톡 서류 제출
 
 ## 지역별 퀵
 ${D.areaGroups(posts).filter(g => g.items.length).map(g => `- [${g.h}](${SITE.url}area/#${g.id}): ${g.items.map(i => `[${i.label}](${SITE.url}blog/${i.post.slug}/)`).join(', ')}`).join('\n')}
