@@ -7,7 +7,7 @@
 //   node tools/blog-ai/generate.mjs --facts      글에 쓸 수 있는 사실 목록 출력(사람이 직접 쓸 때)
 //   node tools/blog-ai/generate.mjs --weekly     예약 실행용: 사례가 없는 주의 수요일 회차는 쉬어 월·금 2편만 발행(사례가 있으면 주 3편까지)
 //   node tools/blog-ai/generate.mjs --dry-run    API 호출 없이 다음에 쓸 글(사례·주제)만 출력
-//   node tools/blog-ai/generate.mjs --check-key  글을 쓰지 않고 API 키가 작동하는지만 확인(모델 목록 조회)
+//   node tools/blog-ai/generate.mjs --check-key  글을 쓰지 않고 API 키가 작동하는지만 확인(모델 목록 조회 + 같은 옵션으로 16토큰 호출 1번)
 // 실제 배송 사례: content/cases/*.json(작성법은 content/cases/README.md). 사례에 적힌 사실만 쓰고 지어내지 않는다.
 // 제목 키워드: _topics.json의 titleKeyword(네이버 블로그 2026년 1월 이후 글 제목의 키워드, 오래된 순). 글 제목은 이 키워드로 시작한다(사례 글 포함).
 // 2026-11-17부터 붙여 늘인 단어(「안산퀵 안산퀵서비스」)는 긴 쪽만 쓴다(kwTokens) — 제목은 첫 단어로 시작하고 나머지 단어를 모두 포함.
@@ -257,8 +257,15 @@ async function main() {
 
   if (flag('--check-key')) {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    const page = await new Anthropic().models.list({ limit: 1 });
+    const client = new Anthropic();
+    const page = await client.models.list({ limit: 1 });
     console.log(`API 키 정상: 모델 조회 성공(${page.data[0]?.id ?? '목록 없음'})`);
+    // 글 쓸 때와 같은 모델·옵션으로 아주 짧게 한 번 불러 크레딧·모델 권한·요청 형식까지 확인(출력 최대 16토큰)
+    const r = await client.beta.messages.create({
+      model: MODEL, max_tokens: 16, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'high' },
+      messages: [{ role: 'user', content: '연결 확인입니다. OK 라고만 답하세요.' }],
+    });
+    console.log(`글 작성 호출 정상: 모델 ${r.model} · 멈춤 ${r.stop_reason} · 입력 ${r.usage.input_tokens} / 출력 ${r.usage.output_tokens} 토큰`);
     return;
   }
 

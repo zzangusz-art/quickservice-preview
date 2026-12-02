@@ -993,3 +993,9 @@ a.area-chip:hover { background: var(--sky-100); border-color: var(--sky-500); }
 .mq-ok, .lead-done { margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: #E8F6EE; color: #11603A; font-weight: 700; line-height: 1.6; }
 .lead-form { margin-top: 8px; }
 .lead-form .f { margin-bottom: 10px; }
+
+/* FAQ 답 아래 문의 한 줄(FAQ 전체 페이지) */
+.acc-cta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: .92rem; }
+.acc-cta a, .acc-cta .btn-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 600; color: var(--sky-800); text-decoration: none; }
+.acc-cta .btn-link { padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.acc-cta a:hover, .acc-cta .btn-link:hover { text-decoration: underline; }

@@ -366,7 +366,7 @@ export function faqPageBody(u) {
   const crumbs = [{ name: '홈', href: '' }, { name: '자주 묻는 질문', href: 'faq/' }];
   return [
     subHero({}, u, { eyebrow: 'FAQ', h1: '자주 묻는 질문', lead: `요금, 접수, 차량, 지방 배송, 결제까지 ${FAQ.length}가지 질문을 모았습니다. 분류를 눌러 필요한 것만 볼 수 있습니다.`, crumbs }),
-    `<section class="sec" aria-labelledby="faqListH"><div class="wrap wrap-narrow"><h2 class="sr-only" id="faqListH">질문 목록</h2>${faqList(FAQ, { id: 'faqAll', withCats: true, cats: FAQ_CATS })}</div></section>`,
+    `<section class="sec" aria-labelledby="faqListH"><div class="wrap wrap-narrow"><h2 class="sr-only" id="faqListH">질문 목록</h2>${faqList(FAQ, { id: 'faqAll', withCats: true, cats: FAQ_CATS, cta: true })}</div></section>`,
     ctaBand(u, '여기 없는 질문은 전화로 바로 답해 드립니다.'),
   ].join('\n');
 }

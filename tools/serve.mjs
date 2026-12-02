@@ -12,7 +12,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { handleAdmin, storageStatus } from './admin/admin.mjs';
+import { handleAdmin, storageStatus, logCrawl, leadNotifyStatus, crawlStatus } from './admin/admin.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 5520;
@@ -151,6 +151,9 @@ function healthz(res) {
   if (!st.volume) warnings.push('볼륨이 연결되지 않아 방문 기록이 배포 때마다 초기화됩니다(Railway → Settings → Volumes, 마운트 경로 /data)');
   if (st.error) warnings.push(`볼륨에 쓸 수 없어 임시 폴더에 저장 중입니다(${st.error}) — Railway Variables 에 RAILWAY_RUN_UID=0`);
   if (!live) warnings.push('사이트를 빌드하는 중입니다');
+  // 알림(ok 값에는 넣지 않음 — 배포 확인과는 별개)
+  const notices = [];
+  if (PROD && !leadNotifyStatus().on.length) notices.push('새 문의 알림이 꺼져 있습니다(Railway Variables 에 TELEGRAM_BOT_TOKEN·TELEGRAM_CHAT_ID 또는 LEAD_WEBHOOK_URL)');
   const body = {
     ok: !!live && !warnings.length,
     commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null,
@@ -163,7 +166,10 @@ function healthz(res) {
     builtAt: live ? kstIso(Number(path.basename(live)) || STARTED) : null,
     volume: { connected: st.onVolume, mount: st.volume || null, writable: st.writable },
     visits: { savedSinceStart: st.saved, lastSaved: st.lastSaved || null, history: st.history || null },
+    leadNotify: leadNotifyStatus(),
+    crawlers: crawlStatus(),
     warnings,
+    notices,
   };
   res.writeHead(live ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }).end(JSON.stringify(body, null, 1));
 }
@@ -198,7 +204,10 @@ const server = http.createServer((req, res) => {
     file = path.join(file, 'index.html');
     st = stat(file);
   }
-  if (st?.isFile()) { send(req, res, file, st, 200, url.pathname, noindex); return; }
+  // 검색·AI 로봇 방문 기록(운영은 대표 주소로 온 요청만)
+  const ua = String(req.headers['user-agent'] || ''), logIt = PROD ? !noindex : true;
+  if (st?.isFile()) { send(req, res, file, st, 200, url.pathname, noindex); if (logIt) logCrawl(ua, url.pathname, 200); return; }
+  if (logIt) logCrawl(ua, url.pathname, 404);
   const nf = path.join(live, '404.html');
   const nst = stat(nf);
   if (nst) send(req, res, nf, nst, 404, url.pathname, true);

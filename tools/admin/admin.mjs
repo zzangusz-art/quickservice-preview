@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { detect, device, isBot, CHANNELS, CHANNEL_ORDER } from './inflow.mjs';
 import { loadPosts } from '../blog/lib.mjs';
 import { checkTargets, keywordDupes, suspectPairs } from '../blog/overlap.mjs';
+import { crawlLog } from './crawlers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const VOLUME = process.env.RAILWAY_VOLUME_MOUNT_PATH || '';
@@ -23,6 +24,9 @@ const STORE = (() => {
 })();
 const DATA_DIR = STORE.dir;
 console.log(`[admin] 방문 기록 저장 위치: ${DATA_DIR}${VOLUME && DATA_DIR === VOLUME ? ' (Railway 볼륨)' : ''}`);
+// 검색·AI 로봇 방문 기록(serve.mjs 가 응답할 때 부른다) — tools/admin/crawlers.mjs
+const CRAWL = crawlLog(DATA_DIR);
+export const logCrawl = (ua, pathname, status) => CRAWL.log(ua, pathname, status);
 const PW = () => process.env.ADMIN_PASSWORD || '';
 const KEY = () => crypto.createHash('sha256').update('qs-admin|' + PW()).digest();
 const kst = (ms = Date.now()) => new Date(ms + 9 * 3600e3).toISOString();
@@ -253,7 +257,7 @@ function contentHtml(A) {
   const row = (p, isPub) => { const u = `/blog/${p.slug}/`; const r = chk.get(p.slug); const l = lc.get(u);
     return `<tr><td style="white-space:nowrap">${isPub ? '<span class="ok">발행</span>' : '<span class="muted">예약</span>'}</td><td class="muted" style="white-space:nowrap">${esc(p.date.slice(5))} ${esc(p.time || '')}</td><td>${isPub ? `<a href="${u}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</td><td class="muted">${esc(p.category)}</td><td>${esc((p.tags || [])[0] || '')}</td><td class="r">${isPub ? n(pv.get(u) || 0) : '-'}</td><td class="r">${isPub ? n(l ? l.c : 0) : '-'}</td><td style="text-align:center">${r ? ICON[r.level] : ''}</td></tr>`; };
   const svc = A.pages.filter(([p]) => /^\/(services|area|pricing|vehicles|faq|business|about)\//.test(p)).slice(0, 15);
-  return `<div class="kpi"><div><b>${n(pub.length)}</b><span>발행된 글</span></div><div><b>${n(sch.length)}</b><span>예약 글(하루 3편 09·13·18시 자동 공개)</span></div><div><b>${sch.length ? esc(sch.map(p => p.date).sort().pop()) : '-'}</b><span>마지막 예약일</span></div><div><b>${n(thisWeek)}</b><span>최근 7일 발행</span></div><div><b>${dupes.length + pairs.filter(x => !x.sameKw).length}</b><span>키워드 겹침 의심(0이 정상)</span></div></div>
+  return `<div class="kpi"><div><b>${n(pub.length)}</b><span>발행된 글</span></div><div><b>${n(sch.length)}</b><span>예약 글(예약 시각에 자동 공개)</span></div><div><b>${sch.length ? esc(sch.map(p => p.date).sort().pop()) : '-'}</b><span>마지막 예약일</span></div><div><b>${n(thisWeek)}</b><span>최근 7일 발행</span></div><div><b>${dupes.length + pairs.filter(x => !x.sameKw).length}</b><span>키워드 겹침 의심(0이 정상)</span></div></div>
 ${dupes.length ? `<div class="note">주 키워드가 같은 글: ${dupes.map(d => `「${esc(d.kw)}」 ${d.posts.map(p => esc(p.slug)).join(', ')}`).join(' / ')}</div>` : ''}
 <div class="grid"><div><h2>카테고리별 발행</h2><div class="card">${tbl(['카테고리', '글 수'], Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<tr><td>${esc(c)}</td><td class="r">${k}</td></tr>`))}</div></div>
 <div><h2>서비스·안내 페이지 조회 <small>${A.days}일</small></h2><div class="card">${tbl(['페이지', '페이지뷰'], svc.map(([p, x]) => `<tr><td><a href="${esc(p)}" target="_blank" rel="noopener">${esc(p)}</a></td><td class="r">${n(x.pv)}</td></tr>`))}</div></div></div>
@@ -391,6 +395,36 @@ ${on.length ? `<p class="muted">새 문의 알림: ${on.join('·')} 켜짐${LEAD
 <p class="muted" style="font-size:12px">연락처는 요금 안내·배차 상담에만 쓰고 접수일로부터 1년이 지나면 지웁니다(개인정보처리방침 10항).</p>`;
 }
 
+// ── 검색 로봇 탭: 네이버·구글·빙·AI 로봇이 언제 어떤 글을 가져갔는지 ──
+function botsHtml(days) {
+  if (!POSTS.val || Date.now() - POSTS.at > 5 * 60e3) { POSTS = { at: Date.now(), val: loadPosts(path.join(ROOT, 'content', 'blog')) }; }
+  const now = kst().slice(0, 16).replace('T', ' ');
+  const pub = POSTS.val.filter(p => `${p.date} ${p.time || '00:00'}` <= now).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+  const S = CRAWL.summary(days, pub);
+  const d = (t) => t ? esc(t.slice(5)) : '<span class="warn">아직</span>';
+  const notNaver = S.postRows.filter(p => !p.naver);
+  const origin = 'https://xn--2j1bs9sn9b30bc55a.kr';
+  const dates = Object.keys(S.daily).sort().reverse().slice(0, 14);
+  const top = ['naver', 'google', 'bing', 'chatgpt'];
+  return `<div class="kpi">${S.per.filter(b => top.includes(b.id)).map(b => `<div><b>${n(b.hits)}</b><span>${esc(b.name)} 방문 ${days}일 · 마지막 ${b.last ? esc(b.last.slice(5)) : '없음'}</span></div>`).join('')}<div><b>${n(S.postRows.length - notNaver.length)}/${n(S.postRows.length)}</b><span>네이버 로봇이 가져간 글(기록 시작 뒤)</span></div></div>
+${S.first ? '' : '<div class="note">아직 기록이 없습니다. 이 화면은 기록을 시작한 뒤부터 쌓입니다(처음 하루 정도 지나면 보입니다).</div>'}
+<p class="muted" style="font-size:12px">검색엔진·AI 로봇이 서버에서 가져간 페이지를 User-Agent로 알아본 기록입니다(${S.first ? `기록 시작 ${esc(S.first)}` : '기록 시작 전'}, 사칭 요청이 섞일 수 있음). 로봇이 가져가야 검색에 반영될 수 있으므로, 네이버 로봇이 아직 안 가져간 글은 서치어드바이저 「웹 페이지 수집」으로 요청하면 빨라집니다.</p>
+<div class="grid">
+<div><h2>로봇별 방문 <small>${days}일</small></h2><div class="card">${tbl(['로봇', '방문', '페이지 수', '404', '마지막 방문'], S.per.map(b => `<tr><td>${esc(b.name)}</td><td class="r">${n(b.hits)}</td><td class="r">${n(b.pages)}</td><td class="r">${b.nf ? `<span class="warn">${n(b.nf)}</span>` : 0}</td><td class="muted">${b.last ? esc(b.last) : '-'}</td></tr>`))}</div></div>
+<div><h2>사이트맵·RSS·robots 마지막 수집</h2><div class="card">${tbl(['파일', '네이버', '구글', '빙'], S.sitemaps.map(s => `<tr><td>${esc(s.p)}</td><td>${d(s.naver)}</td><td>${d(s.google)}</td><td>${d(s.bing)}</td></tr>`))}</div>
+<h2>날짜별 <small>최근 14일</small></h2><div class="card">${tbl(['날짜', ...top.map(id => S.per.find(b => b.id === id).name)], dates.map(dt => `<tr><td>${esc(dt)}</td>${top.map(id => `<td class="r">${n(S.daily[dt][id] || 0)}</td>`).join('')}</tr>`))}</div></div>
+</div>
+<h2>글별 마지막 수집 <small>공개된 글 ${n(pub.length)}편 · 최신순</small></h2>
+<div class="card">${tbl(['공개일', '제목', '네이버', '구글', '빙'], S.postRows.map(p => `<tr><td class="muted" style="white-space:nowrap">${esc(p.date.slice(5))}</td><td><a href="${esc(p.path)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td style="white-space:nowrap">${d(p.naver)}</td><td style="white-space:nowrap">${d(p.google)}</td><td style="white-space:nowrap">${d(p.bing)}</td></tr>`), '공개된 글이 없습니다')}</div>
+${notNaver.length && S.first ? `<h2>네이버 로봇이 아직 안 가져간 글 ${n(notNaver.length)}편 <small>서치어드바이저 → 요청 → 웹 페이지 수집에 한 줄씩 넣으세요</small></h2><textarea readonly rows="${Math.min(12, notNaver.length)}" style="width:100%;font-size:12px" onclick="this.select()">${notNaver.map(p => origin + p.path).join('\n')}</textarea>` : ''}`;
+}
+
+// /healthz 용 문의 알림·로봇 기록 상태. 비밀값(토큰·주소)은 내보내지 않고 켜짐 여부만
+export function leadNotifyStatus() {
+  return { on: notifyOn(), lastSent: LEAD_NOTIFY.last || null, lastFail: LEAD_NOTIFY.fail || null };
+}
+export const crawlStatus = () => CRAWL.status();
+
 // /healthz 용 저장 상태(serve.mjs). 비밀값 없음
 export function storageStatus() {
   const h = history();
@@ -414,13 +448,13 @@ export async function handleAdmin(req, res, ctx) {
   const A = aggregate(days);
   if (url.pathname === '/admin/export.csv') { exportCsv(res, A); return true; }
   if (url.pathname === '/admin/leads.csv') { leadsCsv(res); return true; }
-  const tab = ['content', 'leads'].includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'traffic';
+  const tab = ['content', 'leads', 'bots'].includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'traffic';
   const nNew = newLeads();
   const link = (t, d) => `/admin/?tab=${t}&days=${d}`;
   const warn = STORE.err
     ? `<div class="note"><b>방문 기록을 볼륨에 저장하지 못하고 있습니다</b>(${esc(WANTED)}: ${esc(STORE.err)}). 지금은 임시 폴더에 쌓이며 배포 때마다 초기화됩니다. Railway → 서비스 → Variables 에 <b>RAILWAY_RUN_UID</b> = <b>0</b> 을 추가하면(자동 재배포) 볼륨에 저장됩니다.</div>`
     : ctx.PROD && !VOLUME && !process.env.QS_DATA_DIR ? '<div class="note">Railway 볼륨이 연결되지 않아 방문 기록이 배포 때마다 초기화됩니다. Railway → 서비스 → Settings → Volumes 에서 볼륨(마운트 경로 /data)을 연결하면 계속 쌓입니다.</div>' : '';
-  page(res, shell('퀵서비스다 관리자', `<header><b>퀵서비스다 관리자</b><nav><a class="${tab === 'traffic' ? 'on' : ''}" href="${link('traffic', days)}">유입·트래픽</a><a class="${tab === 'content' ? 'on' : ''}" href="${link('content', days)}">콘텐츠</a><a class="${tab === 'leads' ? 'on' : ''}" href="/admin/?tab=leads">문의 접수${nNew ? ` <b style="background:#e53935;color:#fff;border-radius:9px;padding:0 6px;font-size:12px">${nNew}</b>` : ''}</a></nav><span class="sp"></span><nav>${[7, 30, 90].map(d => `<a class="${d === days ? 'on' : ''}" href="${link(tab, d)}">${d}일</a>`).join('')}</nav><a href="/admin/logout">로그아웃</a></header>
-<main>${warn}${url.pathname === '/admin/import' ? importHtml() : tab === 'leads' ? leadsHtml(url) : tab === 'content' ? contentHtml(A) : trafficHtml(A)}${storeLine()}</main>`));
+  page(res, shell('퀵서비스다 관리자', `<header><b>퀵서비스다 관리자</b><nav><a class="${tab === 'traffic' ? 'on' : ''}" href="${link('traffic', days)}">유입·트래픽</a><a class="${tab === 'content' ? 'on' : ''}" href="${link('content', days)}">콘텐츠</a><a class="${tab === 'bots' ? 'on' : ''}" href="${link('bots', days)}">검색 로봇</a><a class="${tab === 'leads' ? 'on' : ''}" href="/admin/?tab=leads">문의 접수${nNew ? ` <b style="background:#e53935;color:#fff;border-radius:9px;padding:0 6px;font-size:12px">${nNew}</b>` : ''}</a></nav><span class="sp"></span><nav>${[7, 30, 90].map(d => `<a class="${d === days ? 'on' : ''}" href="${link(tab, d)}">${d}일</a>`).join('')}</nav><a href="/admin/logout">로그아웃</a></header>
+<main>${warn}${url.pathname === '/admin/import' ? importHtml() : tab === 'leads' ? leadsHtml(url) : tab === 'bots' ? botsHtml(days) : tab === 'content' ? contentHtml(A) : trafficHtml(A)}${storeLine()}</main>`));
   return true;
 }
