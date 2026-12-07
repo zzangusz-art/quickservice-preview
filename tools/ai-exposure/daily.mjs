@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { REPO, PROJ, AI_DIR, ENG, QUERIES, LONG_TAIL, LONG_TAIL_SINCE, readRows, makeCell, kstDate, addDays, weekday, md as mdDate, arg, flag } from './lib.mjs';
+import { questionSummary } from './questions.mjs';
 
 const DATE = arg('date', kstDate());
 const OUT = path.join(PROJ, '측정', '일일'); fs.mkdirSync(OUT, { recursive: true });
@@ -37,6 +38,8 @@ steps.push({ label: '홈페이지 화면 캡처', ...run('홈페이지 화면 �
 // 1) 캡처(이미 했으면 건너뜀). 하나회원권 캡처 대기 최대 90분 + 측정 1시간 → 넉넉히 160분
 if (flag('skip-capture') || todayRows() >= 60) steps.push({ label: 'AI·검색 캡처', ok: true, tail: `오늘 측정 ${todayRows()}행 있음 — 건너뜀` });
 else steps.push({ label: 'AI·검색 캡처', ...run('AI·검색 캡처', ['tools/ai-exposure/capture.mjs', '--date', DATE], 160) });
+// 1-2) 월요일: 네이버 모바일 질문형 검색어 24개(주 1회, 막히면 그날은 멈춤)
+if (weekday(DATE) === '월' && !flag('skip-capture') && !questionSummary(DATE)) steps.push({ label: '네이버 질문형 검색어', ...run('네이버 질문형 검색어', ['tools/ai-exposure/questions.mjs', '--date', DATE], 20) });
 // 2) 블로그 키워드 겹침
 const ov = run('블로그 겹침 점검', ['tools/blog/overlap.mjs', '--today', '--save', '--date', DATE], 5); steps.push({ label: '블로그 겹침 점검', ...ov });
 // 3) 목요일 주간, 4) 1일 월간(지난달)
@@ -73,6 +76,7 @@ const md = [`# 퀵서비스다 일일 점검 — ${DATE}(${weekday(DATE)})`, '',
   `- AI·검색 노출: 유효 ${today.length}곳 · 퀵서비스다.kr 노출 ${siteN} · 상호·번호만 ${brandN} · ${cmp}`,
   `- 노출된 곳: ${hits.join(', ') || '없음'}`,
   `- 그중 긴 꼬리 키워드 ${LONG_TAIL.length}개(${mdDate(LONG_TAIL_SINCE)} 추가): 유효 ${tail.length}곳 · .kr 노출 ${tail.filter(r => r.site).length} · 상호·번호만 ${tail.filter(r => r.brand && !r.site).length}`,
+  ...(questionSummary(DATE) ? [`- 네이버 질문형 검색어(주 1회): ${questionSummary(DATE)}`] : []),
   `- 미측정 엔진(차단·로그인 필요 등): ${missing.map(e => ENG[e]).join(', ') || '없음'}`,
   `- 블로그 겹침: ${overlapLine || '결과 없음'}${warn.length ? ` · ⚠ ${warn.join(' / ')}` : ' · 오늘·3일 내 예약 글 겹침 없음'}`,
   `- 예약 글 공개: ${pub.length ? pub.map(x => `${x.p.date.slice(5)} ${x.p.time} ${x.code === 200 ? '✅' : '❌' + x.code}`).join(' · ') : '확인할 글 없음'}`,

@@ -67,11 +67,11 @@ export function todo({ d, cell, engines, b, weekHits }) {
   const zero = QUERIES.filter(q => engines.some(e => cell(d, e, q)) && !engines.some(e => (cell(d, e, q) || {}).site) && !(weekHits && engines.some(e => weekHits(e, q).hit)));
   if (zero.length) items.push(`아직 어느 엔진에도 퀵서비스다.kr이 안 나오는 키워드: <b>${zero.map(esc).join(', ')}</b> — 해당 키워드 글·지역 페이지에 내부 링크를 더 걸고, 첫 문단에 키워드와 요금·시간 직답을 넣어 보강합니다.`);
   const brandOnly = QUERIES.filter(q => engines.some(e => { const c = cell(d, e, q); return c && !c.site && (c.brand || oldOf(d, e, q)); }));
-  if (brandOnly.length) items.push(`상호·번호나 기존 사이트(.com)만 나오고 .kr 링크는 없는 키워드: <b>${brandOnly.map(esc).join(', ')}</b> — 기존 사이트에서 새 사이트로 연결(링크·301 여부)을 정하면 노출이 .kr로 모입니다.`);
+  if (brandOnly.length) items.push(`상호·번호나 기존 사이트(.com)만 나오고 .kr 링크는 없는 키워드: <b>${brandOnly.map(esc).join(', ')}</b> — 기존 사이트는 그대로 두므로, 같은 검색어에 .kr의 기본 페이지(홈·요금·자주 묻는 질문·서비스)가 따로 나오도록 답과 표를 보강합니다.`);
   const chatMiss = CHAT.filter(e => engines.includes(e) && QUERIES.every(q => !(cell(d, e, q) || {}).site));
-  if (chatMiss.length) items.push(`대화형 AI(${chatMiss.map(e => ENG[e]).join('·')})에서는 아직 인용이 없습니다. 이 엔진들은 검색 색인(Bing·구글)과 외부 언급을 따라가므로, Bing 색인·IndexNow 알림과 지역 업체 정보(네이버 플레이스·카카오맵·구글 비즈니스) 등록이 먼저입니다.`);
+  if (chatMiss.length) items.push(`대화형 AI(${chatMiss.map(e => ENG[e]).join('·')})에서는 아직 인용이 없습니다. 이 엔진들은 검색 색인(Bing·구글)과 외부 언급을 따라가므로, Bing 색인과 IndexNow 알림을 유지하고 질문에 바로 답하는 본문을 늘립니다.`);
   if (b && (b.dupes.length || b.checked.some(r => r.level === 2))) items.push('블로그 주 키워드가 겹치는 글이 있습니다 — 뒤 글의 앞머리 키워드를 바꾸거나 앞 글을 보강하는 쪽으로 정리합니다.');
-  if (b) items.push(b.scheduled.length ? `예약 발행 대기 ${b.scheduled.length}건 — 11/13까지 하루 3편, 이후 실제 배송 사례 중심으로 주 2~3편 발행합니다.` : '실제 배송 사례 중심으로 주 2~3편(월·수·금) 발행합니다.');
+  if (b) items.push(b.scheduled.length ? `예약 발행 대기 ${b.scheduled.length}건 — 비슷한 글을 늘리지 않고 주 1편(금) 발행합니다. 실제 배송 사례가 있으면 월·수·금에 발행합니다.` : '비슷한 글을 늘리지 않고 주 1편(금) 발행합니다. 실제 배송 사례가 있으면 월·수·금에 발행합니다.');
   return `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
 }
 

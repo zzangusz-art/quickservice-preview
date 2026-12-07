@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ENG, LONG_TAIL, LONG_TAIL_SINCE, REPORT_DIR, REPORT_CSS, FONT_LINK, HOST_KO, readRows, makeCell, valid, kstDate, kstNow, addDays, weekday, md, esc, arg, qOrder, eOrder, oldOf, state, htmlToPdf, closeHeadless } from './lib.mjs';
+import { questionTable } from './questions.mjs';
 import { matrix, gaps, evidence, blogData, blogTable, domainsTable, todo } from './sections.mjs';
 
 const DATE = process.argv.slice(2).find((a, i, A) => /^\d{4}-\d{2}-\d{2}$/.test(a) && A[i - 1] !== '--base') || kstDate();
@@ -59,6 +60,7 @@ const blog = blogData(from, DATE, nowStr);
 ${matrix(DATE, cell, engines, week.length > 1 ? weekHits : null)}
 ${week.length > 1 ? `<p class="small muted">칸 아래 숫자 = 이번 주(${md(week[0])}~${md(DATE)}) 측정 횟수 중 노출 횟수.</p>` : ''}
 ${gaps(DATE)}
+${questionTable(DATE)}
 
 <h2>2. ${BASE ? `지난주 대비 새로 노출된 곳 (${gained.length + unmeasured.length}곳)` : `지금 노출되고 있는 곳 (${siteN}곳)`}</h2>
 ${BASE ? `<p class="note">지난주 노출 중 유지 ${kept}곳 · 이번에 빠진 곳 ${lost.length}곳${lost.length ? ` (${lost.map(x => `${esc(x.t.query)}/${ENG[x.t.engine]}`).join(', ')})` : ''}. AI 답변과 검색 결과는 날마다 조금씩 바뀌므로 표 아래 주간 노출 횟수를 함께 봐 주세요.</p>` : ''}

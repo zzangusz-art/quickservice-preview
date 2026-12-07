@@ -10,6 +10,7 @@
 | `src/data.mjs` | **요금·차량 제원·FAQ·후기·비교 자료·회사 정보 — 사실 정보는 여기 한 곳만 고칩니다** |
 | `src/home.mjs` | 홈(히어로 → 접수 5단계 스크롤 시퀀스 → 서비스 → 차량 가로 시퀀스 → 후기 → 요금 → 타사 비교 → 연계 지도 → 기업 → FAQ → 가이드) |
 | `src/pages.mjs` | 서비스 4종·요금·차량 제원(추천 도구)·기업·회사 소개·FAQ·약관·블로그 페이지 |
+| `src/guide.mjs` | 홈의 이용 안내(요금표·부르는 법·지방퀵·할증·결제)와 「바로 찾기」. 숫자는 `src/data.mjs`에서 읽음 |
 | `src/layout.mjs` | `<head>`(메타·OG·JSON-LD), 헤더, 푸터, 모달·드로어·토스트·모바일 하단 바 |
 | `src/schema.mjs` | 구조화 데이터(LocalBusiness·Service·FAQPage·BreadcrumbList·BlogPosting) |
 | `src/art.mjs` | 아이콘, 차량 측면도(실제 적재함 길이 비율), 전국 연계 지도, 관제 화면 SVG |
@@ -86,6 +87,8 @@ GitHub Actions가 **매일 09:23 · 13:23 · 18:23(KST)** (GitHub 예약 실행�
   - 봇 확인·차단 화면은 우회하지 않습니다. 나오면 그 엔진은 그날 '차단'으로 기록하고 건너뜁니다. Claude·Gemini는 측정용 크롬 창에서 한 번 로그인해 두면 그다음부터 측정됩니다(안 하면 '로그인 필요').
   - 같은 PC의 하나회원권 캡처가 돌고 있으면 끝날 때까지 기다립니다(`--no-wait`로 생략). 일부만: `--engines naver,bing --queries "서울퀵"`.
   - 판정 규칙은 `lib.mjs`의 `judge()` 한 곳. 규칙을 고치면 `node tools/ai-exposure/rejudge.mjs <날짜…>`로 저장된 본문을 다시 판정해 result.json·요약·추이.csv를 바로잡습니다(화면은 다시 열지 않음).
+- 네이버 모바일 질문형 검색어 `node tools/ai-exposure/questions.mjs`: 월요일 하루 묶음에서 24개를 12초 간격으로 확인해 `../측정/AI검색/네이버_질문형.csv`에 쌓고 주간 리포트에 표로 넣습니다(기준선 2026-12-07). 막히면 그날은 멈춥니다.
+- 안내 그림 `node tools/infographics.mjs`: 요금이나 적재함 치수를 고치면 다시 만들고 `src/data.mjs` `INFO_IMG`의 파일 이름 날짜를 올립니다. 자료와 그림이 다르면 빌드가 그림을 빼고 경고합니다.
 - 블로그 키워드 겹침 `npm run blog:overlap` (`tools/blog/overlap.mjs`): 전체 글끼리 비교. `--today --save`는 오늘 발행 글 + 3일 안 예약 글을 점검해 `../측정/블로그점검/<날짜>.md`에 저장, 제목을 인자로 주면 새 글 후보를 점검합니다. ⚠ = 주 키워드(머리말 `tags` 첫 항목)가 같거나 제목 앞머리가 겹침.
 - 주간 리포트 `npm run ai:weekly` → `../보고/퀵서비스다_주간리포트_<날짜>.pdf`(지난주 같은 요일 측정 대비 새 노출·빠진 곳, 현황표, 이번 주 발행 글 겹침 점검, 인용 출처, 다음 주 할 일). 지난주 측정이 없으면 기준선 리포트.
 - 월간 리포트 `npm run ai:monthly` (`--month YYYY-MM`, 기본은 어제가 속한 달) → `../보고/퀵서비스다_월간리포트_<YYYY-MM>.pdf`(일별 추이, 엔진·키워드별 노출률, 월초→월말 전후 화면, 블로그, 검색 등록 현황 `../측정/검색등록.json`, 인용 출처).
@@ -96,7 +99,7 @@ GitHub Actions가 **매일 09:23 · 13:23 · 18:23(KST)** (GitHub 예약 실행�
 ## 운영 도메인 전환
 - 기본 운영 주소는 `src/data.mjs`의 `SITE.url`(퀵서비스다.kr = `https://xn--2j1bs9sn9b30bc55a.kr/`). 다른 주소면 이 값이나 `SITE_URL` 환경변수만 바꾸면 canonical·sitemap·JSON-LD·OG가 모두 따라갑니다.
 - GitHub Pages에 붙일 때: Settings → Pages → Custom domain에 `xn--2j1bs9sn9b30bc55a.kr`, 저장소 Variables에 `SITE_MODE=production`(+필요하면 `SITE_URL`). 도메인 DNS(가비아)에 GitHub Pages 주소를 연결합니다.
-- 기존 퀵서비스다.com은 새 주소로 **301 리다이렉트**해야 검색 순위가 이어집니다(기존 호스팅 업체에서 설정).
+- 기존 퀵서비스다.com은 .kr로 연결하지 않습니다(2026-12-07 결정). 서버의 .com 주소 대응표(301)는 쓰지 않고 남겨 둔 것입니다.
 - 운영 전환 후: 네이버 서치어드바이저·구글 서치 콘솔에 새 도메인 등록 → sitemap.xml 제출, `SITE.naverVerification` 값을 새로 받은 값으로 교체.
 - 운영 빌드에서만 미래애드원 로그 스크립트(`SITE.agencyScript`)가 들어갑니다. 미리보기 빌드에는 넣지 않습니다.
 
