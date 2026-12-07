@@ -59,6 +59,11 @@ const posts = loadPosts(BLOG, { now: process.env.BUILD_NOW || nowKST }).map(p =>
   const faq = p.faq.map(f => ({ ...f }));
   return { ...p, html: r.html, toc: r.toc, faq };
 });
+// 합친 글의 옛 주소(서버가 301)는 글로 다시 나오면 안 되고, 대상 글은 공개돼 있어야 한다
+for (const [from, to] of Object.entries(JSON.parse(fs.readFileSync(path.join(BLOG, '_merged.json'), 'utf8')))) {
+  if (posts.some(p => p.slug === from)) throw new Error(`_merged.json: ${from} 글이 아직 남아 있습니다`);
+  if (!posts.some(p => p.slug === to)) throw new Error(`_merged.json: ${from} 이 가리키는 ${to} 글이 공개돼 있지 않습니다`);
+}
 // 글마다 주제에 맞는 사진: 머리말 image 지정 → 제목·태그 단어 → 설명 단어 → 서비스 → 카테고리 순.
 // 목록에서 바로 앞 두 글과 같은 사진이면 다음 후보로 바꿔 같은 그림이 이어지지 않게 한다.
 {
@@ -150,11 +155,11 @@ for (const s of SERVICES) {
 
 // ── 안내 페이지 ──
 const info = [
-  { id: 'pricing', out: 'pricing/index.html', name: '요금 안내', render: P.pricing, pri: '0.9',
-    title: '퀵서비스 요금표·할증·취소 기준 | 퀵서비스다',
-    description: '오토바이퀵 8,000원, 다마스퀵 20,000원, 1톤 용달 40,000원, 지방퀵(KTX·고속버스 연계) 25,000원부터. 할증 네 가지, 취소·왕복 기준, 같은 날 공개 요금표 비교까지 정리했습니다.' },
-  { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8',
-    title: '차량 제원 — 다마스·라보·1톤~25톤 | 퀵서비스다',
+  { id: 'pricing', out: 'pricing/index.html', name: '요금 안내', render: P.pricing, pri: '0.9', mod: '2026-12-07',
+    title: '퀵서비스 요금표 — 오토바이 8,000원부터 | 퀵서비스다',
+    description: '퀵 비용은 오토바이 8,000원, 다마스 20,000원, 1톤 용달 40,000원부터. 서울에서 부산·대구·대전까지는 KTX·고속버스 연계 25,000원부터입니다. 할증·취소·왕복 기준과 다른 업체 공개 요금 비교까지.' },
+  { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8', mod: '2026-12-07',
+    title: '화물차 적재함 크기표 — 1톤~25톤·다마스·라보 | 퀵서비스다',
     description: '1톤 길이 270~285cm, 2.5톤 430cm, 5톤 620cm, 11톤 900cm. 카고·탑차·윙바디 제원표와, 크기·무게를 넣으면 맞는 차를 골라 주는 추천 도구.' },
   { id: 'business', out: 'business/index.html', name: '기업 고객', render: P.business, pri: '0.7',
     title: '기업 퀵 월 정산·세금계산서 | 퀵서비스다',
@@ -162,8 +167,8 @@ const info = [
 ];
 for (const it of info) {
   const url = pageUrl(it.out);
-  emit({ out: it.out, section: it.out.split('/')[0] + '/', pri: it.pri, title: it.title, description: it.description,
-    schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: it.title, description: it.description }), bc([['홈', ''], [it.name, it.out.replace('index.html', '')]]), S.faqPage(FAQ.filter(f => f.pages.includes(it.id)), url)),
+  emit({ out: it.out, section: it.out.split('/')[0] + '/', pri: it.pri, mod: it.mod, title: it.title, description: it.description,
+    schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: it.title, description: it.description, modified: it.mod }), bc([['홈', ''], [it.name, it.out.replace('index.html', '')]]), S.faqPage(FAQ.filter(f => f.pages.includes(it.id)), url)),
     body: u => it.render(u, posts) });
 }
 {

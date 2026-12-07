@@ -5,7 +5,7 @@
 //   node tools/blog-ai/generate.mjs --topic id   특정 주제
 //   node tools/blog-ai/generate.mjs --check      API 호출 없이 기존 글 전체를 같은 검증기로 검사
 //   node tools/blog-ai/generate.mjs --facts      글에 쓸 수 있는 사실 목록 출력(사람이 직접 쓸 때)
-//   node tools/blog-ai/generate.mjs --weekly     예약 실행용: 사례가 없는 주의 수요일 회차는 쉬어 월·금 2편만 발행(사례가 있으면 주 3편까지)
+//   node tools/blog-ai/generate.mjs --weekly     예약 실행용: 사례가 없으면 금요일 회차만 써서 주 1편(사례가 있으면 월·수·금 주 3편까지). 2026-12-07 비슷한 글이 쌓여 색인이 빠진 뒤 주 2편에서 줄임
 //   node tools/blog-ai/generate.mjs --dry-run    API 호출 없이 다음에 쓸 글(사례·주제)만 출력
 //   node tools/blog-ai/generate.mjs --check-key  글을 쓰지 않고 API 키가 작동하는지만 확인(모델 목록 조회 + 같은 옵션으로 16토큰 호출 1번)
 // 실제 배송 사례: content/cases/*.json(작성법은 content/cases/README.md). 사례에 적힌 사실만 쓰고 지어내지 않는다.
@@ -292,7 +292,7 @@ async function main() {
   }
   const topics = JSON.parse(fs.readFileSync(TOPICS, 'utf8'));
   const cases = loadCases();
-  if (flag('--weekly') && !cases.length && new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date()) === 'Wed') { console.log('수요일 회차: 쓸 실제 사례가 없어 쉽니다(사례가 없는 주는 월·금 2편).'); return; }
+  if (flag('--weekly') && !cases.length && new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date()) !== 'Fri') { console.log('쓸 실제 사례가 없어 이번 회차는 쉽니다(사례가 없는 주는 금요일 1편).'); return; }
   if (flag('--dry-run')) { const n = cases.length ? caseTopic(cases[0], topics) : topics.find(t => t.status === 'todo') || {}; console.log(`다음 글: ${cases.length ? `실제 사례 ${cases[0].file} (대기 ${cases.length}건)` : `일반 주제 ${n.id}`}\n제목 키워드: ${n.titleKeyword || '없음'}\n분류: ${n.category}${cases.length ? caseBlock(cases[0]) : ''}`); return; }
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
   const client = new Anthropic(); // ANTHROPIC_API_KEY 등 환경 자격 증명 사용
@@ -324,7 +324,7 @@ async function main() {
 
   async function writeOne(topic) {
     const cur = loadPosts(BLOG);
-    const slugs = new Set(cur.map(p => p.slug));
+    const slugs = new Set([...cur.map(p => p.slug), ...Object.keys(JSON.parse(fs.readFileSync(path.join(BLOG, '_merged.json'), 'utf8')))]); // 합친 글의 옛 주소(301)도 다시 쓰지 않는다
     const numbers = topic.case ? new Set([...allowed, ...allowedNumbers(JSON.stringify(topic.case))]) : allowed; // 사례 글은 그 사례의 숫자까지 허용
     const messages = [{ role: 'user', content: userMsg(topic, cur, today) }];
     let out, v;

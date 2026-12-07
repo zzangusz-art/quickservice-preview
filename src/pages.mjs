@@ -1,5 +1,5 @@
 // 하위 페이지 본문
-import { AREAS, AREA_CITIES, AREA_FAQ, areaKw } from './data.mjs';
+import { AREAS, AREA_CITIES, AREA_FAQ, areaKw, CITIES } from './data.mjs';
 import { SITE, SERVICES, START_FARES, FARE_RULES, SAVE_TIPS, MARKET, CHECKLIST, FAQ, FAQ_CATS, SMALL_VEHICLES, TRUCKS, TRUCK_LIMITS, BODY_TYPES, CARGO_TYPES, INTERCITY, INTERCITY_NOTE, MOTO_TIME, MOTO_SIZE, BUSINESS, PAYMENT, COMPANY_INTRO, ASOF, ASOF_LABEL, avg } from './data.mjs';
 import { esc, won, kdate, photo } from './lib.mjs';
 import { ico, koreaMap } from './art.mjs';
@@ -174,15 +174,31 @@ export function intercity(u, posts) {
 }
 
 // ── 요금 안내 ───────────────────────────────────────
+// 서울·경기 → 지방 도시별 시작 요금표. 구간·금액·시간은 모두 INTERCITY(연계배송 안내 구간)에서 만든다
+function cityFares(u, posts) {
+  const pub = new Map(posts.map(p => [p.slug, p]));
+  const order = ['busan', 'daegu', 'daejeon', 'gwangju', 'ulsan', 'iksan', 'mokpo', 'pohang', 'yeosu', 'jeju'];
+  const row = c => {
+    const name = CITIES[c].name, hit = AREA_CITIES.list.find(([n, s, l]) => n === name && s && pub.has(s) && !/용달/.test(l || ''));
+    return `<tr><th scope="row">${hit ? `<a href="${u('blog/' + hit[1] + '/')}">${name}</a>` : name}</th>${INTERCITY.map(m => `<td>${m.cities.includes(c) ? `${won(m.from)}~` : '<span class="muted" aria-label="안내 구간 아님">—</span>'}</td>`).join('')}</tr>`;
+  };
+  return `<section class="sec" id="city"><div class="wrap wrap-narrow">
+      <div class="sec-hd sec-hd-left"><h2>서울에서 부산·대구·대전까지 퀵 비용</h2><p class="sec-lead">작은 짐은 차를 통째로 보내지 않고 ${INTERCITY.map(m => m.short).join('·')}에 실어 그날 문 앞까지 보냅니다. 서울에서 부산까지는 KTX·고속버스 연계가 ${won(INTERCITY[0].from)}부터, 항공 연계가 ${won(INTERCITY[2].from)}부터입니다.</p></div>
+      <div class="tbl-scroll"><table class="tbl tbl-city"><thead><tr><th scope="col">서울·경기 ↔</th>${INTERCITY.map(m => `<th scope="col">${m.short} 연계<br>최대 ${m.hours}시간</th>`).join('')}</tr></thead><tbody>${order.map(row).join('')}</tbody></table></div>
+      <p class="muted" style="margin-top:12px">${ASOF_LABEL} 기준 시작 요금이며 ${SITE.vat}입니다. 화물 규격과 거리에 따라 차등이 있고, 왕복은 100%, 영업 외 시간 운행 구간은 30~50% 할증이 붙습니다. 고속버스 연계는 표의 5대 광역시 외에 주요 도시로도 갑니다. 도시가 표에 없거나 큰 화물이면 전화로 확인해 주세요.</p>
+      <p class="area-more"><a class="link-arrow" href="${u('services/intercity/')}">연계배송 자세히${ico('arrow', 'ico-s')}</a></p>
+    </div></section>`;
+}
 export function pricing(u, posts) {
   const crumbs = [{ name: '홈', href: '' }, { name: '요금 안내', href: 'pricing/' }];
   return [
-    subHero({}, u, { eyebrow: `요금 안내 · ${ASOF_LABEL} 기준`, h1: '퀵서비스 요금, 무엇으로 정해지고 언제 달라지나', lead: `${FARE_RULES.basis} 아래 금액은 모두 시작 요금이며 ${SITE.vat}입니다.`, crumbs,
+    subHero({}, u, { eyebrow: `요금 안내 · ${ASOF_LABEL} 기준`, h1: '퀵서비스 요금표, 차량·구간별 시작 요금과 할증 기준', lead: `${FARE_RULES.basis} 아래 금액은 모두 시작 요금이며 ${SITE.vat}입니다.`, crumbs,
       aside: specCard(`<div class="spec-big"><span>오토바이 퀵</span><strong>8,000원~</strong></div>`, [['다마스', '20,000원~'], ['1톤 용달', '40,000원~'], ['KTX·고속버스 연계', '25,000원~'], ['항공 연계', '40,000원~']]) }),
     `<section class="sec"><div class="wrap">
-      <div class="sec-hd"><h2>퀵서비스 요금표 — 서비스별 시작 요금</h2><p class="sec-lead">시작 요금은 가장 가까운 구간의 기본요금입니다. 실제 요금은 접수할 때 거리와 물건을 확인하고 먼저 안내합니다.</p></div>
+      <div class="sec-hd"><h2>오토바이·다마스·1톤·지방 연계, 얼마부터인가요?</h2><p class="sec-lead">시작 요금은 가장 가까운 구간의 기본요금입니다. 실제 요금은 접수할 때 거리와 물건을 확인하고 먼저 안내합니다.</p></div>
       <div class="fare-grid">${START_FARES.map(f => `<a class="fare" href="${u(f.href)}"><span class="fare-k">${f.label}</span><strong class="fare-v">${f.from.toLocaleString('ko-KR')}원<small>~</small></strong><span class="fare-n">${f.note}</span></a>`).join('')}</div>
     </div></section>
+    ${cityFares(u, posts)}
     <section class="sec sec-soft"><div class="wrap prose-grid">
       <div class="prose">
         <h2 id="add">추가 요금은 언제 붙나요?</h2>
@@ -204,7 +220,7 @@ export function pricing(u, posts) {
         <h2 id="save">요금을 줄이는 방법</h2>
         <ol class="steps-num">${SAVE_TIPS.map(t => `<li><strong>${t.t}</strong> — ${t.d}</li>`).join('')}</ol>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#add">추가 요금 기준</a><a href="#round">왕복·취소</a><a href="#pay">결제</a><a href="#save">요금 줄이기</a><a href="#compare">타사 요금 비교</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#city">지방 도시별 비용</a><a href="#add">추가 요금 기준</a><a href="#round">왕복·취소</a><a href="#pay">결제</a><a href="#save">요금 줄이기</a><a href="#compare">타사 요금 비교</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>
     ${compareSection()}`,
     faqBlock('pricing', '요금에 관해 자주 묻는 질문'), related(u, posts, ['요금', '할증', '비용']), ctaBand(u),
@@ -577,7 +593,7 @@ export function areaPage(u, posts) {
     <div class="wrap">
       <div class="sec-hd sec-hd-left"><p class="eyebrow">${a.name} · ${a.unitLabel}</p><h2 id="ar-${a.id}">${a.short}퀵, ${a.unitLabel} 어디서든</h2><p class="sec-lead">${a.lead}</p></div>
       <ul class="area-units" aria-label="${a.short} ${a.unitLabel}">${a.units.map(([n, s]) => chip(areaKw(n) + '퀵', s, a.hub)).join('')}</ul>
-      ${guides([...a.units.map(x => x[1]), ...(a.extra || [])].filter(Boolean), a.hub)}
+      ${guides(a.units.map(x => x[1]).filter(Boolean), a.hub)}
     </div>
   </section>`).join('');
   const cities = `

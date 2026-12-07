@@ -9,11 +9,12 @@
       "안산퀵 안산퀵서비스 비용"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-02",
     "slug": "ansan-quick-cost",
-    "date": "2026-11-10"
+    "date": "2026-11-10",
+    "mergedInto": "ansan-siheung-quick"
   },
   {
     "id": "nb-224131510342",
@@ -25,11 +26,12 @@
       "남양주퀵 남양주퀵서비스 비용"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-02",
     "slug": "namyangju-quick-cost",
-    "date": "2026-11-10"
+    "date": "2026-11-10",
+    "mergedInto": "gyeonggi-quick-service"
   },
   {
     "id": "nb-224134858406",
@@ -41,11 +43,12 @@
       "대구용달 비용"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-05",
     "slug": "daegu-yongdal-cost",
-    "date": "2026-11-10"
+    "date": "2026-11-10",
+    "mergedInto": "daegu-same-day-quick"
   },
   {
     "id": "nb-224134867155",
@@ -73,11 +76,12 @@
       "하남퀵 하남퀵서비스 가격"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-06",
     "slug": "hanam-quick-price",
-    "date": "2026-11-11"
+    "date": "2026-11-11",
+    "mergedInto": "gyeonggi-quick-service"
   },
   {
     "id": "nb-224136394280",
@@ -89,11 +93,12 @@
       "일산퀵 일산퀵서비스 비용 가격"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-06",
     "slug": "ilsan-quick-cost",
-    "date": "2026-11-11"
+    "date": "2026-11-11",
+    "mergedInto": "ilsan-goyang-quick"
   },
   {
     "id": "nb-224137641657",
@@ -105,11 +110,12 @@
       "인천터미널택배 비용"
     ],
     "service": "intercity",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-07",
     "slug": "incheon-terminal-parcel-cost",
-    "date": "2026-11-12"
+    "date": "2026-11-12",
+    "mergedInto": "express-bus-parcel"
   },
   {
     "id": "nb-224137655936",
@@ -121,11 +127,12 @@
       "수원터미널택배 요금"
     ],
     "service": "intercity",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-07",
     "slug": "suwon-terminal-parcel-fare",
-    "date": "2026-11-12"
+    "date": "2026-11-12",
+    "mergedInto": "express-bus-parcel"
   },
   {
     "id": "nb-224139022386",
@@ -137,11 +144,12 @@
       "용인용달 용인화물"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-08",
     "slug": "yongin-yongdal-cargo",
-    "date": "2026-11-12"
+    "date": "2026-11-12",
+    "mergedInto": "yongin-quick"
   },
   {
     "id": "nb-224139033852",
@@ -153,11 +161,12 @@
       "김해용달 화물차 가격"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-08",
     "slug": "gimhae-yongdal-price",
-    "date": "2026-11-13"
+    "date": "2026-11-13",
+    "mergedInto": "nationwide-cargo-yongdal"
   },
   {
     "id": "nb-224140353929",
@@ -169,11 +178,12 @@
       "부평퀵 부평퀵서비스 요금"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-09",
     "slug": "bupyeong-quick-fare",
-    "date": "2026-11-13"
+    "date": "2026-11-13",
+    "mergedInto": "incheon-quick-service"
   },
   {
     "id": "nb-224140365927",
@@ -185,11 +195,12 @@
       "청주용달"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-09",
     "slug": "cheongju-yongdal",
-    "date": "2026-11-13"
+    "date": "2026-11-13",
+    "mergedInto": "nationwide-cargo-yongdal"
   },
   {
     "id": "nb-224143493802",
@@ -201,11 +212,12 @@
       "안성용달 기업화물"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-12",
     "slug": "anseong-yongdal-business",
-    "date": "2026-11-16"
+    "date": "2026-11-16",
+    "mergedInto": "company-monthly-settlement"
   },
   {
     "id": "nb-224143507309",
@@ -217,11 +229,12 @@
       "울산용달 기업물류"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-12",
     "slug": "ulsan-yongdal-logistics",
-    "date": "2026-11-20"
+    "date": "2026-11-20",
+    "mergedInto": "nationwide-cargo-yongdal"
   },
   {
     "id": "nb-224144847587",
@@ -233,11 +246,12 @@
       "경기도퀵 경기도퀵서비스 요금"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-13",
     "slug": "gyeonggi-quick-fare",
-    "date": "2026-11-23"
+    "date": "2026-11-23",
+    "mergedInto": "gyeonggi-quick-service"
   },
   {
     "id": "nb-224144858208",
@@ -249,11 +263,12 @@
       "파주퀵 파주퀵서비스 요금"
     ],
     "service": "",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-13",
     "slug": "paju-quick-fare",
-    "date": "2026-11-27"
+    "date": "2026-11-27",
+    "mergedInto": "gyeonggi-quick-service"
   },
   {
     "id": "nb-224146160145",
@@ -265,11 +280,12 @@
       "동서울터미널택배"
     ],
     "service": "intercity",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-14",
     "slug": "dongseoul-terminal-parcel",
-    "date": "2026-11-30"
+    "date": "2026-11-30",
+    "mergedInto": "express-bus-parcel"
   },
   {
     "id": "nb-224146172422",
@@ -281,11 +297,12 @@
       "강남터미널택배"
     ],
     "service": "intercity",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-14",
     "slug": "gangnam-terminal-parcel",
-    "date": "2026-12-04"
+    "date": "2026-12-04",
+    "mergedInto": "express-bus-parcel"
   },
   {
     "id": "nb-224147476391",
@@ -297,11 +314,12 @@
       "전국화물 신용결제"
     ],
     "service": "truck",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-15",
     "slug": "nationwide-cargo-credit-payment",
-    "date": "2026-12-07"
+    "date": "2026-12-07",
+    "mergedInto": "company-monthly-settlement"
   },
   {
     "id": "nb-224147487406",
@@ -329,11 +347,12 @@
       "다마스퀵 실시간 상담"
     ],
     "service": "damas-labo",
-    "status": "scheduled",
+    "status": "merged",
     "source": "naver",
     "naverDate": "2026-01-16",
     "slug": "damas-quick-live-consult",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "mergedInto": "how-to-order-quick"
   },
   {
     "id": "nb-224148755605",
@@ -345,7 +364,7 @@
       "다마스용달 신용결제"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-16"
   },
@@ -359,7 +378,7 @@
       "라보용달 전국용달"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-19"
   },
@@ -373,7 +392,7 @@
       "서울퀵비용 온라인접수 비용"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-19"
   },
@@ -387,7 +406,7 @@
       "서울퀵가격 카톡상담"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-20"
   },
@@ -401,7 +420,7 @@
       "KTX특송 전국퀵"
     ],
     "service": "intercity",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-20"
   },
@@ -415,7 +434,7 @@
       "고속버스택배 전국퀵"
     ],
     "service": "intercity",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-21"
   },
@@ -429,7 +448,7 @@
       "남양주 용달 오토바이퀵"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-21"
   },
@@ -443,7 +462,7 @@
       "이천용달 이천퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-22"
   },
@@ -457,7 +476,7 @@
       "용인퀵 용인용달 요금조회"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-22"
   },
@@ -471,7 +490,7 @@
       "라보퀵 실시간상담"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-23"
   },
@@ -485,7 +504,7 @@
       "고양퀵 일산용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-23"
   },
@@ -499,7 +518,7 @@
       "퀵서비스요금 카카오톡"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-26"
   },
@@ -513,7 +532,7 @@
       "인천용달 인천퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-26"
   },
@@ -527,7 +546,7 @@
       "포천퀵 포천용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-27"
   },
@@ -541,7 +560,7 @@
       "남양주부산퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-27"
   },
@@ -555,7 +574,7 @@
       "퀵택배 요금 카톡상담"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-27"
   },
@@ -569,7 +588,7 @@
       "퀵비용 퀵가격 연중무휴로"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-28"
   },
@@ -583,7 +602,7 @@
       "용달 거래명세서"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-28"
   },
@@ -597,7 +616,7 @@
       "서울대구퀵 버스화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-28"
   },
@@ -611,7 +630,7 @@
       "서울부산퀵 용달 가격"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-29"
   },
@@ -625,7 +644,7 @@
       "서울대전퀵 가격"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-01-29"
   },
@@ -639,7 +658,7 @@
       "강남퀵 강남퀵서비스 요금"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-02"
   },
@@ -653,7 +672,7 @@
       "경기도용달 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-02"
   },
@@ -667,7 +686,7 @@
       "오토바이퀵서비스 요금"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-03"
   },
@@ -681,7 +700,7 @@
       "이천용달 여주용달 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-03"
   },
@@ -695,7 +714,7 @@
       "부산대전용달 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-04"
   },
@@ -709,7 +728,7 @@
       "평택퀵 트럭 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-04"
   },
@@ -723,7 +742,7 @@
       "오창용달 가격"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-05"
   },
@@ -737,7 +756,7 @@
       "천호동퀵 천호동용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-05"
   },
@@ -751,7 +770,7 @@
       "논산용달 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-06"
   },
@@ -765,7 +784,7 @@
       "목동퀵 목동화물 요금"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-06"
   },
@@ -779,7 +798,7 @@
       "하남퀵 하남화물 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-09"
   },
@@ -793,7 +812,7 @@
       "안산퀵 안산용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-09"
   },
@@ -807,7 +826,7 @@
       "구리퀵 구리화물 가격"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-10"
   },
@@ -821,7 +840,7 @@
       "별내동퀵 별내동용달 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-10"
   },
@@ -835,7 +854,7 @@
       "여의도퀵 여의도퀵서비스 신용결제로"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-11"
   },
@@ -849,7 +868,7 @@
       "안성퀵 안성용달 1톤~5톤"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-11"
   },
@@ -863,7 +882,7 @@
       "인천퀵 인천퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-12"
   },
@@ -877,7 +896,7 @@
       "당진용달 화물운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-12"
   },
@@ -891,7 +910,7 @@
       "수원퀵 수원퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-13"
   },
@@ -905,7 +924,7 @@
       "천안퀵배송 천안용달 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-13"
   },
@@ -919,7 +938,7 @@
       "양주 퀵서비스 화물 월계약업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-19"
   },
@@ -933,7 +952,7 @@
       "퀵서비스 비용 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-19"
   },
@@ -947,7 +966,7 @@
       "아산 화물운송 계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-20"
   },
@@ -961,7 +980,7 @@
       "부산퀵배송 택배"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-20"
   },
@@ -975,7 +994,7 @@
       "대전화물용달 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-24"
   },
@@ -989,7 +1008,7 @@
       "청주용달 청주퀵 계산서발행"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-24"
   },
@@ -1003,7 +1022,7 @@
       "오창퀵 오창화물 월정산이"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-24"
   },
@@ -1017,7 +1036,7 @@
       "군포퀵 군포퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-25"
   },
@@ -1031,7 +1050,7 @@
       "이천퀵 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-25"
   },
@@ -1045,7 +1064,7 @@
       "안성퀵 안성화물운송 월계약업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-26"
   },
@@ -1059,7 +1078,7 @@
       "퀵배송비용 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-26"
   },
@@ -1073,7 +1092,7 @@
       "대전용달 대전화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-02-27"
   },
@@ -1087,7 +1106,7 @@
       "서울퀵 서울퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-04"
   },
@@ -1101,7 +1120,7 @@
       "대구화물 운송계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-04"
   },
@@ -1115,7 +1134,7 @@
       "다마스퀵서비스 월정산"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-05"
   },
@@ -1129,7 +1148,7 @@
       "논현동퀵 역삼동퀵 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-05"
   },
@@ -1143,7 +1162,7 @@
       "부평퀵 송도퀵 비용"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-05"
   },
@@ -1157,7 +1176,7 @@
       "송도용달 인천용달 화물계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-05"
   },
@@ -1171,7 +1190,7 @@
       "군포용달 군포화물 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-06"
   },
@@ -1185,7 +1204,7 @@
       "퀵서비스가격 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-06"
   },
@@ -1199,7 +1218,7 @@
       "전국 화물용달 계산서발행"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-07"
   },
@@ -1213,7 +1232,7 @@
       "음성 퀵화물운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-07"
   },
@@ -1227,7 +1246,7 @@
       "오토바이퀵비용 월정산"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-09"
   },
@@ -1241,7 +1260,7 @@
       "서울 퀵 비용"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-09"
   },
@@ -1255,7 +1274,7 @@
       "화성퀵 용달 운송계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-09"
   },
@@ -1269,7 +1288,7 @@
       "서울화물용달 운송계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-10"
   },
@@ -1283,7 +1302,7 @@
       "고속버스택배 KTX특송 요금"
     ],
     "service": "intercity",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-10"
   },
@@ -1297,7 +1316,7 @@
       "고속버스퀵 KTX퀵"
     ],
     "service": "intercity",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-10"
   },
@@ -1311,7 +1330,7 @@
       "김포퀵 김포퀵서비스 신용결제"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-10"
   },
@@ -1325,7 +1344,7 @@
       "원주용달 화물운송 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-11"
   },
@@ -1339,7 +1358,7 @@
       "동서울터미널퀵 지방화물"
     ],
     "service": "intercity",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-11"
   },
@@ -1353,7 +1372,7 @@
       "오토바이퀵 가격 월정산"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-11"
   },
@@ -1367,7 +1386,7 @@
       "가산동퀵 가산동퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-11"
   },
@@ -1381,7 +1400,7 @@
       "다마스용달 요금 월정산"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-11"
   },
@@ -1395,7 +1414,7 @@
       "안성 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-12"
   },
@@ -1409,7 +1428,7 @@
       "평택 물류센터 배송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-12"
   },
@@ -1423,7 +1442,7 @@
       "기업 화물 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-13"
   },
@@ -1437,7 +1456,7 @@
       "세금계산서 발행 가능한 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-13"
   },
@@ -1451,7 +1470,7 @@
       "진천 음성 물류센터 배송"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-16"
   },
@@ -1465,7 +1484,7 @@
       "기업 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-16"
   },
@@ -1479,7 +1498,7 @@
       "이천 물류센터 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-17"
   },
@@ -1493,7 +1512,7 @@
       "정기 배송 화물 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-17"
   },
@@ -1507,7 +1526,7 @@
       "물류센터 월 계약 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-18"
   },
@@ -1521,7 +1540,7 @@
       "고정 거래 운송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-18"
   },
@@ -1535,7 +1554,7 @@
       "천안 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-19"
   },
@@ -1549,7 +1568,7 @@
       "물류센터 배송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-19"
   },
@@ -1563,7 +1582,7 @@
       "전국 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-20"
   },
@@ -1577,7 +1596,7 @@
       "전국 납품 가능 화물차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-20"
   },
@@ -1591,7 +1610,7 @@
       "유통 물류 운송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-23"
   },
@@ -1605,7 +1624,7 @@
       "도매 납품 배송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-23"
   },
@@ -1619,7 +1638,7 @@
       "청주 기업화물 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-24"
   },
@@ -1633,7 +1652,7 @@
       "세금계산서 발행 가능한 퀵서비스"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-24"
   },
@@ -1647,7 +1666,7 @@
       "전국 납품 가능한 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-25"
   },
@@ -1661,7 +1680,7 @@
       "서울 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-25"
   },
@@ -1675,7 +1694,7 @@
       "서울퀵 서울퀵서비스 추천"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-26"
   },
@@ -1689,7 +1708,7 @@
       "인천 정기 배송 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-26"
   },
@@ -1703,7 +1722,7 @@
       "기업화물 월 계약 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-27"
   },
@@ -1717,7 +1736,7 @@
       "남양주 고정 거래 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-27"
   },
@@ -1731,7 +1750,7 @@
       "인천 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-30"
   },
@@ -1745,7 +1764,7 @@
       "진천 공장 납품 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-30"
   },
@@ -1759,7 +1778,7 @@
       "이천 자재 운송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-31"
   },
@@ -1773,7 +1792,7 @@
       "용인 물류센터 배송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-03-31"
   },
@@ -1787,7 +1806,7 @@
       "충주 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-01"
   },
@@ -1801,7 +1820,7 @@
       "경기 남부 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-01"
   },
@@ -1815,7 +1834,7 @@
       "평택 공단 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-02"
   },
@@ -1829,7 +1848,7 @@
       "시화공단 납품 운송"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-02"
   },
@@ -1843,7 +1862,7 @@
       "부산 공장 화물차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-03"
   },
@@ -1857,7 +1876,7 @@
       "김포 물류센터 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-03"
   },
@@ -1871,7 +1890,7 @@
       "세금계산서 가능한 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-06"
   },
@@ -1885,7 +1904,7 @@
       "법인 카드 결제 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-06"
   },
@@ -1899,7 +1918,7 @@
       "거래 명세서 발행 가능한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-08"
   },
@@ -1913,7 +1932,7 @@
       "안성 물류센터 배송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-08"
   },
@@ -1927,7 +1946,7 @@
       "세종 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-10"
   },
@@ -1941,7 +1960,7 @@
       "수원 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-10"
   },
@@ -1955,7 +1974,7 @@
       "용인 기업화물 장기계약 시간"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-13"
   },
@@ -1969,7 +1988,7 @@
       "경기광주 기업화물 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-13"
   },
@@ -1983,7 +2002,7 @@
       "김포 기업화물 장기계약 퀵서비스"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-14"
   },
@@ -1997,7 +2016,7 @@
       "세금계산서 발행 가능한 퀵서비스업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-14"
   },
@@ -2011,7 +2030,7 @@
       "진천 음성 물류센터 화물용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-15"
   },
@@ -2025,7 +2044,7 @@
       "반도체 부품퀵/행사장비퀵/세금계산서 발행퀵/ 법인카드결제퀵/거래명세서퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-15"
   },
@@ -2039,7 +2058,7 @@
       "리프트차량 지방화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-16"
   },
@@ -2053,7 +2072,7 @@
       "전국 다마스퀵서비스 월정산 추천받고"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-16"
   },
@@ -2067,7 +2086,7 @@
       "전국 오토바이퀵서비스 요금 월정산"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-17"
   },
@@ -2081,7 +2100,7 @@
       "전국 바이크용달 요금조회 내"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-17"
   },
@@ -2095,7 +2114,7 @@
       "전국퀵서비스 KTX특송 고속버스화물 전국"
     ],
     "service": "intercity",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-20"
   },
@@ -2109,7 +2128,7 @@
       "도매 납품 퀵서비스배송 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-21"
   },
@@ -2123,7 +2142,7 @@
       "세금계산서 발행 가능한 서울퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-21"
   },
@@ -2137,7 +2156,7 @@
       "세금계산서 발행 가능한 인천퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-22"
   },
@@ -2151,7 +2170,7 @@
       "세금계산서 발행 가능한 수원퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-22"
   },
@@ -2165,7 +2184,7 @@
       "대전용달 화물운송 업체 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-23"
   },
@@ -2179,7 +2198,7 @@
       "대구용달 화물운송 업체 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-23"
   },
@@ -2193,7 +2212,7 @@
       "유통 물류 퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-25"
   },
@@ -2207,7 +2226,7 @@
       "부산용달 화물운송 업체 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-25"
   },
@@ -2221,7 +2240,7 @@
       "용인퀵 용인퀵서비스 월정산 물류가"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-28"
   },
@@ -2235,7 +2254,7 @@
       "청주 정기 배송 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-28"
   },
@@ -2249,7 +2268,7 @@
       "여주 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-29"
   },
@@ -2263,7 +2282,7 @@
       "퀵서비스"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-04-29"
   },
@@ -2277,7 +2296,7 @@
       "평택퀵 평택퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-04"
   },
@@ -2291,7 +2310,7 @@
       "대전 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-04"
   },
@@ -2305,7 +2324,7 @@
       "인천 공단 용달 요금"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-06"
   },
@@ -2319,7 +2338,7 @@
       "부천 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-06"
   },
@@ -2333,7 +2352,7 @@
       "인천 공장 화물차 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-08"
   },
@@ -2347,7 +2366,7 @@
       "여주 물류센터 용달 짐"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-08"
   },
@@ -2361,7 +2380,7 @@
       "세금계산서 가능한 다마스퀵서비스"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-09"
   },
@@ -2375,7 +2394,7 @@
       "법인 카드 결제 오토바이퀵서비스"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-11"
   },
@@ -2389,7 +2408,7 @@
       "거래 명세서 발행 퀵서비스업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-12"
   },
@@ -2403,7 +2422,7 @@
       "인천 기업화물 장기계약 든든한"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-13"
   },
@@ -2417,7 +2436,7 @@
       "김포 기업화물 장기계약 보낼"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-13"
   },
@@ -2431,7 +2450,7 @@
       "일산 기업화물 장기계약 퀵서비스"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-14"
   },
@@ -2445,7 +2464,7 @@
       "서류퀵 전국퀵 퀵서비스업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-14"
   },
@@ -2459,7 +2478,7 @@
       "남양주 물류센터 화물용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-15"
   },
@@ -2473,7 +2492,7 @@
       "이천퀵 이천퀵서비스 요금 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-15"
   },
@@ -2487,7 +2506,7 @@
       "강남퀵 강남퀵서비스 장부결제"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-19"
   },
@@ -2501,7 +2520,7 @@
       "다마스용달 월정산 내역서"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-19"
   },
@@ -2515,7 +2534,7 @@
       "전국 오토바이퀵서비스 카드결제 현금이"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-19"
   },
@@ -2529,7 +2548,7 @@
       "전국 오토바이용달 요금조회"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-19"
   },
@@ -2543,7 +2562,7 @@
       "양주 기업화물 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-20"
   },
@@ -2557,7 +2576,7 @@
       "양주퀵 양주퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-21"
   },
@@ -2571,7 +2590,7 @@
       "서울 퀵서비스배송 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-21"
   },
@@ -2585,7 +2604,7 @@
       "세금계산서 발행 가능한 안성퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-22"
   },
@@ -2599,7 +2618,7 @@
       "세금계산서 발행 가능한 송도퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-22"
   },
@@ -2613,7 +2632,7 @@
       "세금계산서 발행 가능한 남양주퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-26"
   },
@@ -2627,7 +2646,7 @@
       "경기도용달 화물운송 업체 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-26"
   },
@@ -2641,7 +2660,7 @@
       "청주 오창용달 화물운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-27"
   },
@@ -2655,7 +2674,7 @@
       "서울 오토바이퀵서비스 요금조회"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-27"
   },
@@ -2669,7 +2688,7 @@
       "서울용달 화물운송 업체 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-28"
   },
@@ -2683,7 +2702,7 @@
       "일산퀵 일산퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-28"
   },
@@ -2697,7 +2716,7 @@
       "화성 정기 배송 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-29"
   },
@@ -2711,7 +2730,7 @@
       "퀵서비스다 퀵화물 월정산"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-05-29"
   },
@@ -2725,7 +2744,7 @@
       "군포 고정 거래 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-01"
   },
@@ -2739,7 +2758,7 @@
       "군포 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-01"
   },
@@ -2753,7 +2772,7 @@
       "오토바이퀵서비스 제조업 퀵배송"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-02"
   },
@@ -2767,7 +2786,7 @@
       "안산 자재 운송 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-02"
   },
@@ -2781,7 +2800,7 @@
       "안양 물류센터 배송 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-04"
   },
@@ -2795,7 +2814,7 @@
       "안양퀵 안양퀵서비스 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-04"
   },
@@ -2809,7 +2828,7 @@
       "안산 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-05"
   },
@@ -2823,7 +2842,7 @@
       "안산 공단 용달 요금"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-05"
   },
@@ -2837,7 +2856,7 @@
       "김포 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-08"
   },
@@ -2851,7 +2870,7 @@
       "평택 공장 화물차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-09"
   },
@@ -2865,7 +2884,7 @@
       "화성 물류센터 용달 제"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-09"
   },
@@ -2879,7 +2898,7 @@
       "월정산 가능한 다마스퀵서비스 정산"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-10"
   },
@@ -2893,7 +2912,7 @@
       "법인 카드 결제 퀵서비스요금"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-10"
   },
@@ -2907,7 +2926,7 @@
       "정산서 월정산 퀵서비스업체 매번"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-11"
   },
@@ -2921,7 +2940,7 @@
       "경기광주 기업화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-11"
   },
@@ -2935,7 +2954,7 @@
       "기업 화물 운송 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-12"
   },
@@ -2949,7 +2968,7 @@
       "성수동 공방 자재 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-12"
   },
@@ -2963,7 +2982,7 @@
       "정기 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-15"
   },
@@ -2977,7 +2996,7 @@
       "화물 운송 업체 추천받고"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-15"
   },
@@ -2991,7 +3010,7 @@
       "물류 대행 업체 추천"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-16"
   },
@@ -3005,7 +3024,7 @@
       "화물 고정차 계약 운임조회"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-16"
   },
@@ -3019,7 +3038,7 @@
       "고정 배차 업체 장부결제"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-17"
   },
@@ -3033,7 +3052,7 @@
       "수도권 기업 물류"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-17"
   },
@@ -3047,7 +3066,7 @@
       "화물 운송 세금계산서 발급"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-18"
   },
@@ -3061,7 +3080,7 @@
       "강남 역삼동 오토바이 급행"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-18"
   },
@@ -3075,7 +3094,7 @@
       "공장 자재 운송 월정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-19"
   },
@@ -3089,7 +3108,7 @@
       "산업단지 화물 배차 예약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-19"
   },
@@ -3103,7 +3122,7 @@
       "기계 운반 화물차 세금계산서"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-22"
   },
@@ -3117,7 +3136,7 @@
       "팔레트 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-22"
   },
@@ -3131,7 +3150,7 @@
       "공장 화물 퀵 전국"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-23"
   },
@@ -3145,7 +3164,7 @@
       "당일 급행 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-23"
   },
@@ -3159,7 +3178,7 @@
       "서울 중구 명동 서류"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-24"
   },
@@ -3173,7 +3192,7 @@
       "가산디지털단지 퀵서비스 추천 많이"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-24"
   },
@@ -3187,7 +3206,7 @@
       "부품 긴급 수송 정산서"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-25"
   },
@@ -3201,7 +3220,7 @@
       "전국 공장 화물 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-25"
   },
@@ -3215,7 +3234,7 @@
       "사무실 서류 퀵 정산"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-26"
   },
@@ -3229,7 +3248,7 @@
       "긴급 샘플 퀵서비스"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-26"
   },
@@ -3243,7 +3262,7 @@
       "오토바이 급행 퀵 업체"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-29"
   },
@@ -3257,7 +3276,7 @@
       "수도권 당일 퀵서비스 속도가"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-29"
   },
@@ -3271,7 +3290,7 @@
       "세무서 서류 퀵 긴급하게"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-30"
   },
@@ -3285,7 +3304,7 @@
       "이천 물류창고 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-06-30"
   },
@@ -3299,7 +3318,7 @@
       "장거리 오토바이 퀵 안심하고"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-01"
   },
@@ -3313,7 +3332,7 @@
       "여의도 사무실 긴급 퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-01"
   },
@@ -3327,7 +3346,7 @@
       "마곡지구 기업 물류 대행"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-02"
   },
@@ -3341,7 +3360,7 @@
       "서류 당일 배송 급할수록"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-02"
   },
@@ -3355,7 +3374,7 @@
       "시화공단 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-03"
   },
@@ -3369,7 +3388,7 @@
       "반월공단 5톤 트럭 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-03"
   },
@@ -3383,7 +3402,7 @@
       "남동공단 화물 운송 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-06"
   },
@@ -3397,7 +3416,7 @@
       "안산 공장 자재 운송"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-06"
   },
@@ -3411,7 +3430,7 @@
       "시흥 1톤 용달 비용"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-07"
   },
@@ -3425,7 +3444,7 @@
       "용인 기흥구 5톤 윙바디"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-07"
   },
@@ -3439,7 +3458,7 @@
       "일산 공장 자재 1톤"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-08"
   },
@@ -3453,7 +3472,7 @@
       "파주 출판단지 화물 퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-08"
   },
@@ -3467,7 +3486,7 @@
       "양주 공단 전국 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-09"
   },
@@ -3481,7 +3500,7 @@
       "남양주 화물 배차 업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-09"
   },
@@ -3495,7 +3514,7 @@
       "판교테크노밸리정기배차"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-10"
   },
@@ -3509,7 +3528,7 @@
       "분당정자동오피스퀵 사무실 간 물건"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-10"
   },
@@ -3523,7 +3542,7 @@
       "송파문정법조타운퀵 빠른 서류 수발"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-13"
   },
@@ -3537,7 +3556,7 @@
       "상암DMC미디어회사퀵 복잡한 길도 문제"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-13"
   },
@@ -3551,7 +3570,7 @@
       "종로을지로세무사퀵 급한 서류 송부할"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-14"
   },
@@ -3565,7 +3584,7 @@
       "마곡지구신도시기업퀵 B2B 물류 충분히"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-14"
   },
@@ -3579,7 +3598,7 @@
       "서초동법조타운서류퀵 서류 하나로 승패가"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-15"
   },
@@ -3593,7 +3612,7 @@
       "수원인계동비즈니스퀵 제"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-15"
   },
@@ -3607,7 +3626,7 @@
       "의정부법원근처서류퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-16"
   },
@@ -3621,7 +3640,7 @@
       "서울전역오토바이퀵월장부 편리하고"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-16"
   },
@@ -3635,7 +3654,7 @@
       "동대문도매시장사입퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-20"
   },
@@ -3649,7 +3668,7 @@
       "남대문시장사업자퀵 아무리"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-20"
   },
@@ -3663,7 +3682,7 @@
       "용산전자상가조립PC퀵 민감하고 예민한 물건도"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-21"
   },
@@ -3677,7 +3696,7 @@
       "하남미사쇼핑몰사무실퀵 고객에게 빠른 배송이"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-21"
   },
@@ -3691,7 +3710,7 @@
       "영등포타임스퀘어매장퀵 매장 사이사이 이음매가"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-22"
   },
@@ -3705,7 +3724,7 @@
       "여의도더현대재고이동퀵 재고가 많아도 저희가"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-22"
   },
@@ -3719,7 +3738,7 @@
       "수원스타필드매장간퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-23"
   },
@@ -3733,7 +3752,7 @@
       "인천송도현대아울렛퀵 빠른 운송이"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-23"
   },
@@ -3747,7 +3766,7 @@
       "안산유통상가긴급퀵 급할수록 업체 잘"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-24"
   },
@@ -3761,7 +3780,7 @@
       "일산덕이동의류타운퀵 한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-24"
   },
@@ -3775,7 +3794,7 @@
       "반월공단긴급서류퀵 서류 한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-29"
   },
@@ -3789,7 +3808,7 @@
       "시화공단오토바이퀵 신속한"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-29"
   },
@@ -3803,7 +3822,7 @@
       "화성향남제약단지퀵 민감한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-30"
   },
@@ -3817,7 +3836,7 @@
       "남동공단퀵서비스"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-30"
   },
@@ -3831,7 +3850,7 @@
       "파주출판단지인쇄물퀵 인쇄가 끝났지만"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-31"
   },
@@ -3845,7 +3864,7 @@
       "평택포승공단긴급배차 급한 화물이 있다면"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-07-31"
   },
@@ -3859,7 +3878,7 @@
       "일산테크노밸리기업퀵 급한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-03"
   },
@@ -3873,7 +3892,7 @@
       "군포물류단지회사퀵 급한 출고가"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-03"
   },
@@ -3887,7 +3906,7 @@
       "부천지식산업센터퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-04"
   },
@@ -3901,7 +3920,7 @@
       "화성동탄IT단지급행퀵 빠른 배송이"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-04"
   },
@@ -3915,7 +3934,7 @@
       "안양국제유통상가퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-05"
   },
@@ -3929,7 +3948,7 @@
       "수원델타플렉스사업자퀵 빠른"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-05"
   },
@@ -3943,7 +3962,7 @@
       "이천하이닉스근처퀵 저희가 납기일"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-06"
   },
@@ -3957,7 +3976,7 @@
       "김포학운공단물류퀵 복잡한 지역도 다"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-06"
   },
@@ -3971,7 +3990,7 @@
       "강남테헤란로회사퀵 서류 한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-07"
   },
@@ -3985,7 +4004,7 @@
       "광명시흥테크노밸리퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-07"
   },
@@ -3999,7 +4018,7 @@
       "가산디지털단지역회사퀵 서류 한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-10"
   },
@@ -4013,7 +4032,7 @@
       "여의도국제금융로퀵 오배송"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-10"
   },
@@ -4027,7 +4046,7 @@
       "구로디지털단지후불퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-11"
   },
@@ -4041,7 +4060,7 @@
       "성수동아파트형공장퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-11"
   },
@@ -4055,7 +4074,7 @@
       "오산 기업화물 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-12"
   },
@@ -4069,7 +4088,7 @@
       "대전유성 기업화물 장기계약 오랜"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-12"
   },
@@ -4083,7 +4102,7 @@
       "남양주 물류센터 화물용달 출고"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-14"
   },
@@ -4097,7 +4116,7 @@
       "다마스용달 월정산 내역서 회계"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-18"
   },
@@ -4111,7 +4130,7 @@
       "전국 오토바이퀵서비스 카드결제"
     ],
     "service": "motorcycle",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-19"
   },
@@ -4125,7 +4144,7 @@
       "양주 기업화물 장기계약 차량"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-20"
   },
@@ -4139,7 +4158,7 @@
       "서울 퀵서비스배송 월정산 업체"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-21"
   },
@@ -4153,7 +4172,7 @@
       "양주퀵 양주퀵서비스 월정산 매번"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-21"
   },
@@ -4167,7 +4186,7 @@
       "일산퀵 일산퀵서비스 월정산 급한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-27"
   },
@@ -4181,7 +4200,7 @@
       "퀵서비스다 퀵화물 월정산 운송비"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-08-29"
   },
@@ -4195,7 +4214,7 @@
       "안산 자재 운송 전국지방화물업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-01"
   },
@@ -4209,7 +4228,7 @@
       "안양퀵 안양퀵서비스 요금"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-02"
   },
@@ -4223,7 +4242,7 @@
       "안산 화물 운송 퀵서비스"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-03"
   },
@@ -4237,7 +4256,7 @@
       "평택 공장 화물차 장기계약"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-07"
   },
@@ -4251,7 +4270,7 @@
       "화성 물류센터 용달 지금"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-07"
   },
@@ -4265,7 +4284,7 @@
       "월정산 가능한 다마스퀵서비스"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-08"
   },
@@ -4279,7 +4298,7 @@
       "정산서 월정산 퀵서비스업체 배송"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-09"
   },
@@ -4293,7 +4312,7 @@
       "경기광주 기업화물 장기계약 믿음직한"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-09"
   },
@@ -4307,7 +4326,7 @@
       "대형 창고 물류 배차"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-10"
   },
@@ -4321,7 +4340,7 @@
       "수도권 지식산업센터 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-10"
   },
@@ -4335,7 +4354,7 @@
       "파렛트 수량별 화물차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-11"
   },
@@ -4349,7 +4368,7 @@
       "수출입 컨테이너 연계 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-11"
   },
@@ -4363,7 +4382,7 @@
       "냉동탑차 기업 배차 출고"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-14"
   },
@@ -4377,7 +4396,7 @@
       "냉장 화물 전문 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-14"
   },
@@ -4391,7 +4410,7 @@
       "건축자재 긴급 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-15"
   },
@@ -4405,7 +4424,7 @@
       "철구조물 화물 운송"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-15"
   },
@@ -4419,7 +4438,7 @@
       "샘플 대형 택배 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-16"
   },
@@ -4433,7 +4452,7 @@
       "행사 물품 대형 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-16"
   },
@@ -4447,7 +4466,7 @@
       "시제품 운송 다마스"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-17"
   },
@@ -4461,7 +4480,7 @@
       "연구소 장비 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-17"
   },
@@ -4475,7 +4494,7 @@
       "수도권 당일 화물 퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-18"
   },
@@ -4489,7 +4508,7 @@
       "전국 화물 지방 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-18"
   },
@@ -4503,7 +4522,7 @@
       "인천퀵 인천퀵서비스 요금 급하게"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-21"
   },
@@ -4517,7 +4536,7 @@
       "서울퀵 서울퀵서비스 요금"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-21"
   },
@@ -4531,7 +4550,7 @@
       "남양주퀵 남양주퀵서비스 요금 거리보다"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-22"
   },
@@ -4545,7 +4564,7 @@
       "수원퀵 수원퀵서비스 요금 급한"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-22"
   },
@@ -4559,7 +4578,7 @@
       "용인퀵 용인퀵서비스 요금"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-23"
   },
@@ -4573,7 +4592,7 @@
       "수도권 다마스 퀵 배차"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-28"
   },
@@ -4587,7 +4606,7 @@
       "서울 경기 법인 용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-28"
   },
@@ -4601,7 +4620,7 @@
       "기업 전용 1톤 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-29"
   },
@@ -4615,7 +4634,7 @@
       "공장 파렛트 운송"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-29"
   },
@@ -4629,7 +4648,7 @@
       "윙바디 긴급 배차 급하게"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-30"
   },
@@ -4643,7 +4662,7 @@
       "수도권 카고 트럭 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-09-30"
   },
@@ -4657,7 +4676,7 @@
       "법인 세금계산서 화물 복잡한"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-01"
   },
@@ -4671,7 +4690,7 @@
       "월 정산 물류 배차"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-01"
   },
@@ -4685,7 +4704,7 @@
       "기업용 라보 퀵 서비스"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-02"
   },
@@ -4699,7 +4718,7 @@
       "수도권 다마스 정기 배차"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-02"
   },
@@ -4713,7 +4732,7 @@
       "1톤 용달 월 장부"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-06"
   },
@@ -4727,7 +4746,7 @@
       "2.5톤 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-06"
   },
@@ -4741,7 +4760,7 @@
       "3.5톤 윙바디 퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-07"
   },
@@ -4755,7 +4774,7 @@
       "5톤 카고 화물 접수"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-07"
   },
@@ -4769,7 +4788,7 @@
       "11톤 윙바디 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-08"
   },
@@ -4783,7 +4802,7 @@
       "25톤 대형 화물 퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-08"
   },
@@ -4797,7 +4816,7 @@
       "공장 원자재 운송 차량"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-12"
   },
@@ -4811,7 +4830,7 @@
       "기계 장비 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-12"
   },
@@ -4825,7 +4844,7 @@
       "기업 긴급 화물 배차"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-13"
   },
@@ -4839,7 +4858,7 @@
       "중량물 지게차 작업 화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-13"
   },
@@ -4853,7 +4872,7 @@
       "안전한기업화물운송"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-14"
   },
@@ -4867,7 +4886,7 @@
       "전국다마스퀵서비스"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-14"
   },
@@ -4881,7 +4900,7 @@
       "수도권공장다마스퀵 공장 전체가 부품"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-15"
   },
@@ -4895,7 +4914,7 @@
       "전국1톤용달화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-15"
   },
@@ -4909,7 +4928,7 @@
       "경기지방1톤용달급송 급하게 배송이"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-16"
   },
@@ -4923,7 +4942,7 @@
       "인천공단다마스용달"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-16"
   },
@@ -4937,7 +4956,7 @@
       "반월시화공단퀵화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-19"
   },
@@ -4951,7 +4970,7 @@
       "남동공단다마스1톤 정시성이 무엇인지 확실하게"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-19"
   },
@@ -4965,7 +4984,7 @@
       "창원구미공단화물퀵"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-20"
   },
@@ -4979,7 +4998,7 @@
       "오산평택공장용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-20"
   },
@@ -4993,7 +5012,7 @@
       "다마스용달법인계약"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-21"
   },
@@ -5007,7 +5026,7 @@
       "전국기업물류배송 전국"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-21"
   },
@@ -5021,7 +5040,7 @@
       "공장화물정기배송업체"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-22"
   },
@@ -5035,7 +5054,7 @@
       "기업물류전담용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-22"
   },
@@ -5049,7 +5068,7 @@
       "법인전문다마스퀵"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-23"
   },
@@ -5063,7 +5082,7 @@
       "회사물류정기계약"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-23"
   },
@@ -5077,7 +5096,7 @@
       "기업용달화물월대절"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-26"
   },
@@ -5091,7 +5110,7 @@
       "대량화물다마스배차"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-26"
   },
@@ -5105,7 +5124,7 @@
       "소상공인기업물류퀵"
     ],
     "service": "",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-27"
   },
@@ -5119,7 +5138,7 @@
       "정기납품다마스용달"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-27"
   },
@@ -5133,7 +5152,7 @@
       "공장부품다마스배송 부품"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-28"
   },
@@ -5147,7 +5166,7 @@
       "회사서류다마스퀵 한"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-29"
   },
@@ -5161,7 +5180,7 @@
       "지방장거리다마스퀵"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-29"
   },
@@ -5175,7 +5194,7 @@
       "기업물류다마스배차"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-30"
   },
@@ -5189,7 +5208,7 @@
       "산업단지다마스퀵 부품 하나"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-10-30"
   },
@@ -5203,7 +5222,7 @@
       "소형화물다마스전문"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-02"
   },
@@ -5217,7 +5236,7 @@
       "당일긴급다마스퀵"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-02"
   },
@@ -5231,7 +5250,7 @@
       "기업정기다마스계약"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-03"
   },
@@ -5245,7 +5264,7 @@
       "수도권다마스퀵업체"
     ],
     "service": "damas-labo",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-03"
   },
@@ -5259,7 +5278,7 @@
       "기업전문1톤용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-04"
   },
@@ -5273,7 +5292,7 @@
       "공장1톤용달화물"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-04"
   },
@@ -5287,7 +5306,7 @@
       "산업단지1톤용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-05"
   },
@@ -5301,7 +5320,7 @@
       "회사화물1톤급송"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-05"
   },
@@ -5315,7 +5334,7 @@
       "공장출고물류용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-06"
   },
@@ -5329,7 +5348,7 @@
       "긴급1톤화물배송"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-06"
   },
@@ -5343,7 +5362,7 @@
       "대량자재1톤용달"
     ],
     "service": "truck",
-    "status": "todo",
+    "status": "hold",
     "source": "naver",
     "naverDate": "2026-11-09"
   },
@@ -5385,7 +5404,8 @@
       "퀵 왕복"
     ],
     "service": "motorcycle",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "ilsan-goyang-quick"
   },
   {
     "id": "quick-vat-invoice",
@@ -5398,7 +5418,8 @@
       "퀵 영수증"
     ],
     "service": "",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "company-monthly-settlement"
   },
   {
     "id": "quick-fare-overload",
@@ -5425,7 +5446,8 @@
       "저렴한 퀵"
     ],
     "service": "",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "gyeonggi-quick-service"
   },
   {
     "id": "public-fare-compare",
@@ -5438,7 +5460,8 @@
       "다마스 요금 비교"
     ],
     "service": "",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "pricing/#compare"
   },
   {
     "id": "damas-fare-structure",
@@ -5636,7 +5659,8 @@
       "리프트 트럭"
     ],
     "service": "truck",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "yongin-quick"
   },
   {
     "id": "refrigerated-truck",
@@ -5662,7 +5686,8 @@
       "무거운 물건 운송"
     ],
     "service": "truck",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "yongin-quick"
   },
   {
     "id": "trailer-special-cargo",
@@ -5812,7 +5837,8 @@
       "화물 운송비 절감"
     ],
     "service": "truck",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "nationwide-cargo-yongdal"
   },
   {
     "id": "jeju-cargo-ship",
@@ -6037,7 +6063,7 @@
       "택배 대신 퀵"
     ],
     "service": "motorcycle",
-    "status": "shelved",
+    "status": "scheduled",
     "slug": "quick-vs-parcel",
     "date": "2026-11-10",
     "time": "13:00",
@@ -6054,7 +6080,8 @@
       "퀵 착불"
     ],
     "service": "",
-    "status": "todo"
+    "status": "hold",
+    "coveredBy": "company-monthly-settlement"
   },
   {
     "id": "weather-surcharge",
@@ -6825,7 +6852,7 @@
       "제주도 퀵서비스"
     ],
     "service": "intercity",
-    "status": "shelved",
+    "status": "scheduled",
     "slug": "jeju-same-day-quick",
     "date": "2026-11-11",
     "time": "13:00",
@@ -6861,7 +6888,7 @@
       "공항 물건 전달"
     ],
     "service": "motorcycle",
-    "status": "shelved",
+    "status": "scheduled",
     "slug": "incheon-airport-quick",
     "date": "2026-11-12",
     "time": "09:00",

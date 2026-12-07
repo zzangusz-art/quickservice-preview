@@ -1,4 +1,4 @@
-# 퀵서비스다: 빌드 → GitHub Pages 배포 + 물류 가이드 글 AI 자동 발행(월·수·금 09:23 KST, 실제 배송 사례 우선 · 사례가 없는 주는 월·금 2편)
+# 퀵서비스다: 빌드 → GitHub Pages 배포 + 물류 가이드 글 AI 자동 발행(월·수·금 09:23 KST, 실제 배송 사례 우선 · 사례가 없는 주는 금요일 1편)
 # 처음 한 번 설정(저장소 Settings):
 #   1) Pages → Source: GitHub Actions
 #   2) Secrets and variables → Actions → Secrets: ANTHROPIC_API_KEY (없으면 글 작성만 건너뛰고 배포는 진행)

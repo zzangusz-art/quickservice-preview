@@ -143,6 +143,13 @@ function legacyTarget(reqUrl) {
   return u.pathname.slice(1); // 그 밖의 경로(robots.txt 등)는 같은 경로로
 }
 
+// 합친 글: 옛 글 주소 → 남은 글(content/blog/_merged.json). 빌드가 대상 글이 공개돼 있는지 확인한다
+const MERGED = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/blog/_merged.json'), 'utf8'));
+function mergedTarget(pathname) {
+  const m = pathname.match(/^\/blog\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/);
+  return m && Object.hasOwn(MERGED, m[1]) ? `/blog/${MERGED[m[1]]}/` : null;
+}
+
 const STARTED = Date.now();
 const kstIso = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00';
 function healthz(res) {
@@ -197,6 +204,8 @@ const server = http.createServer((req, res) => {
   const noindex = !PROD || (CANON && host && host !== CANON.hostname && !/^(localhost|127\.|\[::1\])/.test(host));
   if (!live) { res.writeHead(503, { 'Retry-After': '5', 'Content-Type': 'text/plain; charset=utf-8' }).end('사이트를 준비하고 있습니다.'); return; }
   const url = new URL(req.url, 'http://localhost');
+  const merged = mergedTarget(url.pathname);
+  if (merged) { res.writeHead(301, { Location: merged + url.search, 'Cache-Control': 'public, max-age=86400' }).end(); if (PROD ? !noindex : true) logCrawl(String(req.headers['user-agent'] || ''), url.pathname, 301); return; }
   let file = resolve(url.pathname);
   let st = file && stat(file);
   if (st?.isDirectory()) {

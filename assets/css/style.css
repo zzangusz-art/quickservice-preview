@@ -847,6 +847,11 @@ a, button, label, summary, select { -webkit-tap-highlight-color: rgba(15, 138, 2
 .tbl-dark thead th { background: rgba(255, 255, 255, .12); color: #fff; }
 .tbl-dark tbody th, .tbl-dark strong { color: #fff; }
 @media (max-width: 640px) { .tbl-scroll .tbl:has(th:nth-child(4)) { min-width: 580px; } .tbl-scroll .tbl:has(th:nth-child(4)) td:not(:last-child) { white-space: nowrap; } .tbl th, .tbl td { padding: 11px 12px; font-size: .9rem; } .prose .tbl-scroll .tbl tbody th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; } }
+/* 요금 안내: 지방 도시별 시작 요금표(모바일에서도 네 칸이 한 화면에) */
+.sec-hd + .tbl-scroll:has(.tbl-city) { margin-top: 22px; }
+.tbl-city { width: 100%; }
+.tbl-city tbody th a { color: var(--sky-800); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .tbl-scroll .tbl.tbl-city:has(th:nth-child(4)) { min-width: 0; } .tbl.tbl-city th, .tbl.tbl-city td { padding: 11px 8px; font-size: .86rem; } .tbl.tbl-city thead th { font-size: .8rem; } }
 .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 18px; }
 .timeline li { position: relative; padding: 28px 12px 0 0; display: flex; flex-direction: column; gap: 4px; }
 .timeline li::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--sky-100); }

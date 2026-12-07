@@ -455,22 +455,21 @@ export const AREAS = [
   {
     id: 'incheon', name: '인천광역시', short: '인천', unitLabel: '9개 구·2개 군', hub: 'incheon-quick-service',
     lead: '인천 전 지역에서 서울·경기로, 서울·경기에서 인천으로 보내는 물건을 24시간 접수합니다. 인천과 서울 사이는 장거리로 계산되는 경우가 많고, 오토바이 장거리는 2시간~2시간 30분이 기준입니다. 섬 지역은 갈 수 있는지 접수할 때 확인합니다.',
-    units: [['제물포구'], ['영종구', 'incheon-airport-quick'], ['미추홀구'], ['연수구', 'songdo-quick'], ['남동구', 'namdong-industrial-quick'], ['부평구', 'bupyeong-quick-fare'], ['계양구'], ['서해구'], ['검단구'], ['강화군'], ['옹진군']],
+    units: [['제물포구'], ['영종구', 'incheon-airport-quick'], ['미추홀구'], ['연수구', 'songdo-quick'], ['남동구', 'namdong-industrial-quick'], ['부평구'], ['계양구'], ['서해구'], ['검단구'], ['강화군'], ['옹진군']],
   },
   {
     id: 'gyeonggi', name: '경기도', short: '경기', unitLabel: '31개 시·군', hub: 'gyeonggi-quick-service',
-    extra: ['ansan-siheung-quick', 'ilsan-quick-cost', 'yongin-yongdal-cargo', 'gyeonggi-quick-fare'], // 칩 외에 지역 글 목록에 넣을 글
     lead: '경기 31개 시·군 전 지역을 오토바이, 다마스·라보, 1톤부터 25톤 화물차로 연결합니다. 같은 경기도 안에서도 거리 차이가 커서 출발·도착 동을 알려 주시면 확정 요금을 먼저 안내합니다. 공장·창고 화물은 화물차, 급하지 않으면 오늘 중 여유 배차로 요금을 아낄 수 있습니다.',
-    units: [['수원시', 'suwon-quick'], ['성남시', 'pangyo-bundang-quick'], ['의정부시', 'uijeongbu-namyangju-quick'], ['안양시', 'anyang-gunpo-quick'], ['부천시', 'bucheon-quick'], ['광명시'], ['평택시', 'hwaseong-pyeongtaek-quick'], ['동두천시'], ['안산시', 'ansan-quick-cost'], ['고양시', 'ilsan-goyang-quick'], ['과천시'], ['구리시', 'uijeongbu-namyangju-quick'], ['남양주시', 'namyangju-quick-cost'], ['오산시'], ['시흥시', 'ansan-siheung-quick'], ['군포시', 'anyang-gunpo-quick'], ['의왕시', 'anyang-gunpo-quick'], ['하남시', 'hanam-quick-price'], ['용인시', 'yongin-quick'], ['파주시', 'paju-quick-fare'], ['이천시'], ['안성시', 'anseong-yongdal-business'], ['김포시', 'gimpo-paju-quick'], ['화성시', 'hwaseong-pyeongtaek-quick'], ['광주시', 'hanam-gwangju-quick'], ['양주시'], ['포천시'], ['여주시'], ['연천군'], ['가평군'], ['양평군']],
+    units: [['수원시', 'suwon-quick'], ['성남시', 'pangyo-bundang-quick'], ['의정부시', 'uijeongbu-namyangju-quick'], ['안양시', 'anyang-gunpo-quick'], ['부천시', 'bucheon-quick'], ['광명시'], ['평택시', 'hwaseong-pyeongtaek-quick'], ['동두천시'], ['안산시', 'ansan-siheung-quick'], ['고양시', 'ilsan-goyang-quick'], ['과천시'], ['구리시', 'uijeongbu-namyangju-quick'], ['남양주시'], ['오산시'], ['시흥시', 'ansan-siheung-quick'], ['군포시', 'anyang-gunpo-quick'], ['의왕시', 'anyang-gunpo-quick'], ['하남시'], ['용인시', 'yongin-quick'], ['파주시'], ['이천시'], ['안성시'], ['김포시', 'gimpo-paju-quick'], ['화성시', 'hwaseong-pyeongtaek-quick'], ['광주시', 'hanam-gwangju-quick'], ['양주시'], ['포천시'], ['여주시'], ['연천군'], ['가평군'], ['양평군']],
   },
 ];
 // 지방 당일 배송(연계배송) 도시 → 글
 export const AREA_CITIES = {
   hub: 'nationwide-quick-same-day',
   // [도시, 글 slug, 칩 문구(없으면 「도시+퀵」)]
-  list: [['부산', 'seoul-to-busan-same-day'], ['대전', 'daejeon-same-day-quick'], ['대구', 'daegu-same-day-quick'], ['대구', 'daegu-yongdal-cost', '대구용달'], ['광주', 'gwangju-jeolla-same-day-quick'], ['목포', 'gwangju-jeolla-same-day-quick'], ['익산(전주)', 'gwangju-jeolla-same-day-quick', '전주·익산퀵'], ['울산', 'ulsan-yongdal-logistics'], ['울산', 'ulsan-yongdal-logistics', '울산용달'], ['포항', 'ulsan-pohang-same-day-quick'], ['여수(순천)', null, '여수·순천퀵'], ['제주', 'jeju-same-day-quick'], ['청주', 'cheongju-yongdal', '청주용달'], ['김해', 'gimhae-yongdal-price', '김해용달']],
-  // 고속버스 터미널택배 글(공개 전에는 링크 없이 글자만)
-  terminals: [['동서울', 'dongseoul-terminal-parcel', '동서울터미널택배'], ['강남', 'gangnam-terminal-parcel', '강남터미널택배'], ['인천', 'incheon-terminal-parcel-cost', '인천터미널택배'], ['수원', 'suwon-terminal-parcel-fare', '수원터미널택배']],
+  list: [['부산', 'seoul-to-busan-same-day'], ['대전', 'daejeon-same-day-quick'], ['대구', 'daegu-same-day-quick'], ['대구', 'daegu-same-day-quick', '대구용달'], ['광주', 'gwangju-jeolla-same-day-quick'], ['목포', 'gwangju-jeolla-same-day-quick'], ['익산(전주)', 'gwangju-jeolla-same-day-quick', '전주·익산퀵'], ['울산', null], ['포항', 'ulsan-pohang-same-day-quick'], ['여수(순천)', null, '여수·순천퀵'], ['제주', 'jeju-same-day-quick'], ['전국', 'nationwide-cargo-yongdal', '전국화물용달'], ['울산', 'nationwide-cargo-yongdal', '울산용달'], ['청주', 'nationwide-cargo-yongdal', '청주용달'], ['김해', 'nationwide-cargo-yongdal', '김해용달']],
+  // 고속버스 터미널택배: 2026-12-07 터미널별 글 4편을 한 글로 합침
+  terminals: ['동서울', '강남', '인천', '수원'].map(n => [n, 'express-bus-parcel', n + '터미널택배']),
 };
 // 지역 칩 문구를 검색어 모양으로(강남구 → 강남, 수원시 → 수원). 두 글자 이름(중구)은 그대로, 경기 광주시는 광주광역시와 구분
 export const areaKw = n => ({ '광주시': '경기광주' })[n] || (n.length > 2 ? n.replace(/(구|시|군)$/, '') : n);
@@ -478,9 +477,9 @@ export const areaKw = n => ({ '광주시': '경기광주' })[n] || (n.length > 2
 export const postKw = p => (p.tags.slice(0, 2).filter(t => /퀵|용달|택배/.test(t)).sort((a, b) => a.length - b.length)[0] || p.tags[0]).replace(/\s+/g, '');
 // 글이 다루는 지역(BlogPosting spatialCoverage). 지역 허브·구·시 칸·지방 도시·터미널 글에서 모은다
 const CITY_FULL = { 부산: '부산광역시', 대전: '대전광역시', 대구: '대구광역시', 광주: '광주광역시', 울산: '울산광역시', 목포: '전라남도 목포시', 익산: '전북특별자치도 익산시', 포항: '경상북도 포항시', 제주: '제주특별자치도', 청주: '충청북도 청주시', 김해: '경상남도 김해시', 동서울: '서울특별시', 강남: '서울특별시', 인천: '인천광역시', 수원: '경기도 수원시' };
-const PLACE_EXTRA = { 'ansan-siheung-quick': ['경기도 안산시'], 'ilsan-quick-cost': ['경기도 고양시'], 'yongin-yongdal-cargo': ['경기도 용인시'], 'gyeonggi-quick-fare': ['경기도'] };
 export function postPlaces(slug) {
-  const out = [...(PLACE_EXTRA[slug] || [])];
+  if (slug === 'nationwide-cargo-yongdal') return ['대한민국']; // 전국 글: 예로 든 도시로 좁히지 않는다
+  const out = [];
   for (const a of AREAS) {
     if (a.hub === slug) out.push(a.name);
     for (const [n, s] of a.units) if (s === slug) out.push(`${a.name} ${n}`);
@@ -501,10 +500,10 @@ export function areaGroups(posts) {
     const seen = new Set();
     return [...byKw].filter(([, p]) => !seen.has(p.slug) && seen.add(p.slug)).map(([label, post]) => ({ label, post }));
   };
-  const slugs = a => [...new Set([a.hub, ...a.units.map(x => x[1]), ...(a.extra || [])].filter(Boolean))];
+  const slugs = a => [...new Set([a.hub, ...a.units.map(x => x[1])].filter(Boolean))];
   return [
     ...AREAS.map(a => ({ id: a.id, h: `${a.short}퀵`, items: pick(slugs(a).map(s => pub.get(s)).filter(Boolean).map(p => [postKw(p), p])) })),
-    { id: 'nationwide', h: '지방퀵·전국퀵', items: pick([[`지방퀵`, pub.get(AREA_CITIES.hub)], ...[...AREA_CITIES.list, ...AREA_CITIES.terminals].map(([n, s, l]) => [l || `${n}퀵`, pub.get(s)])]) },
+    { id: 'nationwide', h: '지방퀵·전국퀵', items: pick([[`지방퀵`, pub.get(AREA_CITIES.hub)], ...[...AREA_CITIES.list, ['', AREA_CITIES.terminals[0][1], '터미널택배']].map(([n, s, l]) => [l || `${n}퀵`, pub.get(s)])]) },
   ];
 }
 export const AREA_FAQ = [

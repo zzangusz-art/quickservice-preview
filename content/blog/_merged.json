@@ -1,0 +1,20 @@
+{
+  "dongseoul-terminal-parcel": "express-bus-parcel",
+  "gangnam-terminal-parcel": "express-bus-parcel",
+  "incheon-terminal-parcel-cost": "express-bus-parcel",
+  "suwon-terminal-parcel-fare": "express-bus-parcel",
+  "cheongju-yongdal": "nationwide-cargo-yongdal",
+  "gimhae-yongdal-price": "nationwide-cargo-yongdal",
+  "ulsan-yongdal-logistics": "nationwide-cargo-yongdal",
+  "yongin-yongdal-cargo": "yongin-quick",
+  "daegu-yongdal-cost": "daegu-same-day-quick",
+  "anseong-yongdal-business": "company-monthly-settlement",
+  "nationwide-cargo-credit-payment": "company-monthly-settlement",
+  "ansan-quick-cost": "ansan-siheung-quick",
+  "ilsan-quick-cost": "ilsan-goyang-quick",
+  "bupyeong-quick-fare": "incheon-quick-service",
+  "gyeonggi-quick-fare": "gyeonggi-quick-service",
+  "hanam-quick-price": "gyeonggi-quick-service",
+  "namyangju-quick-cost": "gyeonggi-quick-service",
+  "paju-quick-fare": "gyeonggi-quick-service"
+}
