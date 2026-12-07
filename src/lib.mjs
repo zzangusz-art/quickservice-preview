@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE } from './data.mjs';
+import { INFO_IMG, SITE } from './data.mjs';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const won = n => Number(n).toLocaleString('ko-KR') + '원';
@@ -48,4 +48,15 @@ export function photo(u, file, alt, { cls = '', lazy = true, priority = false } 
   const rel = file.startsWith('assets/') ? file : 'assets/img/photo/' + file;
   const [w, h] = webpSize(rel);
   return `<img src="${u(rel)}" alt="${esc(alt)}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}${lazy && !priority ? ' loading="lazy"' : ''} decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
+}
+
+// 칸이 많은 표: 넓은 화면에서는 표, 좁은 화면에서는 줄마다 한 묶음으로 쌓아 옆으로 밀지 않고 읽게 한다(style.css .tbl-stack)
+export const stackTable = (head, rows) => `<table class="tbl tbl-stack"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([th, ...td]) => `<tr><th scope="row">${th}</th>${td.map((v, i) => `<td data-k="${head[i + 1]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+// 안내 그림(요금표·적재함). 그림을 만든 뒤 숫자가 바뀌었으면 빈 글자를 돌려주고 빌드 기록에 남긴다
+export function infoFigure(u, key) {
+  const it = INFO_IMG[key];
+  let made = {}; try { made = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/img/info/source.json'), 'utf8')); } catch (_) {}
+  if (made[key] !== it.src()) { console.warn(`안내 그림 ${it.file}: 숫자가 바뀌어 싣지 않음 — node tools/infographics.mjs 로 다시 만들기`); return ''; }
+  return `<figure class="info-fig">${photo(u, 'assets/img/' + it.file, it.alt)}<figcaption>${esc(it.cap)}</figcaption></figure>`;
 }

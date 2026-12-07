@@ -1,11 +1,12 @@
 // 하위 페이지 본문
-import { AREAS, AREA_CITIES, AREA_FAQ, areaKw, CITIES } from './data.mjs';
+import { AREAS, AREA_CITIES, AREA_FAQ, areaKw, CITIES, SMALL_BED, SMALL_BED_SRC, PALLET, palletCount } from './data.mjs';
 import { SITE, SERVICES, START_FARES, FARE_RULES, SAVE_TIPS, MARKET, CHECKLIST, FAQ, FAQ_CATS, SMALL_VEHICLES, TRUCKS, TRUCK_LIMITS, BODY_TYPES, CARGO_TYPES, INTERCITY, INTERCITY_NOTE, MOTO_TIME, MOTO_SIZE, BUSINESS, PAYMENT, COMPANY_INTRO, ASOF, ASOF_LABEL, avg } from './data.mjs';
-import { esc, won, kdate, photo } from './lib.mjs';
+import { esc, won, kdate, photo, stackTable, infoFigure } from './lib.mjs';
 import { ico, koreaMap } from './art.mjs';
 import { logoImg } from './layout.mjs';
 import { subHero, ctaBand, faqList } from './layout.mjs';
 import { postCard, catIcon } from './home.mjs';
+import { cityTable } from './guide.mjs';
 
 const faqFor = id => FAQ.filter(f => f.pages.includes(id));
 const crumbsSvc = s => [{ name: '홈', href: '' }, { name: '서비스', href: SERVICES[0].slug }, { name: s.name, href: s.slug }];
@@ -23,13 +24,16 @@ function otherServices(u, cur) {
 const faqBlock = (id, title = '자주 묻는 질문') => `<section class="sec" id="faq"><div class="wrap faq-grid"><div class="sec-hd sec-hd-left"><p class="eyebrow">FAQ</p><h2>${title}</h2><p class="sec-lead">24시간 ${SITE.phone}로 물어보셔도 됩니다.</p></div><div>${faqList(faqFor(id), { id: 'faq-' + id })}</div></div></section>`;
 const plate = (u, file, alt, cls = 'spec-photo', priority = false) => `<div class="${cls} photo-plate">${photo(u, file, alt, { priority })}</div>`;
 const specCard = (art, rows) => `<aside class="spec-card">${art}<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></aside>`;
+// 다마스·라보 적재함 치수표(차량 제원·다마스 페이지 공용)
+const bedTable = () => `<div class="tbl-scroll"><table class="tbl tbl-city"><thead><tr><th scope="col">차종</th><th scope="col">적재함 길이</th><th scope="col">적재함 폭</th><th scope="col">적재함 높이</th></tr></thead><tbody>${SMALL_BED.map(b => `<tr><th scope="row">${b.name}</th><td>${b.len}cm</td><td>${b.w}cm</td><td>${b.h ? b.h + 'cm' : '지붕 없음'}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">출처: <a href="${SMALL_BED[0].url}" target="_blank" rel="noopener">${SMALL_BED_SRC.name}(뉴 다마스)</a>, <a href="${SMALL_BED[1].url}" target="_blank" rel="noopener">뉴 라보</a>, 2021년형 기준, ${kdate(SMALL_BED_SRC.checked)} 확인. 바퀴 자리와 문 크기 때문에 실제로 싣기 좋은 크기는 이보다 작습니다.</p>`;
 const fareRuleList = () => `<ul class="ticks">${FARE_RULES.surchargeWhen.map(s => `<li><strong>${s.k}</strong><span>${s.v}</span></li>`).join('')}</ul>`;
 
 // ── 오토바이 퀵 ─────────────────────────────────────
 export function motorcycle(u, posts) {
   const s = SERVICES.find(x => x.id === 'motorcycle');
   return [
-    subHero({}, u, { eyebrow: '오토바이 퀵서비스', h1: '오토바이 퀵, 서류부터 25kg 소형 물품까지', lead: s.lead, crumbs: crumbsSvc(s),
+    subHero({}, u, { eyebrow: '오토바이 퀵서비스', h1: '오토바이 퀵서비스, 서류부터 25kg 소형 물품까지', lead: s.lead, crumbs: crumbsSvc(s),
       aside: specCard(plate(u, 'rider.webp', '배송 상자를 싣고 달리는 오토바이', 'spec-photo', true), [['시작 요금', '8,000원~'], ['최대 무게', '25kg'], ['크기', '세 변 합 150cm 이내'], ['픽업', '보통 5~20분']]) }),
     `<section class="sec"><div class="wrap prose-grid">
       <div class="prose">
@@ -37,10 +41,10 @@ export function motorcycle(u, posts) {
         <p><strong>가로·세로·높이를 더해 150cm 이내, 무게 25kg 이하</strong>라면 오토바이로 보낼 수 있습니다. 원통형 물건은 지름 30cm, 길이 150cm까지 됩니다. 오토바이에 실을 수 있는 물건이면 종류는 가리지 않습니다.</p>
         <table class="tbl"><thead><tr><th scope="col">구분</th><th scope="col">크기 기준</th><th scope="col">최대 무게</th></tr></thead><tbody>${MOTO_SIZE.map(m => `<tr><th scope="row">${m.k}</th><td>${m.v}</td><td>${m.w}kg</td></tr>`).join('')}</tbody></table>
         <p class="note">${FARE_RULES.overload}</p>
-        <h2 id="time">얼마나 걸리나요?</h2>
+        <h2 id="time">오토바이 퀵 시간은 얼마나 걸리나요?</h2>
         <p>배차가 되면 기사가 <strong>보통 5~20분 안에</strong> 물건을 받으러 갑니다. 받은 뒤 도착까지는 거리에 따라 다릅니다.</p>
         <ol class="timeline">${MOTO_TIME.map(t => `<li><span>${t.k}</span><strong>${t.v}</strong></li>`).join('')}</ol>
-        <h2 id="fare">요금은 얼마인가요?</h2>
+        <h2 id="fare">오토바이 퀵 요금표</h2>
         <p>오토바이 퀵은 <strong>8,000원부터</strong>입니다(${SITE.vat}). 기본요금은 거리별로 정해지고, 중간 상자 1개·20kg을 기준으로 합니다. 출발 동과 도착 동을 알려 주시면 접수할 때 확정 요금을 먼저 안내합니다.</p>
         <table class="tbl"><tbody>
           <tr><th scope="row">기본요금</th><td>거리별 적용 요금(중간 상자 1개 / 20kg 기준)</td></tr>
@@ -58,10 +62,17 @@ export function motorcycle(u, posts) {
           <li><strong>꽃다발·케이크</strong><span>시간을 맞춰야 하는 선물</span></li>
           <li><strong>노트북·태블릿</strong><span>두고 온 업무용 기기</span></li>
         </ul>
-        <h2 id="how">접수는 어떻게 하나요?</h2>
+        <h2 id="item">서류 퀵·꽃배달 퀵·케이크 퀵 보낼 때</h2>
+        <h3>서류·계약서</h3>
+        <p>봉투 입구를 붙이고 겉면에 받는 분 이름과 연락처를 적어 주세요. 본인에게 직접 전해야 하는 서류라면 접수할 때 말씀해 주시고, 도장을 받아 다시 가져와야 하면 처음부터 왕복으로 접수하시는 편이 낫습니다. 입찰처럼 마감이 있는 서류는 위 시간에 딱 맞추지 말고 여유를 두고 보내세요.</p>
+        <h3>꽃다발·케이크</h3>
+        <p>출발지를 꽃집이나 가게로 접수하시면 기사가 거기서 받아 전합니다. 케이크는 뚜껑과 옆면이 벌어지지 않게 테이프로 고정해 주시고, 받아야 하는 시각을 함께 알려 주세요. 상자가 라면 상자(세 변 합 약 1m)보다 크면 과적 요금 5,000원이 더해지고, 여러 단으로 쌓은 높은 케이크는 <a href="${u('services/damas-labo/')}">다마스</a>가 맞습니다.</p>
+        <h3>샘플·부품·노트북</h3>
+        <p>상자 안에서 움직이지 않게 빈틈을 채워 주세요. 가액이 50만 원을 넘는 물건은 접수할 때 금액을 알려 주시는 것이 좋습니다. 배송장에 적은 가액이 손해배상 기준이 되고, 적지 않으면 50만 원 한도가 적용됩니다.</p>
+        <h2 id="how">오토바이 퀵 부르는 법</h2>
         <p>24시간 대표전화 <a href="tel:${SITE.tel}">${SITE.phone}</a>로 전화하시거나, 카카오톡 채널에서 ‘퀵서비스다’를 검색해 상담하시면 됩니다. 온라인 접수 페이지에서 직접 주문을 넣을 수도 있습니다. 두 곳 이상 보낼 때는 경유와 각각 편도 중에서 고르시면 됩니다.</p>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#size">보낼 수 있는 크기</a><a href="#time">걸리는 시간</a><a href="#fare">요금</a><a href="#use">이용 사례</a><a href="#how">접수 방법</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#size">보낼 수 있는 크기</a><a href="#time">걸리는 시간</a><a href="#fare">요금표</a><a href="#use">이용 사례</a><a href="#item">서류·꽃·케이크</a><a href="#how">부르는 법</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>`,
     faqBlock('motorcycle'), otherServices(u, s.id), related(u, posts, s.keywords.concat(['오토바이', '서류'])), ctaBand(u),
   ].join('\n');
@@ -72,7 +83,7 @@ export function damasLabo(u, posts) {
   const s = SERVICES.find(x => x.id === 'damas-labo');
   const [, d, l] = SMALL_VEHICLES;
   return [
-    subHero({}, u, { eyebrow: '다마스·라보 퀵', h1: '오토바이에 안 실리는 짐은 다마스·라보로', lead: s.lead, crumbs: crumbsSvc(s),
+    subHero({}, u, { eyebrow: '다마스·라보 퀵', h1: '다마스 퀵·라보 퀵, 오토바이에 안 실리는 짐부터', lead: s.lead, crumbs: crumbsSvc(s),
       aside: specCard(`<div class="spec-photo-pair"><div class="photo-plate">${photo(u, 'opt-damas.webp', '다마스', { priority: true })}</div><div class="photo-plate">${photo(u, 'opt-labo-v2.webp', '라보', { priority: true })}</div></div>`, [['다마스', '350kg 미만 · 20,000원~'], ['라보', '450kg 미만'], ['접수', '24시간'], ['취소(도착 후)', '5,000원']]) }),
     `<section class="sec"><div class="wrap prose-grid">
       <div class="prose">
@@ -93,14 +104,26 @@ export function damasLabo(u, posts) {
           <li><strong>450kg 미만이거나 길이가 긴 물건은 라보.</strong> 건축 자재, 장롱, 진열장, 화환처럼 높이나 길이가 있는 물건입니다.</li>
           <li><strong>그 이상은 1톤 화물차.</strong> 적재함 길이 270~285cm, 폭 160cm입니다. <a href="${u('services/truck/')}">화물운송 안내</a>를 보세요.</li>
         </ol>
-        <h2 id="fare">요금과 추가 비용</h2>
+        <h2 id="size">다마스·라보 적재함 크기와 적재량</h2>
+        <p>다마스 적재함은 <strong>길이 ${SMALL_BED[0].len}cm, 폭 ${SMALL_BED[0].w}cm, 높이 ${SMALL_BED[0].h}cm</strong>이고, 라보 적재함은 폭 ${SMALL_BED[1].w}cm에 길이가 일반형 ${SMALL_BED[1].len}cm, 롱카고 ${SMALL_BED[2].len}cm입니다.</p>
+        ${bedTable()}
+        <p>퀵서비스다는 <strong>다마스 ${d.max}(${d.size}), 라보 ${l.max}</strong>까지 접수합니다. 제원표에 적힌 최대적재량은 다마스 ${SMALL_BED[0].spec}kg, 라보 ${SMALL_BED[1].spec}kg이지만, 접수 기준은 그보다 낮게 잡고 있습니다. 짐이 이 기준에 가깝다면 상자 개수와 가장 긴 물건의 길이를 알려 주세요. 1톤이 나은지 함께 봐 드립니다.</p>
+        <h2 id="fare">다마스 퀵 가격과 라보 퀵 가격</h2>
         <p>다마스는 <strong>20,000원부터</strong>입니다(${SITE.vat}). 다마스·라보 기본요금은 오토바이 기본요금에 각각 10,000원, 15,000원이 더해지는 구조이고, 거리가 늘면 함께 오릅니다.</p>
         ${fareRuleList()}
-        <p>왕복은 적용 요금의 90%를 기준으로 계산합니다. 기사가 건물에 도착한 뒤 취소하면 5,000원이 추가됩니다.</p>
+        <p>왕복은 적용 요금의 90%를 기준으로 계산합니다. 기사가 건물에 도착한 뒤 취소하면 5,000원이 추가됩니다. 엘리베이터가 없는 건물에서 계단으로 옮기거나 기사가 짐을 함께 나르면 작업량에 따라 추가 운임이 붙을 수 있으니 접수할 때 알려 주세요.</p>
+        <h2 id="vs-1ton">다마스 용달이면 될까, 1톤이 나을까</h2>
+        ${stackTable(['기준', '다마스', '라보', '1톤 용달'], [
+          ['시작 요금', '20,000원~', '오토바이 기본 + 15,000원', '40,000원~'],
+          ['적재함 길이', `${SMALL_BED[0].len}cm`, `${SMALL_BED[1].len}·${SMALL_BED[2].len}cm`, `${TRUCKS[0].len.join('~')}cm`],
+          ['적재함 폭', `${SMALL_BED[0].w}cm`, `${SMALL_BED[1].w}cm`, `${TRUCKS[0].w}cm`],
+          ['무게 기준', d.max, l.max, '1톤 이하'],
+          ['비 오는 날', '지붕이 있어 젖지 않음', '지붕이 없어 젖을 수 있음', '탑차로 접수하면 젖지 않음'],
+        ])}
         <h2 id="area">어디까지 가나요?</h2>
         <p>서울·인천·경기 전 지역은 물론, 일부 도서 지역을 빼면 전국으로 갑니다. 장거리로 고가 장비를 옮길 때도 다마스를 많이 씁니다.</p>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#diff">다마스와 라보 차이</a><a href="#choose">차량 고르는 순서</a><a href="#fare">요금</a><a href="#area">운행 지역</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#diff">다마스와 라보 차이</a><a href="#choose">차량 고르는 순서</a><a href="#size">적재함 크기</a><a href="#fare">가격</a><a href="#vs-1ton">1톤과 비교</a><a href="#area">운행 지역</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>`,
     faqBlock('damas-labo'), otherServices(u, s.id), related(u, posts, s.keywords.concat(['다마스', '라보'])), ctaBand(u),
   ].join('\n');
@@ -119,17 +142,26 @@ export function truck(u, posts) {
         <div class="acc acc-line" id="cargoAcc">${CARGO_TYPES.map((c, i) => `<div class="acc-item"><h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="${i ? 'false' : 'true'}" aria-controls="cg${i}">${c.k}${ico('plus', 'acc-ico')}</button></h3><div class="acc-panel" id="cg${i}" role="region"${i ? ' hidden' : ''}><div class="acc-body"><p>${c.v}</p></div></div></div>`).join('')}</div>
         <h2 id="body">적재함은 화물에 맞춰 고릅니다</h2>
         <div class="body-grid">${BODY_TYPES.map(b => `<div class="body-item"><div class="photo-plate">${photo(u, b.photo, b.name + ' 차량')}</div><strong>${b.name}</strong><p>${b.desc}</p></div>`).join('')}</div>
-        <h2 id="size">톤수별 적재함 크기</h2>
+        <h2 id="size">1톤·2.5톤·5톤·11톤 화물차 적재함 크기</h2>
         <p>가장 긴 화물의 길이와 전체 무게로 톤수를 고릅니다. 아래는 일반 카고 기준입니다.</p>
-        <div class="tbl-scroll"><table class="tbl"><thead><tr><th scope="col">차종</th><th scope="col">폭</th><th scope="col">길이</th><th scope="col">지상고</th><th scope="col">부피</th></tr></thead><tbody>${TRUCKS.map(t => `<tr><th scope="row">${t.ton}</th><td>${t.w}cm</td><td>${t.len[0] === t.len[1] ? t.len[0].toLocaleString() : t.len.map(x => x.toLocaleString()).join('~')}cm</td><td>${t.deck}cm</td><td>${t.cbm ? t.cbm + 'CBM' : '—'}</td></tr>`).join('')}</tbody></table></div>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th scope="col">차종</th><th scope="col">폭</th><th scope="col">길이</th><th scope="col">지상고</th><th scope="col">부피</th><th scope="col">파레트</th></tr></thead><tbody>${TRUCKS.map(t => `<tr><th scope="row">${t.ton}</th><td>${t.w}cm</td><td>${t.len[0] === t.len[1] ? t.len[0].toLocaleString() : t.len.map(x => x.toLocaleString()).join('~')}cm</td><td>${t.deck}cm</td><td>${t.cbm ? t.cbm + 'CBM' : '—'}</td><td>${palletCount(t)}장</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">파레트는 가로·세로 ${PALLET}cm짜리를 한 단으로 바닥에 놓았을 때의 계산값입니다. 전체 무게가 톤수를 넘지 않는지도 함께 보셔야 합니다.</p>
         <p><a class="link-arrow" href="${u('vehicles/')}">탑차·윙바디 높이까지 전체 제원 보기${ico('arrow', 'ico-s')}</a></p>
         <ul class="note-list">${TRUCK_LIMITS.map(t => `<li>${t}</li>`).join('')}</ul>
         <h2 id="save">지방 화물 운송비를 줄이는 방법</h2>
         <p>경상권·전라권처럼 먼 곳으로 갈 때는 <strong>도착 지역의 현지 차량을 수배</strong>하거나, 같은 방향 화물과 함께 싣는 <strong>혼적</strong>으로 보내면 빈 차로 돌아오는 비용이 줄어듭니다. 화물이 작다면 KTX·고속버스 연계가 더 저렴할 수 있습니다.</p>
-        <h2 id="fare">요금</h2>
-        <p>1톤 용달은 <strong>40,000원부터</strong>이며(${SITE.vat}), 1톤은 용달 협정 요금을 따릅니다. 2.5톤 이상은 거리·화물·상하차 조건을 듣고 견적을 드립니다. ${FARE_RULES.nextDay}</p>
+        <h2 id="fare">1톤 용달 요금은 어떻게 계산하나요?</h2>
+        <p>1톤 용달은 <strong>40,000원부터</strong>이며(${SITE.vat}), 용달 협정 요금에 따라 거리로 정해집니다. 여기에 아래 조건이 더해집니다.</p>
+        <table class="tbl"><thead><tr><th scope="col">조건</th><th scope="col">요금에 미치는 영향</th></tr></thead><tbody>
+          <tr><th scope="row">거리</th><td>출발 동과 도착 동 사이가 멀수록 오릅니다</td></tr>
+          <tr><th scope="row">짐 나르기</th><td>기사가 함께 나르거나 계단으로 옮기면 작업량에 따라 추가 운임</td></tr>
+          <tr><th scope="row">대기</th><td>상하차지에서 20분 이상 기다리면 대기 할증</td></tr>
+          <tr><th scope="row">시간대·날씨</th><td>평일 18시, 주말 16시 이후와 눈·비가 올 때 할증</td></tr>
+          <tr><th scope="row">하차일</th><td>오늘 싣고 다음 날 이후 내리면 추가 운임이 생길 수 있음</td></tr>
+        </tbody></table>
+        <p>2.5톤 이상은 거리와 화물, 상하차 조건을 듣고 견적을 드립니다. 가장 긴 물건의 길이, 전체 무게, 지게차가 있는지를 알려 주시면 빠릅니다. 짐이 450kg 안쪽이라면 <a href="${u('services/damas-labo/')}">다마스나 라보</a>로 충분한지 먼저 확인해 보세요.</p>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#kinds">운송 종류</a><a href="#body">적재함 형태</a><a href="#size">톤수별 크기</a><a href="#save">운송비 줄이기</a><a href="#fare">요금</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#kinds">운송 종류</a><a href="#body">적재함 형태</a><a href="#size">적재함 크기</a><a href="#save">운송비 줄이기</a><a href="#fare">1톤 용달 요금</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>`,
     faqBlock('truck'), otherServices(u, s.id), related(u, posts, s.keywords.concat(['화물', '톤', '용달'])), ctaBand(u),
   ].join('\n');
@@ -139,7 +171,7 @@ export function truck(u, posts) {
 export function intercity(u, posts) {
   const s = SERVICES.find(x => x.id === 'intercity');
   return [
-    subHero({}, u, { eyebrow: '전국 당일 연계배송', h1: 'KTX·고속버스·항공 연계로 지방도 오늘 받습니다', lead: s.lead, crumbs: crumbsSvc(s),
+    subHero({}, u, { eyebrow: '전국 당일 연계배송', h1: '지방퀵·전국퀵, KTX·고속버스·항공 연계로 오늘 받습니다', lead: s.lead, crumbs: crumbsSvc(s),
       aside: specCard(plate(u, 'ktx.webp', 'KTX 고속열차', 'spec-photo', true), INTERCITY.map(m => [m.short, `최대 ${m.hours}시간 · ${won(m.from)}~`])) }),
     `<section class="sec"><div class="wrap ic-grid">
       <div class="ic-copy">
@@ -164,10 +196,23 @@ export function intercity(u, posts) {
         <table class="tbl"><thead><tr><th scope="col">방법</th><th scope="col">최대 소요</th><th scope="col">시작 요금</th><th scope="col">주요 구간</th></tr></thead><tbody>${INTERCITY.map(m => `<tr><th scope="row">${m.name}</th><td>${m.hours}시간</td><td>${won(m.from)}~</td><td>${m.routes}</td></tr>`).join('')}</tbody></table>
         <p>${FARE_RULES.intercitySurcharge}</p>
         <p>${INTERCITY_NOTE}</p>
+        <h2 id="city">서울에서 부산·대구·대전·광주까지 퀵 비용과 시간</h2>
+        <p>서울·경기에서 지방 도시로 보낼 때의 시작 요금과 가장 빠른 방법입니다. 반대로 지방에서 서울·경기로 올려 보내는 물건도 같은 방법으로 받습니다.</p>
+        ${cityTable(u, posts, ['busan', 'daegu', 'daejeon', 'gwangju', 'ulsan', 'iksan', 'mokpo', 'pohang', 'yeosu', 'jeju'])}
+        <h2 id="ktx">KTX 퀵 비용과 접수 방법</h2>
+        <p>KTX 퀵은 <strong>${won(INTERCITY[0].from)}부터, 문 앞까지 최대 ${INTERCITY[0].hours}시간</strong>입니다. 역에 직접 가서 맡기고 찾는 방식이 아니라, 기사가 출발지에서 받아 열차에 싣고 도착역에서는 협약 업체가 받아 주소지까지 전합니다. 대전, 대구, 부산, 익산(전주), 광주, 목포처럼 KTX가 서는 도시로 시간을 맞춰야 할 때 고르시면 됩니다.</p>
+        <h2 id="bus">고속버스 택배, 터미널에 가지 않고 보내기</h2>
+        <p>고속버스 연계는 <strong>${won(INTERCITY[1].from)}부터, 문 앞까지 최대 ${INTERCITY[1].hours}시간</strong>입니다. 터미널에 맡기고 받는 분이 찾으러 가는 터미널 택배와 달리 양쪽 모두 문 앞에서 주고받습니다. 5대 광역시와 주요 도시로 가며, KTX가 서지 않는 곳으로 보낼 때 맞습니다. 터미널별 안내는 ${posts.some(p => p.slug === 'express-bus-parcel') ? `<a href="${u('blog/express-bus-parcel/')}">고속버스 터미널택배 글</a>` : '전화'}에서 볼 수 있습니다.</p>
+        <h2 id="air">제주와 가장 급한 물건은 항공 연계</h2>
+        <p>항공 연계는 <strong>${won(INTERCITY[2].from)}부터, 문 앞까지 최대 ${INTERCITY[2].hours}시간</strong>입니다. 육로가 없는 제주, 그리고 부산·울산·여수(순천)·포항으로 몇 시간이라도 당겨야 할 때 씁니다. 20kg이 넘으면 무게를 꼭 알려 주세요.</p>
+        <h2 id="deadline">몇 시까지 접수해야 오늘 받나요?</h2>
+        <p>받아야 하는 시각에서 최대 소요 시간을 거꾸로 세면 됩니다.</p>
+        <table class="tbl tbl-city"><thead><tr><th scope="col">받을 시각</th>${INTERCITY.map(m => `<th scope="col">${m.short}<small>최대 ${m.hours}시간</small></th>`).join('')}</tr></thead><tbody>${[15, 18, 20].map(h => `<tr><th scope="row">${h}시</th>${INTERCITY.map(m => `<td>${h - m.hours}시 전</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <p class="note">최대 소요 시간으로 계산한 접수 마감입니다. 열차·버스·비행기 시간표에 따라 달라질 수 있어 접수할 때 도착 예정 시각을 다시 안내합니다.</p>
         <h2 id="why">화물차 대신 연계배송을 쓰는 이유</h2>
         <p>상자 몇 개를 부산으로 보내려고 1톤 차량을 왕복으로 쓰면 빈 차로 돌아오는 비용까지 내야 합니다. 연계배송은 정기 운행하는 열차·버스·비행기에 짐만 실어 보내기 때문에, 작은 짐일수록 비용 차이가 커집니다. 반대로 부피가 크거나 무거운 화물은 현지 차량 수배나 혼적이 맞습니다.</p>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#flow">진행 과정</a><a href="#fare">요금과 할증</a><a href="#why">연계배송을 쓰는 이유</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#flow">진행 과정</a><a href="#fare">요금과 할증</a><a href="#city">도시별 비용·시간</a><a href="#ktx">KTX 퀵</a><a href="#bus">고속버스 택배</a><a href="#air">항공·제주</a><a href="#deadline">접수 마감 시각</a><a href="#why">연계배송을 쓰는 이유</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>`,
     faqBlock('intercity'), otherServices(u, s.id), related(u, posts, s.keywords.concat(['KTX', '지방', '제주'])), ctaBand(u),
   ].join('\n');
@@ -198,6 +243,22 @@ export function pricing(u, posts) {
       <div class="sec-hd"><h2>오토바이·다마스·1톤·지방 연계, 얼마부터인가요?</h2><p class="sec-lead">시작 요금은 가장 가까운 구간의 기본요금입니다. 실제 요금은 접수할 때 거리와 물건을 확인하고 먼저 안내합니다.</p></div>
       <div class="fare-grid">${START_FARES.map(f => `<a class="fare" href="${u(f.href)}"><span class="fare-k">${f.label}</span><strong class="fare-v">${f.from.toLocaleString('ko-KR')}원<small>~</small></strong><span class="fare-n">${f.note}</span></a>`).join('')}</div>
     </div></section>
+    <section class="sec sec-tight" id="table"><div class="wrap wrap-narrow prose">
+      <h2>퀵서비스 요금표와 계산 순서</h2>
+      ${stackTable(['서비스', '시작 요금', '부가세 더한 금액', '기준'], [
+        ...START_FARES.map(f => [`<a href="${u(f.href)}">${f.label}</a>`, `${won(f.from)}~`, `${won(Math.round(f.from * 1.1))}~`, f.note]),
+        [`<a href="${u('services/damas-labo/')}">라보 퀵</a>`, '오토바이 기본 + 15,000원', '구간 확인 후 안내', '450kg 미만, 길거나 키가 큰 짐'],
+      ])}
+      <p>퀵서비스 비용은 이 순서로 계산합니다.</p>
+      <ol class="steps-num">
+        <li><strong>차를 정합니다.</strong> 세 변 합 150cm, 25kg 이하면 오토바이입니다. 넘으면 다마스, 라보, 1톤 순서로 커집니다.</li>
+        <li><strong>거리로 기본요금을 정합니다.</strong> 구나 시 이름이 아니라 출발 동과 도착 동 사이의 거리입니다. 다마스는 오토바이 기본요금에 10,000원, 라보는 15,000원이 더해지는 구조입니다.</li>
+        <li><strong>더해지는 것을 확인합니다.</strong> 시간대, 날씨, 대기, 과적, 짐 나르는 작업이 있는지 봅니다. 아래 표에 모두 적어 두었습니다.</li>
+        <li><strong>확정 금액을 먼저 말씀드립니다.</strong> 여기에 부가세 10%가 더해집니다.</li>
+      </ol>
+      ${infoFigure(u, 'fares')}
+      <p>동 이름 두 개와 물건 크기만 있으면 바로 계산됩니다. <a href="tel:${SITE.tel}">${SITE.phone}</a>로 전화하시거나 <a href="${SITE.kakaoChat}" target="_blank" rel="noopener">카카오톡</a>으로 보내 주세요.</p>
+    </div></section>
     ${cityFares(u, posts)}
     <section class="sec sec-soft"><div class="wrap prose-grid">
       <div class="prose">
@@ -220,7 +281,7 @@ export function pricing(u, posts) {
         <h2 id="save">요금을 줄이는 방법</h2>
         <ol class="steps-num">${SAVE_TIPS.map(t => `<li><strong>${t.t}</strong> — ${t.d}</li>`).join('')}</ol>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#city">지방 도시별 비용</a><a href="#add">추가 요금 기준</a><a href="#round">왕복·취소</a><a href="#pay">결제</a><a href="#save">요금 줄이기</a><a href="#compare">타사 요금 비교</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#table">요금표와 계산 순서</a><a href="#city">지방 도시별 비용</a><a href="#add">추가 요금 기준</a><a href="#round">왕복·취소</a><a href="#pay">결제</a><a href="#save">요금 줄이기</a><a href="#compare">타사 요금 비교</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>
     ${compareSection()}`,
     faqBlock('pricing', '요금에 관해 자주 묻는 질문'), related(u, posts, ['요금', '할증', '비용']), ctaBand(u),
@@ -244,7 +305,7 @@ export function vehicles(u, posts) {
   const crumbs = [{ name: '홈', href: '' }, { name: '차량 제원', href: 'vehicles/' }];
   const names = { moto: '오토바이', damas: '다마스', labo: '라보' };
   return [
-    subHero({}, u, { eyebrow: '차량 제원', h1: '차종별 적재함 크기와 고르는 법', lead: '오토바이부터 25톤 트럭까지 적재 가능한 크기를 한 곳에 정리했습니다. 물건 크기와 무게를 넣으면 맞는 차를 추천해 드립니다.', crumbs,
+    subHero({}, u, { eyebrow: '차량 제원', h1: '화물차 적재함 크기표, 다마스·라보부터 25톤까지', lead: `다마스 적재함은 길이 ${SMALL_BED[0].len}cm, 라보는 ${SMALL_BED[1].len}~${SMALL_BED[2].len}cm, 1톤 트럭은 ${TRUCKS[0].len.join('~')}cm입니다. 차종별 길이·폭·높이와 파레트가 몇 장 들어가는지 정리했고, 물건 크기와 무게를 넣으면 맞는 차를 추천해 드립니다.`, crumbs,
       aside: specCard(plate(u, 'opt-wing.webp', '옆면이 열린 윙바디 트럭', 'spec-photo', true), [['소형', '오토바이·다마스·라보'], ['화물차', '1톤~25톤'], ['특수', '츄레라 16m·27톤'], ['적재 한도', '높이 4.3m · 폭 2.4m']]) }),
     `<section class="sec" id="recommend"><div class="wrap rec">
       <div class="rec-copy"><p class="eyebrow">차량 추천</p><h2>내 물건엔 어떤 차가 맞을까요?</h2><p class="sec-lead">가장 긴 변, 세 변의 합, 전체 무게를 넣어 보세요. 기존 홈페이지에 공개된 적재 기준으로 계산합니다. 최종 차량은 상담할 때 확정합니다.</p></div>
@@ -297,6 +358,17 @@ export function vehicles(u, posts) {
       <div class="prose">
         <h2 id="small">오토바이·다마스·라보</h2>
         <div class="tbl-scroll"><table class="tbl"><thead><tr><th scope="col">차량</th><th scope="col">최대 적재</th><th scope="col">크기 기준</th><th scope="col">맞는 물건</th></tr></thead><tbody>${SMALL_VEHICLES.map(v => `<tr><th scope="row">${v.name}</th><td>${v.max}</td><td>${v.size}</td><td>${v.use}</td></tr>`).join('')}</tbody></table></div>
+        <h2 id="size">화물차 적재함 크기 한눈에 비교</h2>
+        ${infoFigure(u, 'beds')}
+        <h2 id="damas">다마스 적재함 크기, 라보 적재함 사이즈</h2>
+        ${bedTable()}
+        <p>퀵서비스다는 다마스를 <strong>${SMALL_VEHICLES[1].max}, ${SMALL_VEHICLES[1].size}</strong>까지, 라보를 <strong>${SMALL_VEHICLES[2].max}</strong>까지 접수합니다. 제원표에 적힌 최대적재량(다마스 ${SMALL_BED[0].spec}kg, 라보 ${SMALL_BED[1].spec}kg)과는 다르니 무게가 애매하면 먼저 물어봐 주세요. 차 전체 크기(길이×폭×높이)는 다마스 ${SMALL_BED[0].body}cm, 라보 일반형 ${SMALL_BED[1].body}cm, 롱카고 ${SMALL_BED[2].body}cm입니다. 요금은 <a href="${u('services/damas-labo/')}">다마스 퀵·라보 퀵 안내</a>에 있습니다.</p>
+        <h2 id="t1">1톤 트럭 적재함 사이즈(길이·폭·높이)</h2>
+        <p>1톤 트럭 적재함은 <strong>길이 ${TRUCKS[0].len.join('~')}cm, 폭 ${TRUCKS[0].w}cm</strong>입니다. 바닥 높이(지상고)는 ${TRUCKS[0].deck}cm, 부피는 약 ${TRUCKS[0].cbm}CBM이고, 지붕이 있는 탑차는 안쪽 높이가 ${TRUCKS[0].top.join('~')}cm입니다. 키가 큰 장롱이나 냉장고는 탑차 높이에 걸릴 수 있으니 높이를 먼저 재 보세요. <a href="${u('services/truck/#fare')}">1톤 용달 요금 계산 방법</a>도 함께 보시면 됩니다.</p>
+        <h2 id="pallet">파레트 몇 장이면 몇 톤 차?</h2>
+        <p>가로·세로 ${PALLET}cm 파레트를 한 단으로 바닥에 놓을 때 들어가는 장수입니다. 적재함 폭과 길이를 파레트 크기로 나눠 계산했습니다.</p>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th scope="col">차종</th><th scope="col">적재함 폭 × 길이</th><th scope="col">파레트</th></tr></thead><tbody>${TRUCKS.map(t => `<tr><th scope="row">${t.ton}</th><td>${t.w} × ${t.len[0] === t.len[1] ? t.len[0].toLocaleString() : t.len.map(x => x.toLocaleString()).join('~')}cm</td><td>${palletCount(t)}장</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">파레트 크기는 국가표준 <a href="https://standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KST0006" target="_blank" rel="noopener">KS T 0006(유닛로드 시스템 통칙)</a>의 1,100×1,100mm 기준입니다. 파레트 한 장이 무거우면 장수보다 톤수 한도가 먼저 찹니다. 지게차로 옆에서 싣는다면 윙바디로 접수해 주세요.</p>
         <h2 id="truck">화물차 적재함 제원</h2>
         <p>카고는 적재함이 열린 형태, 탑차·윙바디는 지붕이 있어 높이 제한이 있습니다. 단위는 cm입니다.</p>
         <div class="tbl-scroll"><table class="tbl tbl-spec"><thead><tr><th scope="col">차종</th><th scope="col">형태</th><th scope="col">폭</th><th scope="col">길이</th><th scope="col">지상고</th><th scope="col">탑 높이</th><th scope="col">부피</th></tr></thead><tbody>
@@ -309,7 +381,7 @@ export function vehicles(u, posts) {
         <h2 id="body">적재함 형태</h2>
         <div class="body-grid">${BODY_TYPES.map(b => `<div class="body-item"><div class="photo-plate">${photo(u, b.photo, b.name + ' 차량')}</div><strong>${b.name}</strong><p>${b.desc}</p></div>`).join('')}</div>
       </div>
-      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#recommend">차량 추천</a><a href="#fleet-cards">차종별 사진</a><a href="#small">오토바이·다마스·라보</a><a href="#truck">화물차 제원</a><a href="#body">적재함 형태</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="toc-side" aria-label="이 페이지 목차"><p>이 페이지에서</p><a href="#recommend">차량 추천</a><a href="#fleet-cards">차종별 사진</a><a href="#small">오토바이·다마스·라보</a><a href="#size">크기 비교 그림</a><a href="#damas">다마스·라보 적재함</a><a href="#t1">1톤 적재함</a><a href="#pallet">파레트 장수</a><a href="#truck">화물차 제원</a><a href="#body">적재함 형태</a><a href="#faq">자주 묻는 질문</a></nav>
     </div></section>`,
     faqBlock('vehicles'), related(u, posts, ['차량', '톤', '다마스', '용달']), ctaBand(u),
   ].join('\n');
@@ -463,11 +535,39 @@ export function recruit(u) {
 }
 
 // ── FAQ 전체 ────────────────────────────────────────
+// 분류별 제목(h2)으로 묶고, 맨 위에 가장 많이 찾는 답을 표로 먼저 보여 준다(검색으로 바로 들어오는 화면)
+const FAQ_GROUPS = [
+  { cat: 'fare', h: '퀵서비스 요금·할증·취소 비용' },
+  { cat: 'order', h: '퀵 부르는 법과 걸리는 시간' },
+  { cat: 'vehicle', h: '보낼 수 있는 크기·무게와 차량' },
+  { cat: 'intercity', h: '지방퀵·KTX·고속버스·제주' },
+  { cat: 'pay', h: '착불·카드 결제·세금계산서' },
+];
 export function faqPageBody(u) {
   const crumbs = [{ name: '홈', href: '' }, { name: '자주 묻는 질문', href: 'faq/' }];
+  const fare = id => won(START_FARES.find(f => f.id === id).from);
+  const quick = [
+    ['요금', `오토바이 ${fare('moto')}, 다마스 ${fare('damas')}, 1톤 용달 ${fare('truck')}, 지방 연계 ${fare('ktx')}부터(${SITE.vat})`, '#q-fare-from'],
+    ['할증', '평일 18시 이후, 주말 16시 이후, 눈·비 등 기상 악화, 대기 20분 이상', '#q-surcharge'],
+    ['취소', `기사 도착 전 무료, 도착 후 ${FARE_RULES.cancel.filter(c => c.v).map(c => `${c.k} ${won(c.v)}`).join(', ')}`, '#q-cancel'],
+    ['왕복', '두 배가 아니라 적용 요금의 90% 기준(오토바이·다마스·라보)', '#q-round'],
+    ['시간', `픽업 ${MOTO_TIME[0].v}, 근거리 ${MOTO_TIME[1].v}, 단거리 ${MOTO_TIME[2].v}, 장거리 ${MOTO_TIME[3].v}`, '#q-order-time'],
+    ['크기·무게', '오토바이 세 변 합 150cm·25kg, 다마스 350kg 미만, 라보 450kg 미만', '#q-size-limit'],
+    ['결제', '카드(전화 후 온라인 접수), 계좌이체, 현금, 착불, 세금계산서', '#q-pay'],
+  ];
   return [
-    subHero({}, u, { eyebrow: 'FAQ', h1: '자주 묻는 질문', lead: `요금, 접수, 차량, 지방 배송, 결제까지 ${FAQ.length}가지 질문을 모았습니다. 분류를 눌러 필요한 것만 볼 수 있습니다.`, crumbs }),
-    `<section class="sec" aria-labelledby="faqListH"><div class="wrap wrap-narrow"><h2 class="sr-only" id="faqListH">질문 목록</h2>${faqList(FAQ, { id: 'faqAll', withCats: true, cats: FAQ_CATS, cta: true })}</div></section>`,
+    subHero({}, u, { eyebrow: 'FAQ', h1: '퀵서비스 자주 묻는 질문', lead: `퀵서비스 요금 계산, 할증이 붙는 시간, 취소 수수료, 왕복 요금, 착불과 카드 결제까지 ${FAQ.length}가지 질문에 답했습니다. 찾는 말이 있으면 아래 검색 칸에 넣어 보세요.`, crumbs }),
+    `<section class="sec sec-tight" aria-labelledby="faqQuick"><div class="wrap wrap-narrow">
+      <h2 class="h-sub" id="faqQuick">가장 많이 찾는 답부터</h2>
+      <table class="tbl tbl-qa"><tbody>${quick.map(([k, v, h]) => `<tr><th scope="row"><a href="${h}">${k}</a></th><td>${v}</td></tr>`).join('')}</tbody></table>
+      <p class="muted" style="margin-top:10px">${ASOF_LABEL} 기준입니다. 구간별 시작 요금과 타사 비교는 <a class="link-arrow" href="${u('pricing/')}">퀵서비스 요금표${ico('arrow', 'ico-s')}</a></p>
+    </div></section>`,
+    `<section class="sec sec-faq-all" aria-label="질문 목록"><div class="wrap wrap-narrow">
+      <label class="faq-find">${ico('search', 'ico-s')}<input type="search" id="faqFind" placeholder="질문 찾기 (예: 착불, 야간, 다마스, 부산)" autocomplete="off" aria-label="질문 찾기"></label>
+      <div class="chips" role="toolbar" aria-label="질문 분류">${FAQ_CATS.map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-faq-cat="${c.id}" aria-pressed="${i ? 'false' : 'true'}">${c.name}</button>`).join('')}</div>
+      <div class="faq-groups" id="faqAll">${FAQ_GROUPS.map(g => `<section class="faq-group" aria-labelledby="fg-${g.cat}"><h2 class="h-sub" id="fg-${g.cat}">${g.h}</h2>${faqList(FAQ.filter(f => f.cat === g.cat), { id: 'fq-' + g.cat, cta: true, anchor: true })}</section>`).join('')}</div>
+      <p class="faq-none" id="faqNone" hidden>맞는 질문이 없습니다. <a href="tel:${SITE.tel}">${SITE.phone}</a>로 물어보시면 바로 답해 드립니다.</p>
+    </div></section>`,
     ctaBand(u, '여기 없는 질문은 전화로 바로 답해 드립니다.'),
   ].join('\n');
 }

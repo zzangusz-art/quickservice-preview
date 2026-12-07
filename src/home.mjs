@@ -1,8 +1,9 @@
-// 홈: 히어로 → 접수 5단계 스크롤 시퀀스 → 서비스 → 차량 가로 시퀀스 → 후기 → 요금 → 타사 비교 → 기업 → FAQ → 가이드 → 문의
+// 홈: 히어로 → 바로 찾기 → 접수 5단계 스크롤 시퀀스 → 서비스 → 차량 가로 시퀀스 → 후기 → 요금 → 타사 비교 → 지방 → 지역 → 이용 안내(guide.mjs) → 기업 → FAQ → 가이드 → 문의
 import { SITE, SERVICES, PROCESS, START_FARES, FARE_RULES, SAVE_TIPS, REVIEWS, MARKET, CHECKLIST, FAQ, FAQ_CATS, SMALL_VEHICLES, TRUCKS, INTERCITY, MOTO_TIME, ASOF_LABEL, avg, areaGroups } from './data.mjs';
 import { esc, won, nl2br, kdate, webpSize, photo } from './lib.mjs';
 import { ico, consoleMap, koreaMap } from './art.mjs';
 import { ctaBand, faqList } from './layout.mjs';
+import { homeGuide, guideJump } from './guide.mjs';
 
 const svcIcon = { motorcycle: 'moto', 'damas-labo': 'van', truck: 'truck', intercity: 'rail' };
 
@@ -13,8 +14,7 @@ function hero(u) {
     <div class="bento" id="bento">
       <div class="bt bt-copy" style="--i:0">
         <img class="hero-logo" src="${u('assets/img/brand/logo.webp')}" alt="퀵서비스다 QUICKEY SERVICE — 최고보다 최선을 다하는 기업" width="698" height="296">
-        <p class="eyebrow">서울·인천·경기 퀵서비스 · 전국 화물운송</p>
-        <h1 class="hero-h1" id="heroTitle"><span class="sr-only">퀵서비스다 — 서울·경기·인천 퀵서비스와 전국 화물운송. </span><span class="h1-line">지금 접수하면,</span><span class="h1-line h1-accent"><span class="speed" aria-hidden="true"></span>바로 출발합니다.</span></h1>
+        <h1 class="hero-h1" id="heroTitle"><span class="h1-kw">서울·인천·경기 퀵서비스와 전국 화물운송</span> <span class="h1-line">지금 접수하면,</span><span class="h1-line h1-accent"><span class="speed" aria-hidden="true"></span>바로 출발합니다.</span></h1>
         <p class="hero-lead">출발지와 도착지만 알려 주세요. 가장 가까운 기사를 바로 배차하고, 오토바이는 <strong>보통 5~20분 안에</strong> 물건을 받으러 갑니다.</p>
       </div>
 
@@ -105,7 +105,7 @@ function sequence(u) {
     <div class="wrap seq-grid">
       <div class="seq-copy">
         <p class="eyebrow">보내는 과정</p>
-        <h2 id="seqTitle">접수부터 도착까지,<br>다섯 단계입니다</h2>
+        <h2 id="seqTitle">퀵서비스 접수부터 도착까지,<br>다섯 단계입니다</h2>
         <ol class="seq-steps">${PROCESS.map((s, i) => `
           <li class="seq-step${i ? '' : ' on'}" data-step="${i}">
             <h3><button type="button" class="seq-head"${i ? '' : ' aria-current="step"'}><span class="seq-no">${s.no}</span><span class="seq-h"><strong>${s.title}</strong> <span>— ${s.head}</span></span></button></h3>
@@ -151,7 +151,7 @@ function services(u) {
   <div class="wrap">
     <div class="sec-hd">
       <p class="eyebrow">서비스</p>
-      <h2 id="svcTitle">무엇을, 어디까지 보내시나요?</h2>
+      <h2 id="svcTitle">오토바이퀵·다마스퀵·화물·지방퀵,<br>무엇을 보내시나요?</h2>
       <p class="sec-lead">물건 크기와 거리로 방법이 갈립니다. 시내 소형 물품은 오토바이, 큰 짐은 다마스·라보, 화물은 1톤부터 25톤, 지방 당일은 KTX·고속버스·항공 연계입니다. <a class="link-arrow" href="${u('area/')}">지역별 퀵서비스 보기${ico('arrow', 'ico-s')}</a></p>
     </div>
     <div class="svc-grid">${SERVICES.map((s, i) => `
@@ -303,7 +303,7 @@ function compare(u) {
   <div class="wrap">
     <div class="sec-hd">
       <p class="eyebrow eyebrow-light">타사 비교</p>
-      <h2 id="cpTitle">같은 날, 공개된 요금표로 비교했습니다</h2>
+      <h2 id="cpTitle">퀵서비스 가격 비교,<br>같은 날 공개된 요금표로 했습니다</h2>
       <p class="sec-lead">퀵 요금은 업체마다 표기 방식이 달라 비교가 어렵습니다. 그래서 각 업체 홈페이지에 공개된 <strong>시작 요금</strong>만 같은 날 모았습니다. 퀵서비스다는 다섯 항목 모두에서 시작 요금이 가장 낮았고, 요금을 올리는 조건도 미리 공개합니다.</p>
     </div>
     <div class="cp-wrap">
@@ -332,7 +332,7 @@ function intercityBand(u) {
   <div class="wrap ic-grid">
     <div class="ic-copy">
       <p class="eyebrow">지방 당일 배송</p>
-      <h2 id="icTitle">부산·광주·제주도<br>오늘 안에 받습니다</h2>
+      <h2 id="icTitle">지방퀵으로 부산·광주·제주도<br>오늘 안에 받습니다</h2>
       <p class="sec-lead">작은 짐 하나를 지방으로 보내려고 화물차를 통째로 부를 필요는 없습니다. 기사가 문 앞에서 받아 KTX·고속버스·항공에 싣고, 도착지 협약 업체가 받는 분 주소까지 전합니다.</p>
       <div class="ic-tabs" role="tablist" aria-label="연계 수단">${INTERCITY.map((m, i) => `<button role="tab" type="button" id="ict-${m.id}" aria-controls="icp-${m.id}" data-mode="${m.id}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}>${ico(m.id === 'ktx' ? 'rail' : m.id === 'bus' ? 'bus' : 'plane')}${m.short}</button>`).join('')}</div>
       ${INTERCITY.map((m, i) => `<div class="ic-panel" role="tabpanel" id="icp-${m.id}" aria-labelledby="ict-${m.id}" data-panel="${m.id}"${i ? ' hidden' : ''}>
@@ -382,7 +382,7 @@ function faqSec(u) {
   <div class="wrap faq-grid">
     <div class="sec-hd sec-hd-left">
       <p class="eyebrow">자주 묻는 질문</p>
-      <h2 id="faqTitle">접수 전에 많이 물어보시는 것</h2>
+      <h2 id="faqTitle">퀵서비스 부르기 전에<br>많이 물어보시는 것</h2>
       <p class="sec-lead">더 궁금한 점은 24시간 ${SITE.phone}로 물어보세요.</p>
       <a class="link-arrow" href="${u('faq/')}">질문 전체 보기${ico('arrow', 'ico-s')}</a>
     </div>
@@ -415,5 +415,5 @@ export function postCard(p, u) {
 export const catIcon = c => ({ '요금 가이드': 'receipt', '보내는 방법': 'route', '차량·화물': 'truck', '지방·연계배송': 'rail', '기업 물류': 'building' }[c] || 'box');
 
 export function homeBody(u, posts) {
-  return [hero(u), sequence(u), services(u), fleet(u), reviews(), pricing(u), compare(u), intercityBand(u), areaStrip(u, posts), business(), faqSec(u), blogSec(u, posts), ctaBand(u)].join('\n') + serviceDrawers(u);
+  return [hero(u), guideJump(), sequence(u), services(u), fleet(u), reviews(), pricing(u), compare(u), intercityBand(u), areaStrip(u, posts), homeGuide(u, posts), business(), faqSec(u), blogSec(u, posts), ctaBand(u)].join('\n') + serviceDrawers(u);
 }

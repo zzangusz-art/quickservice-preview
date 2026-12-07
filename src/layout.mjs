@@ -276,10 +276,11 @@ const faqAnswer = a => esc(a).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, h) => h
 
 // cta: 답 아래에 「전화로 물어보기 · 요금 문의 남기기」 한 줄(FAQ 전체 페이지 — 답을 읽은 그 자리에서 바로 문의)
 const accCta = `<p class="acc-cta"><a href="tel:${SITE.tel}">${ico('phone', 'ico-s')}전화로 바로 물어보기 ${SITE.phone}</a><button class="btn-link" type="button" data-open="modalQuote">${ico('receipt', 'ico-s')}요금 문의 남기기</button></p>`;
-export function faqList(faqs, { id = 'faq', withCats = false, cats = [], cta = false } = {}) {
+// anchor: 질문마다 #q-<id> 주소를 준다(FAQ 전체 페이지). 그 주소로 들어오면 app.js가 답을 펼친다
+export function faqList(faqs, { id = 'faq', withCats = false, cats = [], cta = false, anchor = false } = {}) {
   const chips = withCats ? `<div class="chips" role="toolbar" aria-label="질문 분류">${cats.map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-faq-cat="${c.id}" aria-pressed="${i ? 'false' : 'true'}">${c.name}</button>`).join('')}</div>` : '';
   return `${chips}<div class="acc faq-list" id="${id}">${faqs.map((f, i) => `
-  <div class="acc-item" data-cat="${f.cat}">
+  <div class="acc-item" data-cat="${f.cat}"${anchor ? ` id="q-${f.id}"` : ''}>
     <h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="${id}-${i}" id="${id}-b${i}"><span class="acc-q">Q</span><span class="acc-t">${esc(f.q)}</span>${ico('plus', 'acc-ico')}</button></h3>
     <div class="acc-panel" id="${id}-${i}" role="region" aria-labelledby="${id}-b${i}" hidden><div class="acc-body"><p>${faqAnswer(f.a)}</p>${cta ? accCta : ''}</div></div>
   </div>`).join('')}

@@ -133,11 +133,14 @@ const naverPosts = await (async () => {
   }
 })();
 
+// 홈·서비스·FAQ 본문을 손본 날(사이트맵 lastmod). 본문을 실제로 고쳤을 때만 올린다
+const CORE_MOD = '2026-12-07';
+
 // ── 홈 ──
 {
   const out = 'index.html', url = pageUrl(out);
   const homeFaq = FAQ.filter(f => f.pages.includes('home'));
-  emit({ out, pri: '1.0', mod: lastPost > ASOF ? lastPost : ASOF, bodyClass: 'home',
+  emit({ out, pri: '1.0', mod: [lastPost, ASOF, CORE_MOD].sort().pop(), bodyClass: 'home',
     title: '서울퀵·인천퀵·경기퀵·다마스퀵·지방퀵 24시간 | 퀵서비스다', // 핵심 검색어 위주, 30자 안팎(H1·스키마는 긴 설명 유지)
     description: '서울퀵·인천퀵·경기퀵 24시간 접수. 오토바이퀵 8,000원, 다마스퀵 20,000원, 1톤 용달 40,000원부터(부가세 별도). 지방퀵·전국퀵은 KTX·고속버스·항공 연계로 당일 배송합니다. 1661-7462',
     schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: '퀵서비스다 — 서울·경기·인천 퀵서비스와 전국 화물운송', description: '오토바이 퀵부터 25톤 화물, KTX·항공 연계배송까지 24시간 접수' }), S.faqPage(homeFaq, url)),
@@ -148,8 +151,8 @@ const naverPosts = await (async () => {
 const svcRender = { motorcycle: P.motorcycle, 'damas-labo': P.damasLabo, truck: P.truck, intercity: P.intercity };
 for (const s of SERVICES) {
   const out = s.slug + 'index.html', url = pageUrl(out);
-  emit({ out, section: 'services', pri: '0.9', title: `${s.seo || s.title} | 퀵서비스다`, description: s.desc,
-    schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: s.title, description: s.desc }), S.service(s), bc([['홈', ''], ['서비스', SERVICES[0].slug], [s.name, s.slug]]), S.faqPage(FAQ.filter(f => f.pages.includes(s.id)), url)),
+  emit({ out, section: 'services', pri: '0.9', mod: CORE_MOD, title: `${s.seo || s.title} | 퀵서비스다`, description: s.desc,
+    schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: s.title, description: s.desc, modified: CORE_MOD }), S.service(s), bc([['홈', ''], ['서비스', SERVICES[0].slug], [s.name, s.slug]]), S.faqPage(FAQ.filter(f => f.pages.includes(s.id)), url)),
     body: u => svcRender[s.id](u, posts) });
 }
 
@@ -160,7 +163,7 @@ const info = [
     description: '퀵 비용은 오토바이 8,000원, 다마스 20,000원, 1톤 용달 40,000원부터. 서울에서 부산·대구·대전까지는 KTX·고속버스 연계 25,000원부터입니다. 할증·취소·왕복 기준과 다른 업체 공개 요금 비교까지.' },
   { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8', mod: '2026-12-07',
     title: '화물차 적재함 크기표 — 1톤~25톤·다마스·라보 | 퀵서비스다',
-    description: '1톤 길이 270~285cm, 2.5톤 430cm, 5톤 620cm, 11톤 900cm. 카고·탑차·윙바디 제원표와, 크기·무게를 넣으면 맞는 차를 골라 주는 추천 도구.' },
+    description: '다마스 적재함 175×126cm, 라보 194~219cm, 1톤 트럭 270~285×160cm, 2.5톤 430cm, 5톤 620cm, 11톤 900cm. 파레트가 몇 장 들어가는지, 카고·탑차·윙바디 높이까지 정리했습니다.' },
   { id: 'business', out: 'business/index.html', name: '기업 고객', render: P.business, pri: '0.7',
     title: '기업 퀵 월 정산·세금계산서 | 퀵서비스다',
     description: '월 50만 원 이상 이용하는 법인·사업자는 원하는 날짜에 한 달 이용액을 모아 정산하고 세금계산서를 받습니다. 서울·수도권 당일부터 전국·제주까지.' },
@@ -186,9 +189,9 @@ for (const it of info) {
 }
 {
   const out = 'faq/index.html', url = pageUrl(out);
-  const t = `퀵서비스 자주 묻는 질문 ${FAQ.length}가지 | 퀵서비스다`;
-  const d = '퀵 요금 계산, 할증 시간, 취소비, 두 곳 이상 보내기, 지방·제주 배송, 세금계산서와 월 정산까지 자주 묻는 질문에 답합니다.';
-  emit({ out, section: 'faq/', pri: '0.8', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d }), bc([['홈', ''], ['자주 묻는 질문', 'faq/']]), S.faqPage(FAQ, url)), body: u => P.faqPageBody(u) });
+  const t = `퀵서비스 자주 묻는 질문 ${FAQ.length}가지: 요금·할증·착불 | 퀵서비스다`, mod = CORE_MOD;
+  const d = '퀵서비스 요금은 오토바이 8,000원부터, 할증은 평일 18시·주말 16시 이후, 취소 수수료는 기사 도착 후에만 있습니다. 비용 계산, 왕복, 착불, 카드 결제, 무게 제한, 지방 배송까지 답합니다.';
+  emit({ out, section: 'faq/', pri: '0.9', mod, title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, modified: mod }), bc([['홈', ''], ['자주 묻는 질문', 'faq/']]), S.faqPage(FAQ, url)), body: u => P.faqPageBody(u) });
 }
 {
   // 서비스 지역 허브: 구·시·군 목록과 공개된 지역 글 링크(예약 글은 공개 시각이 지나야 링크됨)

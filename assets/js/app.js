@@ -588,8 +588,50 @@
     if (!c) return;
     const bar = c.parentElement, list = bar.nextElementSibling;
     $$('.chip', bar).forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+    if (find) find.value = '';
     $$('.acc-item', list).forEach(it => it.classList.toggle('is-hidden', c.dataset.faqCat !== 'all' && it.dataset.cat !== c.dataset.faqCat));
+    faqGroups(list);
   });
+  // FAQ 전체 페이지: 보이는 질문이 없는 묶음은 제목까지 감춘다
+  const find = $('#faqFind');
+  function faqGroups(list) {
+    $$('.faq-group', list).forEach(g => { g.hidden = !g.querySelector('.acc-item:not(.is-hidden)'); });
+    const none = $('#faqNone'); if (none && list.id === 'faqAll') none.hidden = !!list.querySelector('.acc-item:not(.is-hidden)');
+  }
+  // 질문 찾기: 질문과 답에서 띄어쓰기 없이 비교, 낱말 여러 개면 모두 든 것만
+  if (find) find.addEventListener('input', () => {
+    const list = $('#faqAll'), words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    $$('[data-faq-cat]').forEach((x, i) => { x.classList.toggle('on', !i); x.setAttribute('aria-pressed', String(!i)); });
+    $$('.acc-item', list).forEach(it => {
+      const t = ($('.acc-t', it).textContent + $('.acc-body p', it).textContent).toLowerCase().replace(/\s+/g, '');
+      it.classList.toggle('is-hidden', !words.every(w => t.includes(w)));
+    });
+    faqGroups(list);
+  });
+  // #q-<id> 주소로 들어오거나 그 링크를 누르면 답을 펼친다
+  function openFaq() {
+    const it = /^#q-[\w-]+$/.test(location.hash) && d.getElementById(location.hash.slice(1));
+    if (!it) return;
+    if (it.classList.contains('is-hidden')) $('[data-faq-cat="all"]').click(); // 걸러 둔 상태면 전체로 돌린 뒤 펼친다
+    it.classList.add('open'); $('.acc-btn', it).setAttribute('aria-expanded', 'true');
+    it.scrollIntoView({ block: 'start' });
+  }
+  openFaq(); addEventListener('hashchange', openFaq);
+  // 홈 '바로 찾기': 화면 밖 구역은 높이가 임시값이라 부드럽게 내려가면 도착 위치가 밀린다. 바로 옮기고, 구역이 그려진 뒤 한 번 더 맞춘다
+  function jumpGuide() {
+    const t = /^#g-[a-z]+$/.test(location.hash) && d.getElementById(location.hash.slice(1));
+    if (!t) return;
+    const go = () => t.scrollIntoView({ block: 'start', behavior: 'instant' });
+    go(); requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 250);
+  }
+  jumpGuide();
+  d.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#g-"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); jumpGuide();
+    const t = d.getElementById(a.getAttribute('href').slice(1)); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } // 키보드·화면 낭독기도 그 자리에서 이어 읽게
+  });
+  addEventListener('popstate', jumpGuide);
 
   // ── 블로그 목록: 분류, 더 보기(스켈레톤) ─────────────────
   const grid = $('#postGrid'), more = $('#moreBtn');
