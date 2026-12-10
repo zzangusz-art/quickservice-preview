@@ -6,8 +6,9 @@ export const n = v => Number(v).toLocaleString('ko-KR');
 
 // 세로 막대(날짜별 값 등). data: [[라벨, 값], ...], hi: 값을 표시할 라벨 목록
 // w: viewBox 너비 — 반 칸에 넣을 때 320 정도로 줄이면 글자가 작아지지 않는다
-export function bars(data, { h = 150, w = 640, unit = '', hi = null, labelEvery = 1, color = '#1e88e5', hiColor = '#0b2545' } = {}) {
-  const W = w, padL = 30, padB = 22, padT = 16, cw = W - padL - 6, ch = h - padB - padT;
+// band: [시작 라벨, 끝 라벨, 글] — 그 구간 뒤에 옅은 강조 띠(노출이 큰 기간 등)
+export function bars(data, { h = 150, w = 640, unit = '', hi = null, labelEvery = 1, color = '#1e88e5', hiColor = '#0b2545', band = null } = {}) {
+  const W = w, padL = 30, padB = 22, padT = band ? 26 : 16, cw = W - padL - 6, ch = h - padB - padT;
   const max = Math.max(...data.map(d => d[1]), 1);
   const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / step) * step;
   const slot = cw / data.length, bw = Math.max(4, Math.min(26, slot - 4)), r = Math.min(4, bw / 2);
@@ -22,7 +23,15 @@ export function bars(data, { h = 150, w = 640, unit = '', hi = null, labelEvery 
     const xl = (i % labelEvery === 0 && !nearHi) || isHi ? `<text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle" font-size="8" fill="#5d6b7c">${esc(lab)}</text>` : '';
     return shape + val + xl;
   }).join('');
-  return `<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">${grid}${marks}</svg>`;
+  let bandSvg = '';
+  if (band) {
+    const i0 = data.findIndex(d => d[0] === band[0]), i1 = data.findIndex(d => d[0] === band[1]);
+    if (i0 >= 0 && i1 >= i0) {
+      const x0 = padL + i0 * slot + 1, x1 = padL + (i1 + 1) * slot - 1;
+      bandSvg = `<rect x="${x0}" y="${padT - 12}" width="${x1 - x0}" height="${ch + 12}" fill="#fff1e6" rx="4"/><text x="${(x0 + x1) / 2}" y="${padT - 3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c2410c">${esc(band[2] || '')}</text>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">${bandSvg}${grid}${marks}</svg>`;
 }
 
 // 가로 막대 목록(이름 · 막대 · 값). rows: [[이름, 값, 덧붙일 글(선택)], ...]

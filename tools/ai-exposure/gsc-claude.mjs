@@ -79,7 +79,8 @@ export function claudeLatest(upTo) {
   const dates = [...new Set(rows.map(r => r.date))].sort();
   return { last: dates.pop() || null, prev: dates.pop() || null, cell: makeCell(readRows(upTo)) };
 }
-export function claudeSection(upTo) {
+// compact: 표에는 노출·언급이 있는 검색어만, 나머지는 한 줄로(통합 리포트용)
+export function claudeSection(upTo, { compact = false } = {}) {
   const { last, prev, cell } = claudeLatest(upTo);
   const SWITCH = '2026-12-10'; // 이날부터 주 1회(API 웹 검색 또는 사용자 브라우저 직접 질문)
   if (!last || last < SWITCH) {
@@ -92,6 +93,7 @@ export function claudeSection(upTo) {
   const v = list.filter(x => x.c);
   const mark = (c) => !c ? '<span class="muted">미측정</span>' : c.site ? '<span class="ok">● .kr 노출</span>' : c.brand ? '<span class="warn">△ 상호·번호</span>' : '<span class="muted">— 없음</span>';
   return `<p class="small">${md(last)} 측정${method ? `(${esc(method)})` : ''}: 유효 답변 <b>${v.length}개</b> · 퀵서비스다.kr 노출 <b>${v.filter(x => x.c.site).length}</b> · 상호·대표번호만 <b>${v.filter(x => x.c.brand && !x.c.site).length}</b>${prev ? ` — 직전 측정 ${md(prev)}에는 노출 ${list.filter(x => x.p && x.p.site).length} · 상호·번호 ${list.filter(x => x.p && x.p.brand && !x.p.site).length}` : ''}.</p>
-<table class="small"><tr><th>검색어</th><th class="c">결과</th><th>답변에 달린 출처</th></tr>${list.map(x => `<tr><td>${esc(x.q)}</td><td class="c">${mark(x.c)}</td><td class="small">${esc(((x.c && x.c.domains) || []).slice(0, 4).join(', ')) || '<span class="muted">-</span>'}</td></tr>`).join('')}</table>
+<table class="small"><tr><th>검색어</th><th class="c">결과</th><th>답변에 달린 출처</th></tr>${(compact ? list.filter(x => x.c && (x.c.site || x.c.brand)) : list).map(x => `<tr><td>${esc(x.q)}</td><td class="c">${mark(x.c)}</td><td class="small">${esc(((x.c && x.c.domains) || []).slice(0, 4).join(', ')) || '<span class="muted">-</span>'}</td></tr>`).join('')}</table>
+${compact ? (rest => rest.length ? `<p class="small">나머지 ${rest.length}개 검색어(${rest.map(x => esc(x.q)).join('·')}): 퀵서비스다.kr·상호·대표번호 없음. 자주 달린 출처 — ${esc([...rest.flatMap(x => (x.c && x.c.domains) || []).reduce((m, d) => m.set(d, (m.get(d) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([d, k]) => `${d} ${k}회`).join(', ') || '없음')}</p>` : '')(list.filter(x => !(x.c && (x.c.site || x.c.brand)))) : ''}
 <p class="small muted">claude.ai 화면은 11/20부터 측정용 브라우저에 확인 화면이 떠 매일 측정이 막혔고(우회하지 않음), 12/10부터 주 1회 ${method.startsWith('API') ? 'Claude API 웹 검색' : '사용자 브라우저에서 직접 질문'}으로 잽니다. 「● .kr 노출」은 답변 본문이나 출처에 퀵서비스다.kr이 나온 경우입니다.</p>`;
 }
