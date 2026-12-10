@@ -790,8 +790,11 @@
       const a = e.target.closest('a[href]');
       if (a) {
         const href = a.getAttribute('href');
-        if (href.startsWith('tel:')) trackEv('contact_call', { placement: where(a) });
-        else if (/pf\.kakao\.com/.test(a.href)) trackEv('contact_kakao', { placement: where(a) });
+        // 자주 묻는 질문 답변 끝 연결은 어느 답변에서 눌렀는지 남긴다(관리자 방문 기록·GA4 placement): faq:<질문 주소 id>
+        const qa = a.closest('.acc-cta') && a.closest('.acc-item');
+        const pl = qa ? 'faq:' + (qa.id ? qa.id.replace(/^q-/, '') : (qa.querySelector('.acc-btn') || {}).id || '') : where(a);
+        if (href.startsWith('tel:')) trackEv('contact_call', { placement: pl });
+        else if (/pf\.kakao\.com/.test(a.href)) trackEv('contact_kakao', { placement: pl });
         else if (/1661-7462\.com/.test(a.href)) trackEv('order_online', { placement: where(a) });
         else if (/map\.(kakao|naver)\.com/.test(a.href)) trackEv('map_open', { map: /kakao/.test(a.href) ? 'kakao' : 'naver' });
         else if (/daangn\.com/.test(a.href)) trackEv('review_site', { site: 'daangn' });

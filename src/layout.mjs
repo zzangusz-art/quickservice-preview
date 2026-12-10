@@ -275,7 +275,7 @@ export function ctaBand(u, title = '출발지, 도착지, 물건 크기. 세 가
 const faqAnswer = a => esc(a).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, h) => h.startsWith('tel:') ? `<a href="${h}">${t}</a>` : t);
 
 // cta: 답 아래에 「전화로 물어보기 · 요금 문의 남기기」 한 줄(FAQ 전체 페이지 — 답을 읽은 그 자리에서 바로 문의)
-const accCta = `<p class="acc-cta"><a href="tel:${SITE.tel}">${ico('phone', 'ico-s')}전화로 바로 물어보기 ${SITE.phone}</a><button class="btn-link" type="button" data-open="modalQuote">${ico('receipt', 'ico-s')}요금 문의 남기기</button></p>`;
+const accCta = `<p class="acc-cta"><a href="tel:${SITE.tel}">${ico('phone', 'ico-s')}전화로 바로 물어보기 ${SITE.phone}</a><a href="${SITE.kakaoChat}" target="_blank" rel="noopener">${ico('chat', 'ico-s')}카카오톡으로 물어보기</a><button class="btn-link" type="button" data-open="modalQuote">${ico('receipt', 'ico-s')}요금 문의 남기기</button></p>`;
 // anchor: 질문마다 #q-<id> 주소를 준다(FAQ 전체 페이지). 그 주소로 들어오면 app.js가 답을 펼친다
 export function faqList(faqs, { id = 'faq', withCats = false, cats = [], cta = false, anchor = false } = {}) {
   const chips = withCats ? `<div class="chips" role="toolbar" aria-label="질문 분류">${cats.map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-faq-cat="${c.id}" aria-pressed="${i ? 'false' : 'true'}">${c.name}</button>`).join('')}</div>` : '';
