@@ -8,6 +8,7 @@ import path from 'node:path';
 import { PROJ, REPORT_DIR, REPORT_CSS, FONT_LINK, esc, htmlToPdf, kstDate, readRows, makeCell, textOf, oldOf, PHONE_RE, QUERIES, addDays, closeHeadless } from './lib.mjs';
 import { evidence } from './sections.mjs';
 import { bars, n } from './charts.mjs';
+import { gscSection, claudeSection, gscDaily, gscWeek, gscRange, gscLatest } from './gsc-claude.mjs';
 
 const DATE = process.argv.slice(2).find(a => /^\d{4}-\d{2}-\d{2}$/.test(a)) || kstDate();
 const D = JSON.parse(fs.readFileSync(path.join(PROJ, '측정', `성과_${DATE}.json`), 'utf8'));
@@ -22,7 +23,7 @@ const f2 = v => (Math.round(v * 100) / 100).toFixed(2);
 const rows = readRows(BASE); const cell = makeCell(rows);
 const dates = [...new Set(rows.map(r => r.date))].filter(d => d <= BASE).sort();
 const wk = d => addDays(d, -((new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7));
-const ENGS = ['naver', 'naverai', 'bing', 'google', 'chatgpt'];
+const ENGS = ['naver', 'naverai', 'bing', 'chatgpt']; // 구글은 12/10부터 서치콘솔 공식 데이터(gsc-claude.mjs), Claude는 주 1회
 const W = {};
 for (const d of dates) for (const e of ENGS) for (const q of QUERIES) {
   const c = cell(d, e, q); if (!c) continue;
@@ -81,10 +82,11 @@ const ones = s.queries.filter(q => q[3] === 1);
 
   const monthRow = (m) => `<tr><td><b>${m.label}</b> <span class="small muted">${m.range}(${m.days}일)</span></td><td class="c">${m.users}명</td><td class="c"><b>${f1(per(m.users, m))}명</b></td><td class="c">${m.naverUsers}명 <span class="small muted">(${f1(per(m.naverUsers, m))})</span></td><td class="c">${m.sessions}</td><td class="c">${m.pageviews}</td><td class="c">${actN(m)}회 <span class="small muted">(${f2(per(actN(m), m))})</span></td><td class="c">${call(m)}회 <span class="small muted">(${f2(per(call(m), m))})</span></td><td class="c">${order(m)}회</td></tr>`;
 
-  const weekTable = `<table class="small"><tr><th rowspan="2">주</th><th rowspan="2" class="c">측정일</th><th colspan="3" class="c">네이버 AI탭</th><th class="c">Bing</th><th class="c">구글</th><th class="c">ChatGPT</th></tr>
-<tr><th class="c">답변</th><th class="c">.kr 출처</th><th class="c">대표번호 언급</th><th class="c">.kr 링크</th><th class="c">대표번호 언급</th><th class="c">대표번호 언급</th></tr>
-${weeks.map(w => { const a = G(w, 'naverai'); return `<tr><td>${wLabel(w)}</td><td class="c">${wDays(w)}일</td><td class="c">${a.n}</td><td class="c">${a.kr ? `<b class="up">${a.kr}</b>` : 0}</td><td class="c">${a.phone} <span class="muted">(${pct(a.phone, a.n)}%)</span></td><td class="c">${G(w, 'bing').kr ? `<b class="up">${G(w, 'bing').kr}</b>` : 0}</td><td class="c">${G(w, 'google').n ? G(w, 'google').phone : '-'}</td><td class="c">${G(w, 'chatgpt').phone}</td></tr>`; }).join('')}</table>
-<p class="small muted">매일 핵심·지역 검색어 ${QUERIES.length}개(11/8부터 긴 검색어 6개 포함)를 엔진마다 물어 본 결과. 「답변」은 차단·오류를 뺀 유효 답변 수, 마지막 주는 ${wDays(lastW)}일치입니다. 구글은 11/9부터 측정. 대표번호 언급은 답변 글에 1661-7462가 있는 경우입니다.</p>`;
+  const GD = gscDaily(DATE), GP = gscLatest(DATE);
+  const weekTable = `<table class="small"><tr><th rowspan="2">주</th><th rowspan="2" class="c">측정일</th><th colspan="3" class="c">네이버 AI탭</th><th class="c">Bing</th><th class="c">구글(서치콘솔)</th><th class="c">ChatGPT</th></tr>
+<tr><th class="c">답변</th><th class="c">.kr 출처</th><th class="c">대표번호 언급</th><th class="c">.kr 링크</th><th class="c">검색 노출</th><th class="c">대표번호 언급</th></tr>
+${weeks.map(w => { const a = G(w, 'naverai'); return `<tr><td>${wLabel(w)}</td><td class="c">${wDays(w)}일</td><td class="c">${a.n}</td><td class="c">${a.kr ? `<b class="up">${a.kr}</b>` : 0}</td><td class="c">${a.phone} <span class="muted">(${pct(a.phone, a.n)}%)</span></td><td class="c">${G(w, 'bing').kr ? `<b class="up">${G(w, 'bing').kr}</b>` : 0}</td><td class="c">${(x => x.days ? `${n(x.imp)}회${x.days < 7 ? ` <span class="muted">(${x.days}일)</span>` : ''}` : '-')(gscWeek(GD, w))}</td><td class="c">${G(w, 'chatgpt').phone}</td></tr>`; }).join('')}</table>
+<p class="small muted">매일 핵심·지역 검색어 ${QUERIES.length}개(11/8부터 긴 검색어 6개 포함)를 엔진마다 물어 본 결과. 「답변」은 차단·오류를 뺀 유효 답변 수, 마지막 주는 ${wDays(lastW)}일치입니다. 구글 칸은 구글 서치콘솔이 집계한 그 주 검색 노출 횟수입니다(검색 화면 측정은 확인 화면 때문에 12/10부터 서치콘솔로 바꿈, 숫자는 2~3일 늦게 채워짐). 대표번호 언급은 답변 글에 1661-7462가 있는 경우입니다.</p>`;
 
   const comTable = `<table class="small"><tr><th>주</th><th class="c">네이버 검색: .com 노출 비율</th><th class="c">Bing: .kr</th><th class="c">Bing: .com</th></tr>
 ${weeks.filter(w => G(w, 'naver').n >= 20).map(w => `<tr><td>${wLabel(w)}</td><td class="c">${pct(G(w, 'naver').com, G(w, 'naver').n)}% <span class="muted">(${G(w, 'naver').com}/${G(w, 'naver').n})</span></td><td class="c">${G(w, 'bing').kr}</td><td class="c">${G(w, 'bing').com}</td></tr>`).join('')}</table>`;
@@ -163,9 +165,11 @@ ${Object.entries(g.actionsTotal).map(([k, v]) => `<tr><td><b>${ACT[k]}</b></td><
 
 <h2>4. AI·검색 노출</h2>
 <div class="kpi"><div><b>${h.exposed[0]} → ${h.exposed[1]}건</b><span>하루 노출(엔진×검색어)<br>${h.exposedRange}</span></div><div><b>${h.peak[0]}건</b><span>하루 최고 기록(${h.peak[1]})</span></div><div><b>${h.queries[0]}/${h.queries[1]}개</b><span>노출된 검색어<br>엔진 ${h.engines}곳</span></div><div><b>${h.newCases}건</b><span>첫 주에는 없다가<br>지금 노출되는 사례</span></div></div>
-<p class="small">엔진별 노출률(첫 주 → 최근 주): ${h.rates.map(r => `${esc(r[0])} ${r[1] == null ? '-' : r[1] + '%'} → <b class="up">${r[2]}%</b>`).join(' · ')}. 오래 노출: ${h.long.map(l => `[${l[0]}] 「${esc(l[1])}」 ${l[2]}일`).join(' · ')}.</p>
+<p class="small">엔진별 노출률(첫 주 → 최근 주): ${h.rates.filter(r => !/^구글/.test(r[0])).map(r => `${esc(r[0])} ${r[1] == null ? '-' : r[1] + '%'} → <b class="up">${r[2]}%</b>`).join(' · ')}. 오래 노출: ${h.long.map(l => `[${l[0]}] 「${esc(l[1])}」 ${l[2]}일`).join(' · ')}.</p>
 <h3>퀵서비스다.kr 출처와 대표번호 — 주별</h3>
 ${weekTable}
+<h3>Claude — 주 1회 측정</h3>
+${claudeSection(DATE)}
 <div class="two">
 <div><h3>.com과의 관계</h3>${comTable}<p class="small muted">네이버 검색 결과의 .com 비율은 그대로이고, Bing에서는 .kr이 .com 자리 일부를 대신했습니다. 두 주소 모두 같은 번호로 연결됩니다.</p></div>
 <div><h3>네이버 모바일 질문형 검색어</h3><p class="small">${md(D.questionBase.date)}에 네이버 모바일에서 「퀵 야간할증」「다마스 적재함 크기」처럼 묻는 검색어 ${D.questionBase.checked}개를 확인한 결과 <b>${D.questionBase.kr}개에서 퀵서비스다.kr이 나왔습니다</b>(대부분 자주 묻는 질문 페이지). 같은 날 홈·자주 묻는 질문을 이 질문들에 맞춰 보강했고, 매주 월요일 24개를 다시 재서 늘었는지 확인합니다(첫 비교 12/14).</p></div>
@@ -174,12 +178,9 @@ ${weekTable}
 <div class="two ev">${ev.join('')}</div>
 <p class="small muted">Bing에서는 「퀵서비스다」「서울퀵」「인천 퀵서비스」「전국 퀵서비스」「경기 퀵서비스」 등에서 퀵서비스다.kr 링크가 나옵니다(위 주별 표).</p>
 
-<h2>5. 구글 검색</h2>
-<div class="kpi"><div><b>${s.clicks}회</b><span>검색 클릭(${s.range})</span></div><div><b>${n(s.impressions)}회</b><span>검색 노출</span></div><div><b>${s.position}위</b><span>평균 게재 순위</span></div><div><b>${s.indexed}쪽</b><span>색인된 페이지<br>(11/11 ${s.indexedPeak}쪽)</span></div></div>
-<div class="two">
-<div><table class="small"><tr><th>검색어</th><th class="c">클릭</th><th class="c">노출</th><th class="c">순위</th></tr>${s.queries.map(q => `<tr><td>${esc(q[0])}</td><td class="c">${q[1] || ''}</td><td class="c">${q[2]}</td><td class="c">${q[3] === 1 ? '<b class="up">1위</b>' : Math.round(q[3]) + '위'}</td></tr>`).join('')}</table></div>
-<div class="note">구글은 11/11~14 사이트를 다시 수집하면서 색인 페이지를 ${s.indexedPeak}쪽에서 ${s.indexed}쪽으로 줄였습니다(「크롤링됨 - 현재 색인 안 됨」 ${s.crawledNotIndexed}쪽). 새 사이트가 짧은 기간에 글을 많이 올리면 흔히 거치는 재평가 구간으로 보고, 비슷한 글을 합치고(18편 → 9편) 기본 페이지에 내용을 모았습니다. 회복에는 몇 주~몇 달이 걸릴 수 있고 시점을 장담할 수는 없습니다. 11/7까지 클릭 ${s.before.clicks}회·노출 ${s.before.impressions}회, 그 뒤 한 달 클릭 ${s.clicks - s.before.clicks}회·노출 ${s.impressions - s.before.impressions}회입니다.</div>
-</div>
+<h2>5. 구글 검색 — 서치콘솔</h2>
+${gscSection(DATE, { whole: true, keep: false })}
+<div class="note" style="page-break-inside:avoid"><b>색인</b> — 구글은 11/11~14 사이트를 다시 수집하면서 색인 페이지를 ${s.indexedPeak}쪽에서 ${s.indexed}쪽으로 줄였습니다(「크롤링됨 - 현재 색인 안 됨」 ${s.crawledNotIndexed}쪽, ${md(s.readAt)} 확인). 새 사이트가 짧은 기간에 글을 많이 올리면 흔히 거치는 재평가 구간으로 보고, 비슷한 글을 합치고(18편 → 9편) 기본 페이지에 내용을 모았습니다. 회복에는 몇 주~몇 달이 걸릴 수 있고 시점을 장담할 수는 없습니다.${GP ? ((x, y) => ` 하루 평균 검색 노출은 운영 첫 ${x.days}일(10/28~11/7) ${(x.imp / x.days).toFixed(1)}회, 최근 28일(${md(GP.totals.from)}~${md(GP.totals.to)}) ${(y.imp / y.days).toFixed(1)}회입니다.`)(gscRange(GD, '2026-10-28', '2026-11-07'), gscRange(GD, GP.totals.from, GP.totals.to)) : ''}</div>
 
 <h2>6. 그동안 한 일</h2>
 <table class="tl">${[
@@ -191,11 +192,12 @@ ${weekTable}
     ['12/2', '기사 모집 페이지(/recruit/) — 「퀵서비스 기사모집」「인성퀵 기사모집」'],
     ['12/7', '비슷한 글 18편을 9편으로 합치고 요금표 보강(서울·경기 ↔ 10개 도시 시작 요금)'],
     ['12/7', '홈·자주 묻는 질문 개편: 홈 이용 안내 9절, 질문 19 → 51개, 적재함·파레트 비교, 안내 그림 2장. 네이버 질문형 검색어 주 1회 측정 시작'],
+    ['12/10', '자주 묻는 질문 51개 답변 끝에 카카오톡 상담 연결(전화·요금 문의와 함께), 어느 답변에서 문의가 나오는지 따로 기록. 구글 측정을 서치콘솔 공식 데이터 매일 수집으로, Claude를 주 1회 측정으로 바꿈'],
   ].map(([d, t]) => `<tr><td>${d}</td><td>${esc(t)}</td></tr>`).join('')}</table>
 
 <h2>7. 다음 단계</h2>
 ${[
-    ['자주 묻는 질문 답변에서 바로 접수로', '12월 네이버 방문이 가장 오래 머무는 곳입니다. 지금은 답변마다 전화 연결만 있어, 카카오톡 상담을 함께 두고 어느 답변에서 문의가 나오는지 따로 셉니다.'],
+    ['자주 묻는 질문 답변별 문의 확인', '12월 네이버 방문이 가장 오래 머무는 곳입니다. 12/10부터 답변마다 전화·카카오톡 연결을 두고 어느 답변에서 문의가 나오는지 따로 기록하고 있어, 다음 리포트에서 답변별로 보여 드립니다.'],
     ['질문형 검색어 주간 비교(12/14 첫 결과)', '보강한 12개 검색어에서 퀵서비스다.kr이 새로 나오는지, /faq/·홈으로 들어오는 방문이 느는지 봅니다.'],
     ['구글 색인 재확인(12/21·1/4)', '색인 페이지 수와 하루 노출이 돌아오는지 확인합니다. 그동안 글 수를 다시 늘리지 않습니다.'],
     ['대표님께 부탁드릴 것', '① 1661-7462 통화·접수 중 「홈페이지(퀵서비스다.kr)를 보고 연락」한 건 표시 ② 네이버 플레이스 주소·영업시간 확인 ③ 실제 배송 사례(사진·구간·차량) 몇 건. 셋 다 검색 노출과 실제 접수 기여를 숫자로 보여 드리는 데 필요합니다.'],

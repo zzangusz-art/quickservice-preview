@@ -35,6 +35,9 @@ export const QUERIES = [...CORE_QUERIES, ...LONG_TAIL];
 export const ENG = { google: '구글', naver: '네이버', naverai: '네이버 AI탭', bing: 'Bing', perplexity: 'Perplexity', chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' };
 export const SEARCH = ['google', 'naver', 'naverai', 'bing', 'perplexity'];
 export const CHAT = ['chatgpt', 'claude', 'gemini'];
+// 매일 캡처에서 뺀 엔진(2026-12-10 재현 지시): 구글 = 서치콘솔 매일 수집(_공용/gsc-pull.mjs → 측정/서치콘솔), Claude = 주 1회(claude-check.mjs)
+export const NOT_DAILY = ['google', 'claude'];
+export const DAILY_ENGINES = Object.keys(ENG).filter(e => !NOT_DAILY.includes(e));
 
 export const kstNow = () => new Date(Date.now() + 9 * 3600e3);
 export const kstDate = () => kstNow().toISOString().slice(0, 10);
@@ -51,7 +54,7 @@ export const CSV_HEAD = 'date,engine,query,site,brand,domains,blocked,error';
 export const csvRow = (x) => [x.date, x.engine, x.query, x.site ? 1 : 0, x.brand ? 1 : 0, (x.domains || []).slice(0, 5).join('|'), x.blocked ? 1 : 0, (x.error || '').replace(/[,\r\n]/g, ' ')].join(',');
 
 // 판정(캡처·재판정 공용). 봇 확인 화면은 '차단 화면', 대화형 AI에서 안내 문구만 찍히고 답변이 없으면 '답변 없음'(노출 없음과 구분)
-export const BLOCK_RE = /unusual traffic|비정상적인 트래픽|robot|보안 확인|verify you are human|Cloudflare|마지막 한 단계|과제 해결|One last step|solve the challenge|captcha/i;
+export const BLOCK_RE = /unusual traffic|비정상적인 트래픽|not a robot|로봇이 아닙|보안 확인|verify you are human|Cloudflare|마지막 한 단계|과제 해결|One last step|solve the challenge|captcha/i;
 const CHAT_CHROME = /^(Gemini와의 대화|말씀하신 내용|Gemini의 응답|나의 말:?|ChatGPT의 말:?|로그인.*|Flash(-Lite)?|새 창에서 열기|Gemini는 AI이며.*|ChatGPT는 AI라.*|.*개인 정보 보호.*|claude\.ai)$/;
 export const chatAnswerLen = (T) => T.split(/\r?\n/).map(s => s.trim()).filter(s => s && !CHAT_CHROME.test(s)).join('').length;
 export function judge(engine, query, T, siteLink) {

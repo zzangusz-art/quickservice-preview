@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ENG, QUERIES, CORE_QUERIES, PROJ, REPORT_DIR, REPORT_CSS, FONT_LINK, HOST_KO, readRows, makeCell, valid, kstDate, kstNow, addDays, md, esc, arg, eOrder, oldOf, shotOf, resultOf, cropShot, dataUri, htmlToPdf, closeHeadless } from './lib.mjs';
 import { matrix, blogData, blogTable, domainsTable, todo } from './sections.mjs';
+import { CHART_CSS } from './charts.mjs';
+import { gscSection, claudeSection } from './gsc-claude.mjs';
 
 const MONTH = arg('month', addDays(kstDate(), -1).slice(0, 7));
 const [YY, MM] = MONTH.split('-').map(Number);
@@ -62,7 +64,7 @@ const exposedQ = QUERIES.filter(q => dates.some(d => engines.some(e => (cell(d, 
   const sitePairs = [sitePair('홈 — 데스크톱', 'old_home_desktop.jpg', 'new_home_desktop.jpg'), sitePair('오토바이 퀵 — 데스크톱', 'old_motorcycle_desktop.jpg', 'new_motorcycle_desktop.jpg'),
     sitePair('홈 — 모바일', 'old_home_mobile.jpg', 'new_home_mobile.jpg', 'height:110mm;width:auto;max-width:100%;margin:0 auto;object-fit:contain')].join('');
   const [y, m] = MONTH.split('-');
-  const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>퀵서비스다 월간 리포트 ${MONTH}</title>${FONT_LINK}<style>${REPORT_CSS}</style></head><body>
+  const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>퀵서비스다 월간 리포트 ${MONTH}</title>${FONT_LINK}<style>${REPORT_CSS}${CHART_CSS}</style></head><body>
 <div class="head"><div class="k">QUICKSERVICEDA · MONTHLY REPORT</div><h1>월간 리포트 — ${y}년 ${+m}월</h1>
 <div class="meta">측정 ${FIRST} ~ ${LAST} (${dates.length}일) · 사이트 ${HOST_KO} · 측정 엔진 ${engines.map(e => ENG[e]).join('·')}</div></div>
 
@@ -90,17 +92,23 @@ ${matrix(LAST, cell, lastEngines, null)}
 ${pairs.length ? pairs.join('') : `<p class="muted">${FIRST === LAST ? '이번 달 측정이 하루뿐이라 전후 비교는 다음 달부터 표시합니다.' : '월초 대비 새로 노출된 곳이 없습니다.'}</p>`}
 ${sitePairs ? `<h3>홈페이지 전후 (기존 .com → 신규 .kr)</h3>${sitePairs}<p class="small muted">페이지 전체 전후 비교는 「화면 전후 비교」 시트(보고/퀵서비스다_화면전후비교_<날짜>.pdf)에 있습니다.</p>` : ''}
 
-<h2>5. 블로그 발행과 키워드 겹침 점검</h2>
+<h2>5. 구글 검색 — 서치콘솔</h2>
+${gscSection(LAST, { chartFrom: `${MONTH}-01` })}
+
+<h2>6. Claude — 주 1회 측정</h2>
+${claudeSection(LAST)}
+
+<h2>7. 블로그 발행과 키워드 겹침 점검</h2>
 <p>이번 달 <b>${blog.published.length}</b>건 발행${Object.keys(byCat).length ? ` — ${Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(k)} ${n}`).join(' · ')}` : ''}. 다음 달 예약 ${nextMonth}건.</p>
 ${blogTable(blog, 120)}
 
-<h2>6. 검색엔진 등록 현황</h2>
+<h2>8. 검색엔진 등록 현황</h2>
 ${reg.length ? `<table><tr><th style="width:22%">항목</th><th style="width:26%">상태</th><th style="width:12%">날짜</th><th>메모</th></tr>${reg.map(r => `<tr><td><b>${esc(r.engine)}</b></td><td>${esc(r.status)}</td><td>${esc(r.date || '')}</td><td class="small">${esc(r.note || '')}</td></tr>`).join('')}</table>` : '<p class="muted">측정/검색등록.json 없음</p>'}
 
-<h2>7. 많이 인용된 출처</h2>
+<h2>9. 많이 인용된 출처</h2>
 ${await domainsTable(dates, 12)}
 
-<h2>8. 다음 달 할 일</h2>
+<h2>10. 다음 달 할 일</h2>
 ${todo({ d: LAST, cell, engines: lastEngines, b: blog, weekHits: null })}
 </body></html>`;
   fs.mkdirSync(REPORT_DIR, { recursive: true });

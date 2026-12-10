@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { REPO, PROJ, AI_DIR, ENG, QUERIES, LONG_TAIL, LONG_TAIL_SINCE, readRows, makeCell, kstDate, addDays, weekday, md as mdDate, arg, flag } from './lib.mjs';
+import { REPO, PROJ, AI_DIR, ENG, DAILY_ENGINES, QUERIES, LONG_TAIL, LONG_TAIL_SINCE, readRows, makeCell, kstDate, addDays, weekday, md as mdDate, arg, flag } from './lib.mjs';
 import { questionSummary } from './questions.mjs';
 
 const DATE = arg('date', kstDate());
@@ -38,8 +38,16 @@ steps.push({ label: '홈페이지 화면 캡처', ...run('홈페이지 화면 �
 // 1) 캡처(이미 했으면 건너뜀). 하나회원권 캡처 대기 최대 90분 + 측정 1시간 → 넉넉히 160분
 if (flag('skip-capture') || todayRows() >= 60) steps.push({ label: 'AI·검색 캡처', ok: true, tail: `오늘 측정 ${todayRows()}행 있음 — 건너뜀` });
 else steps.push({ label: 'AI·검색 캡처', ...run('AI·검색 캡처', ['tools/ai-exposure/capture.mjs', '--date', DATE], 160) });
+// 1-1) Claude(주 1회, 2026-12-10~): 이번 주 측정이 없으면 API 웹 검색으로 잰다. 키가 없으면(종료 코드 3) 주 1회 직접 캡처 예약 작업이 잰다
+if (!flag('skip-capture')) { const c = run('Claude 주 1회 측정', ['tools/ai-exposure/claude-check.mjs', '--date', DATE, '--if-missing'], 20);
+  const noKey = /ANTHROPIC_API_KEY 없음/.test(c.out); steps.push({ label: 'Claude 주 1회 측정', ok: c.ok || noKey, tail: noKey ? 'API 키 없음 — 주 1회 직접 캡처 작업이 측정' : c.tail }); }
 // 1-2) 월요일: 네이버 모바일 질문형 검색어 24개(주 1회, 막히면 그날은 멈춤)
 if (weekday(DATE) === '월' && !flag('skip-capture') && !questionSummary(DATE)) steps.push({ label: '네이버 질문형 검색어', ...run('네이버 질문형 검색어', ['tools/ai-exposure/questions.mjs', '--date', DATE], 20) });
+// 1-3) 구글 서치콘솔(2026-12-10~: 구글 검색 화면 측정 대신 공식 데이터) — 리포트보다 먼저 수집하고, 결과 블록을 요약 md 끝에 붙인다
+const GSC_DIR = path.join(PROJ, '측정', '서치콘솔');
+const gscRun = spawnSync(process.execPath, [path.resolve(PROJ, '..', '_공용', 'gsc-pull.mjs'), '--site', 'xn--2j1bs9sn9b30bc55a.kr', '--out', GSC_DIR, '--date', DATE, '--queries', (QUERIES).join('|')], { encoding: 'utf8', timeout: 140 * 60e3, maxBuffer: 16 * 1024 * 1024 });
+const gscMd = (() => { try { return '\n' + fs.readFileSync(path.join(GSC_DIR, `${DATE}.md`), 'utf8'); } catch { return `\n## 구글 — 서치콘솔\n- ⚠ 수집 실패(${(`${gscRun.stdout || ''}${gscRun.stderr || ''}`).trim().split(/\r?\n/).pop() || 'exit ' + gscRun.status})\n`; } })();
+steps.push({ label: '구글 서치콘솔', ok: gscRun.status === 0, tail: (`${gscRun.stdout || ''}${gscRun.stderr || ''}`).trim().split(/\r?\n/).slice(-3).join('\n') });
 // 2) 블로그 키워드 겹침
 const ov = run('블로그 겹침 점검', ['tools/blog/overlap.mjs', '--today', '--save', '--date', DATE], 5); steps.push({ label: '블로그 겹침 점검', ...ov });
 // 3) 목요일 주간, 4) 1일 월간(지난달)
@@ -68,7 +76,11 @@ let cmp = '직전 측정 없음';
 if (prev) { let a = 0, b = 0, n = 0; for (const t of today) { const p = cell(prev, t.engine, t.query); if (!p) continue; n++; a += p.site; b += t.site; } cmp = `직전 측정 ${prev} 대비 노출 ${a} → ${b} (공통 ${n}곳)`; }
 const hits = today.filter(r => r.site).map(r => `${r.query}/${ENG[r.engine]}`);
 const tail = today.filter(r => LONG_TAIL.includes(r.query));
-const missing = Object.keys(ENG).filter(e => !today.some(r => r.engine === e));
+const missing = DAILY_ENGINES.filter(e => !today.some(r => r.engine === e));
+// Claude 최근 주 1회 측정(7일 안)
+const cDates = [...new Set(rows.filter(r => r.engine === 'claude' && !r.blocked && !r.error && r.date >= addDays(DATE, -6)).map(r => r.date))].sort();
+const cLast = cDates.pop(); const cRows = cLast ? QUERIES.map(q => cell(cLast, 'claude', q)).filter(Boolean) : [];
+const claudeLine = cLast ? `${mdDate(cLast)} 측정 유효 ${cRows.length}곳 · 퀵서비스다.kr 노출 ${cRows.filter(r => r.site).length} · 상호·번호만 ${cRows.filter(r => r.brand && !r.site).length}` : '최근 7일 측정 없음(주 1회 — API 키가 없으면 직접 캡처 예약 작업)';
 const overlapLine = (ov.out.match(/^전체 글 .*$/m) || [''])[0];
 const warn = (ov.out.match(/^\| ⚠ .*$/gm) || []).map(l => l.split('|')[4]?.trim()).filter(Boolean);
 
@@ -77,11 +89,12 @@ const md = [`# 퀵서비스다 일일 점검 — ${DATE}(${weekday(DATE)})`, '',
   `- 노출된 곳: ${hits.join(', ') || '없음'}`,
   `- 그중 긴 꼬리 키워드 ${LONG_TAIL.length}개(${mdDate(LONG_TAIL_SINCE)} 추가): 유효 ${tail.length}곳 · .kr 노출 ${tail.filter(r => r.site).length} · 상호·번호만 ${tail.filter(r => r.brand && !r.site).length}`,
   ...(questionSummary(DATE) ? [`- 네이버 질문형 검색어(주 1회): ${questionSummary(DATE)}`] : []),
-  `- 미측정 엔진(차단·로그인 필요 등): ${missing.map(e => ENG[e]).join(', ') || '없음'}`,
+  `- Claude(주 1회): ${claudeLine}`,
+  `- 미측정 엔진(차단·로그인 필요 등): ${missing.map(e => ENG[e]).join(', ') || '없음'} · 구글은 아래 서치콘솔, Claude는 주 1회`,
   `- 블로그 겹침: ${overlapLine || '결과 없음'}${warn.length ? ` · ⚠ ${warn.join(' / ')}` : ' · 오늘·3일 내 예약 글 겹침 없음'}`,
   `- 예약 글 공개: ${pub.length ? pub.map(x => `${x.p.date.slice(5)} ${x.p.time} ${x.code === 200 ? '✅' : '❌' + x.code}`).join(' · ') : '확인할 글 없음'}`,
   `- 리포트: ${reports.join(', ') || '오늘은 없음(주간 목요일, 월간 매월 1일)'}`,
   '', '## 단계별', ...steps.map(s => `- ${s.ok ? '✅' : '❌'} ${s.label}${s.ok ? '' : '\n```\n' + s.tail + '\n```'}`), ''].join('\n');
-fs.writeFileSync(path.join(OUT, `${DATE}.md`), md, 'utf8');
+fs.writeFileSync(path.join(OUT, `${DATE}.md`), md + gscMd, 'utf8');
 log(`요약 저장: 측정/일일/${DATE}.md`);
 process.exit(steps.every(s => s.ok) ? 0 : 1);

@@ -17,7 +17,9 @@ export function bars(data, { h = 150, w = 640, unit = '', hi = null, labelEvery 
     const x = padL + i * slot + (slot - bw) / 2, yy = y(v), isHi = hi && hi.includes(lab);
     const shape = v > 0 ? `<path d="M${x},${y(0)} L${x},${yy + r} Q${x},${yy} ${x + r},${yy} L${x + bw - r},${yy} Q${x + bw},${yy} ${x + bw},${yy + r} L${x + bw},${y(0)} Z" fill="${isHi ? hiColor : color}"/>` : '';
     const val = isHi ? `<text x="${x + bw / 2}" y="${yy - 4}" text-anchor="middle" font-size="9" font-weight="800" fill="#0b2545">${n(v)}${unit}</text>` : '';
-    const xl = i % labelEvery === 0 || isHi ? `<text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle" font-size="8" fill="#5d6b7c">${esc(lab)}</text>` : '';
+    // 강조 라벨 바로 옆의 일반 라벨은 겹치므로 뺀다(labelEvery > 1일 때만)
+    const nearHi = !isHi && labelEvery > 1 && hi && data.some(([l], j) => j !== i && Math.abs(j - i) <= Math.floor(labelEvery / 2) && hi.includes(l));
+    const xl = (i % labelEvery === 0 && !nearHi) || isHi ? `<text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle" font-size="8" fill="#5d6b7c">${esc(lab)}</text>` : '';
     return shape + val + xl;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">${grid}${marks}</svg>`;

@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { AI_DIR, CSV, CSV_HEAD, ENG, QUERIES, HOST, kstDate, safe, arg, flag, findChrome, judge, csvRow, summaryMd } from './lib.mjs';
+import { AI_DIR, CSV, CSV_HEAD, ENG, QUERIES, HOST, NOT_DAILY, kstDate, safe, arg, flag, findChrome, judge, csvRow, summaryMd } from './lib.mjs';
 
 const ENGINES = {
   google: { url: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}&hl=ko&gl=kr`, wait: 4000 },
@@ -75,7 +75,9 @@ function scanPage(sel, host) {
   return { hosts: hosts.slice(0, 12), siteLink: !!siteEl, hit };
 }
 
-const engines = arg('engines', Object.keys(ENGINES).join(',')).split(',').map(s => s.trim()).filter(e => ENGINES[e]);
+// 2026-12-10: 구글은 검색 화면 대신 서치콘솔(_공용/gsc-pull.mjs)로 측정 — 11/27부터 확인 화면으로 막힘
+// 2026-12-10: Claude는 11/20부터 매일 확인 화면에 막혀 매일 캡처에서 빼고 주 1회 claude-check.mjs(API 웹 검색 또는 사용자 크롬 직접 캡처)로 측정
+const engines = arg('engines', Object.keys(ENGINES).filter(e => !NOT_DAILY.includes(e)).join(',')).split(',').map(s => s.trim()).filter(e => ENGINES[e]);
 const queries = arg('queries', QUERIES.join(',')).split(',').map(s => s.trim()).filter(Boolean);
 const date = arg('date', kstDate());
 const outDir = path.join(AI_DIR, date); fs.mkdirSync(outDir, { recursive: true });
