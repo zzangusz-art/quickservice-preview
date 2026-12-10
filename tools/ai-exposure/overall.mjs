@@ -127,7 +127,7 @@ const TAG = { hot: '<span class="tg hot">노출 큼</span>', up: '<span class="t
     ['AI·검색 상호·대표번호', `AI·검색 답변 노출(엔진×검색어) 하루 ${h.exposed[0]}건 → <b>${h.exposed[1]}건(${f1(h.exposed[1] / h.exposed[0])}배)</b> 확인<br>측정 검색어 ${h.queries[1]}개 중 ${h.queries[0]}개, 엔진 ${h.engines}곳에서 노출 확인`, TAG.up],
     ['방문·유입', `12월 하루 평균 방문 <b>${f1(per(mDec.users, mDec))}명</b>(11월 ${f1(per(mNov.users, mNov))}명, ${userGrow >= 0 ? '+' : ''}${Math.round(userGrow * 100)}%) 확인<br>네이버 검색 방문 하루 평균 <b>${f1(naverGrow)}배</b>(${f1(per(mNov.naverUsers, mNov))} → ${f1(per(mDec.naverUsers, mDec))}명) 확인${T ? `<br>오늘(${todayLab}, ${esc(T.asOf)} 기준) 방문 <b>${T.users}명</b>·페이지뷰 <b>${T.pageviews}회</b>${T.users > decMax[1] ? ' — 12월 하루 최고' : ''}, 12월 평균의 ${f1(T.users / decAvgU)}배·${f1(T.pageviews / decAvgPV)}배 확인` : ''}`, TAG.up],
     ['문의로 이어진 행동', `6주 누적 <b>${totalAct}회</b>(전화 ${g.actionsTotal.contact_call[0]}·카카오톡 ${g.actionsTotal.contact_kakao[0]}·온라인 접수 ${g.actionsTotal.order_online[0]} 등) 확인<br>네이버 검색 방문에서 ${naverAct}회(${pct(naverAct, totalAct)}%) 발생 확인`, TAG.keep],
-    ['색인', `구글 색인 요청 <b>${reqAll.size}쪽</b> 처리 보고(12/8~9 개편 페이지 ${reqLast.size}쪽 재요청 포함)<br>구글 검색에 1회 이상 노출된 페이지 <b>${gPages.length}쪽</b> 확인<br>구글 재평가로 색인 ${s.indexedPeak}쪽 → ${s.indexed}쪽(${md(s.readAt)}) — 회복 진행 중 보고`, TAG.run],
+    ['색인', `구글 색인 요청 <b>${reqAll.size}쪽</b> 처리 보고(12/8~9 개편 페이지 ${reqLast.size}쪽 재요청 포함)<br>구글 검색에 1회 이상 노출된 페이지 <b>${gPages.length}쪽</b> 확인<br>구글 재평가로 색인 ${s.indexedPeak}쪽 → ${s.indexed}쪽(${md(s.readAt)}) — 회복 진행 중 보고${IX.google && IX.google.sitemap.resubmitted ? `<br>${md(IX.google.sitemap.resubmitted)} 구글 사이트맵 다시 제출 완료(${IX.google.sitemap.liveUrls}쪽)` : ''}`, TAG.run],
   ];
 
   const kpis = [
@@ -257,7 +257,7 @@ ${li([
   const nc = IX.naverCollected || [];
   const sec5 = `<h2>5. 색인 진행 현황</h2>
 <table><tr><th style="width:15%">검색엔진</th><th>진행한 일</th><th>확인한 결과</th><th class="c" style="width:11%">상태</th></tr>
-<tr><td><b>구글</b></td><td class="small">사이트맵·RSS 제출(10/28) · 서치콘솔 색인 요청 <b>${reqAll.size}쪽</b>(${md(IR[0][0])}~${md(IR.at(-1)[0])}) · 개편 페이지 <b>${reqLast.size}쪽</b> 재요청(12/8~9)</td><td class="small">구글 검색 노출 기록 페이지 <b>${gPages.length}쪽</b>(운영 후 전체) · 색인 ${s.indexed}쪽(최고 ${s.indexedPeak}쪽, ${md(s.readAt)}) · 「크롤링됨 - 현재 색인 안 됨」 ${s.crawledNotIndexed}쪽${IX.google ? ` · 구글이 찾은 페이지: 사이트맵 ${IX.google.sitemap.found}쪽(${md(IX.google.sitemap.read)} 읽음)·RSS ${IX.google.rss.found}쪽(${md(IX.google.rss.read)} 읽음)` : ''}</td><td class="c">${TAG.run}</td></tr>
+<tr><td><b>구글</b></td><td class="small">사이트맵·RSS 제출(10/28) · 서치콘솔 색인 요청 <b>${reqAll.size}쪽</b>(${md(IR[0][0])}~${md(IR.at(-1)[0])}) · 개편 페이지 <b>${reqLast.size}쪽</b> 재요청(12/8~9)${IX.google && IX.google.sitemap.resubmitted ? ` · 사이트맵 다시 제출(${md(IX.google.sitemap.resubmitted)}, 현재 ${IX.google.sitemap.liveUrls}쪽)` : ''}</td><td class="small">구글 검색 노출 기록 페이지 <b>${gPages.length}쪽</b>(운영 후 전체) · 색인 ${s.indexed}쪽(최고 ${s.indexedPeak}쪽, ${md(s.readAt)}) · 「크롤링됨 - 현재 색인 안 됨」 ${s.crawledNotIndexed}쪽${IX.google ? ` · 구글이 찾은 페이지: 사이트맵 ${IX.google.sitemap.found}쪽(${md(IX.google.sitemap.read)} 읽음)·RSS ${IX.google.rss.found}쪽(${md(IX.google.rss.read)} 읽음)` : ''}</td><td class="c">${TAG.run}</td></tr>
 <tr><td><b>네이버</b></td><td class="small">서치어드바이저 사이트맵·RSS 제출 · IndexNow 자동 알림 · 웹문서 수집 요청 목록 작성(11/30)</td><td class="small">웹문서 수집 ${nc.map(x => `${x[0]} ${x[1]}편`).join(' → ')}(글 ${IX.naverPosts || '-'}편 중) · 질문형 검색어 ${D.questionBase.checked}개 중 ${D.questionBase.kr}개에서 퀵서비스다.kr 노출(${md(D.questionBase.date)})</td><td class="c">${TAG.run}</td></tr>
 <tr><td><b>Bing</b></td><td class="small">웹마스터 도구 등록 · sitemap.xml 제출(${IX.bingSitemapUrls || '-'} URL 성공) · IndexNow 자동 알림</td><td class="small">퀵서비스다.kr 링크 노출 ${ENG_ROWS.find(r => r.e === 'bing').kr}건 · ${ENG_ROWS.find(r => r.e === 'bing').krQ}개 검색어</td><td class="c"><span class="tg up">반영 확인</span></td></tr>
 <tr><td><b>다음</b></td><td class="small">robots.txt 인증 줄 반영</td><td class="small muted">등록 보류(10/29 결정)</td><td class="c"><span class="tg na">보류</span></td></tr></table>
@@ -270,7 +270,7 @@ ${li([
     `구글 색인 요청 ${reqAll.size}쪽 처리 보고 — 개편(12/7)한 홈·요금·자주 묻는 질문·서비스 4쪽 등 ${reqLast.size}쪽은 12/8~9 재요청 완료`,
     `구글 검색에 1회 이상 노출된 페이지 <b>${gPages.length}쪽</b> 확인 — 요금(/pricing/) 노출 ${n(gPages[0].imp)}회로 최다`,
     `구글이 11/11~14 사이트를 다시 수집하며 색인을 ${s.indexedPeak}쪽 → ${s.indexed}쪽으로 줄인 것 확인 — 새 사이트가 짧은 기간에 글을 많이 올리면 거치는 재평가 구간으로 판단`,
-    IX.google ? `구글이 사이트맵에서 ${IX.google.sitemap.found}쪽, RSS에서 ${IX.google.rss.found}쪽 발견 확인 — 사이트맵은 ${md(IX.google.sitemap.read)} 이후 다시 읽지 않아 개편(12/7) 내용 반영 대기 중 보고` : '',
+    IX.google ? (IX.google && IX.google.sitemap.resubmitted ? `구글이 사이트맵에서 ${IX.google.sitemap.found}쪽(${md(IX.google.sitemap.read)} 읽음), RSS에서 ${IX.google.rss.found}쪽 발견 확인 — ${md(IX.google.sitemap.resubmitted)} 사이트맵 다시 제출 완료(현재 ${IX.google.sitemap.liveUrls}쪽), 구글이 다시 읽으면 개편(12/7) 페이지 반영 예정` : `구글이 사이트맵에서 ${IX.google.sitemap.found}쪽, RSS에서 ${IX.google.rss.found}쪽 발견 확인`) : '',
     `대응: 비슷한 글 18편 → 9편 통합, 기본 페이지(홈·요금·자주 묻는 질문)에 내용 집중(12/7) 보고 — 회복 시점은 구글 판단이라 미확정, 12/21·1/4 재확인 예정`,
     `네이버 웹문서 수집 ${nc.length ? `${nc[0][1]}편 → ${nc.at(-1)[1]}편` : ''} 증가 확인 — 네이버 검색 방문 증가에 영향을 미침`,
   ])}`;
@@ -289,37 +289,9 @@ ${li([
 </div>
 <p class="small muted">출처: 구글 서치콘솔 실적(웹 검색, ${md(GL.date)} 수집). 구글이 검색 결과에 퀵서비스다.kr을 보여 준 횟수(노출)와 누른 횟수(클릭). 숫자는 2~3일 늦게 채워지고, 드문 검색어는 개인정보 보호로 검색어 표에서 빠짐.</p>`;
 
-  // 7. 대표님 질문
-  const sec7 = `<h2>7. 대표님 질문에 대한 답변</h2>
-<div class="qa"><h3><span class="qn">Q1</span>퀵서비스다.kr 작업이 .com 유입이나 문의로 이어졌나요?</h3>
-${li([
-    `<b>.com 방문 증감: 확인 불가</b> — 퀵서비스다.com 방문 통계 열람 권한 없음, 추정으로 채우지 않음`,
-    `<b>대표번호 직결 노출 증가 확인</b> — 네이버 AI탭 대표번호 언급 ${pct(nai.nov.phone, nai.nov.n)}%(${wLabel(novW)}) → ${pct(nai.last.phone, nai.last.n)}%(${wLabel(lastW)}), 그중 ${nai.last.both}건은 퀵서비스다.kr 출처와 함께 노출. 답변을 보고 바로 전화한 고객은 방문 기록 없이 문의로 이어져 전화 문의에 영향을 미침`,
-    `<b>접수 사이트 이동 확인</b> — 「온라인 접수」 버튼으로 1661-7462.com 접수 화면 이동 ${g.actionsTotal.order_online[0]}회(${g.actionsTotal.order_online[1]}명)`,
-    `<b>검색 결과 속 .com</b> — 네이버 검색 .com 노출 비율 주별 ${Math.min(...naverComRates)}~${Math.max(...naverComRates)}%로 변화 없음 확인. Bing은 .kr이 자리 잡으며(주 0 → 최대 ${bingKrMax}건) .com 노출 일부 대체(주 ${bingComBefore} → ${bingComAfter}건) 확인 — 두 주소 모두 같은 대표번호로 연결`,
-    `<span class="muted">참고: ChatGPT도 대표번호 안내(주 ${Math.min(...gptPhone)}~${Math.max(...gptPhone)}건) — 출처가 업체 목록 사이트라 이번 작업 성과에서 제외</span>`,
-  ])}</div>
-<div class="qa"><h3><span class="qn">Q2</span>문의·접수에 의미 있는 변화가 있었나요?</h3>
-<table class="small"><tr><th>기간</th><th class="c">방문자</th><th class="c">하루 평균</th><th class="c">네이버 검색(하루)</th><th class="c">문의 행동(하루)</th><th class="c">전화 클릭(하루)</th><th class="c">온라인 접수</th></tr>
-${[mOct, mNov, mDec].map(m => `<tr><td><b>${m.label}</b> <span class="muted">${m.range}</span></td><td class="c">${m.users}명</td><td class="c"><b>${f1(per(m.users, m))}명</b></td><td class="c">${m.naverUsers}명 <span class="muted">(${f1(per(m.naverUsers, m))})</span></td><td class="c">${actN(m)}회 <span class="muted">(${f2(per(actN(m), m))})</span></td><td class="c">${call(m)}회 <span class="muted">(${f2(per(call(m), m))})</span></td><td class="c">${order(m)}회</td></tr>`).join('')}</table>
-${li([
-    `<b>네이버 검색 방문 ${f1(naverGrow)}배, 전화 클릭 하루 ${f2(per(call(mNov), mNov))} → ${f2(per(call(mDec), mDec))}회 증가 확인</b>`,
-    `12월(1~9일) 온라인 접수 클릭 ${order(mDec)}회로 11월(${order(mNov)}회)보다 적음 확인 — 11월 중 7회는 11/9 구글 검색 방문자 1명의 반복 클릭`,
-    `12월 네이버 방문은 자주 묻는 질문(/faq/)에서 요금·할증·접수 방법을 읽는 경우가 많음 확인(평균 1분 55초) — 12/10 답변마다 카카오톡·전화 연결 적용 보고`,
-    `<b>실제 접수 건수: 확인 불가</b> — 대표번호·접수 시스템 쪽 기록. 「퀵서비스다.kr 보고 연락」한 건 표시 요청(10장)`,
-  ])}</div>
-<div class="qa"><h3><span class="qn">Q3</span>퀵서비스다.kr 방문이 왜 아직 적은가요?</h3>
-${li([
-    `<b>새 주소 6주차</b> — 검색엔진이 새 사이트를 신뢰하고 상위에 올리기까지 보통 수개월 소요`,
-    `<b>상호 검색 고객은 기존 .com으로 이동</b> — .kr은 「서울 퀵 비용」「다마스 적재함 크기」 같은 처음 찾는 검색에서 유입 확인. 구글 검색 클릭 ${s.clicks}회 중 상호 검색 ${s.queries[0][1]}회`,
-    `<b>구글 재평가</b> — 색인 ${s.indexedPeak}쪽 → ${s.indexed}쪽, 하루 노출 감소에 영향을 미침(5장)`,
-    `<b>AI 답변을 보고 바로 전화하는 고객은 방문으로 잡히지 않음</b> — Q1 참조`,
-    `<b>업종 검색 상단은 광고·지도·플랫폼 차지</b> — 일반 검색어 상위는 kakaomobility·gosuquick·ssanquick 등 확인`,
-  ])}</div>`;
-
   // 8. 기대 효과(전망)
   const gMonth = Math.round(firstW.imp / firstW.days * 30), gNow = Math.max(1, Math.round(recent.imp / Math.max(1, recent.days) * 30));
-  const sec8 = `<h2>8. 기대 효과 — 전망</h2>
+  const sec8 = `<h2>7. 기대 효과 — 전망</h2>
 <p class="small muted">아래 「기대 효과」는 측정값을 근거로 한 전망(추정)이며 수치·시점을 보장하지 않습니다. 근거 칸은 모두 측정값입니다.</p>
 <table><tr><th style="width:17%">항목</th><th style="width:38%">근거(측정값)</th><th>기대 효과(추정)</th></tr>
 <tr><td><b>구글 색인 회복</b></td><td class="small">운영 첫 ${firstW.days}일 하루 평균 노출 ${f1(firstW.imp / firstW.days)}회·최고 ${gPeak.imp}회, 최근 28일 하루 ${f1(recent.imp / Math.max(1, recent.days))}회. 개편 페이지 ${reqLast.size}쪽 색인 재요청(12/8~9)</td><td class="small">초기 수준 회복 시 구글 검색 노출 <b>월 약 ${n(gMonth)}회</b>(현재 월 약 ${n(gNow)}회) — 요금·차량 크기 검색어 1위 노출이 클릭·방문으로 이어지는 데 영향을 미침</td></tr>
@@ -328,8 +300,8 @@ ${li([
 <tr><td><b>자주 묻는 질문 → 문의</b></td><td class="small">12월 /faq/ 네이버 방문 10명, 평균 1분 55초 체류 · 문의 행동 중 네이버 방문 ${pct(naverAct, totalAct)}%</td><td class="small">51개 답변마다 카카오톡·전화 연결(12/10) — 답을 읽은 자리에서 문의로 이어지는 비율 상승 기대, 답변별로 측정 보고 예정</td></tr>
 <tr><td><b>지역 검색어</b></td><td class="small">Bing 「서울퀵」「인천 퀵서비스」「경기 퀵서비스」「전국 퀵서비스」, 네이버 「경기 퀵서비스」에서 퀵서비스다.kr 노출</td><td class="small">지역별 퀵 검색에서 노출 유지·확대 기대 — 지역 문의 유입에 영향을 미침</td></tr></table>`;
 
-  // 9. 그동안 한 일, 10. 다음 단계
-  const sec9 = `<h2>9. 그동안 한 일</h2>
+  // 8. 그동안 한 일
+  const sec9 = `<h2>8. 그동안 한 일</h2>
 <table class="tl">${[
     ['10/28', '퀵서비스다.kr 운영 시작 · GA4·구글 서치콘솔·네이버 서치어드바이저 등록 · 요금·차량·서비스·지역 안내 페이지 공개'],
     ['10/29', 'Bing 등록 · 매일 AI·검색 노출 측정 시작(네이버·네이버 AI탭·Bing·ChatGPT·Gemini 등)'],
@@ -339,18 +311,31 @@ ${li([
     ['12/2', '기사 모집 페이지(/recruit/) — 「퀵서비스 기사모집」「인성퀵 기사모집」'],
     ['12/7', '비슷한 글 18편 → 9편 통합 · 요금표 보강(서울·경기 ↔ 10개 도시 시작 요금) · 홈·자주 묻는 질문 개편(질문 19 → 51개, 적재함·파레트 비교, 안내 그림 2장) · 네이버 질문형 검색어 주 1회 측정 시작'],
     ['12/8~9', '개편 페이지 17쪽 구글 색인 재요청'],
-    ['12/10', '자주 묻는 질문 51개 답변 끝 카카오톡 상담 연결, 답변별 문의 기록 · 구글 측정을 서치콘솔 공식 데이터 매일 수집으로, Claude를 주 1회 측정으로 전환'],
-  ].map(([d, t]) => `<tr><td>${d}</td><td>${esc(t)}</td></tr>`).join('')}</table>`;
-  const sec10 = `<h2>10. 다음 단계·요청 사항</h2>
-<table><tr><th style="width:5%" class="c">#</th><th style="width:30%">항목</th><th>내용</th><th style="width:12%" class="c">시점</th></tr>
-${[
-    ['자주 묻는 질문 답변별 문의 확인', '답변마다 붙인 전화·카카오톡 연결에서 문의가 나오는 답변 보고', '다음 리포트'],
-    ['질문형 검색어 주간 비교', '보강한 질문형 검색어에서 퀵서비스다.kr 신규 노출, /faq/·홈 방문 증감 확인', '12/14'],
-    ['구글 색인 재확인', '색인 페이지 수·하루 노출 회복 여부 확인 — 그동안 글 수를 다시 늘리지 않음', '12/21 · 1/4'],
-    ['Claude 주 1회 측정', '같은 검색어 16개로 Claude 답변 속 퀵서비스다.kr·대표번호 확인', '매주 월'],
-    ['대표님께 요청', '① 1661-7462 통화·접수 중 「퀵서비스다.kr 보고 연락」한 건 표시 ② 네이버 플레이스 주소·영업시간 확인 ③ 실제 배송 사례(사진·구간·차량) 몇 건 — 노출이 실제 접수에 미친 영향을 숫자로 보고하는 데 필요', '수시'],
-  ].map(([t, d, w], i) => `<tr><td class="c">${i + 1}</td><td><b>${esc(t)}</b></td><td class="small">${esc(d)}</td><td class="c small">${esc(w)}</td></tr>`).join('')}</table>
+    ['12/10', '자주 묻는 질문 51개 답변 끝 카카오톡 상담 연결, 답변별 문의 기록 · 구글 서치콘솔 사이트맵 다시 제출 · 구글 측정을 서치콘솔 공식 데이터 매일 수집으로, Claude를 주 1회 측정으로 전환'],
+  ].map(([d, t]) => `<tr><td>${d}</td><td>${esc(t)}</td></tr>`).join('')}</table>
 <p class="small muted">수치 출처: GA4 속성(${g.range}${T ? ` + ${todayLab} ${esc(T.asOf)} 기준` : ''}, ${md(D.readAt)} 조회), 구글 서치콘솔(${md(GD[0].d)}~${md(GL.totals.to)}, ${md(GL.date)} 수집 · 색인 ${md(s.readAt)} 조회), 매일 AI·검색 측정(${md(dates[0])}~${md(BASE)}, ${dates.length}일, 측정/AI검색/추이.csv), 구글 색인 요청 기록(측정/운영점검/색인요청.csv). 퀵서비스다.com 방문 통계와 대표번호 통화·접수 기록은 열람 권한이 없어 넣지 않음.</p>`;
+
+  // 지금 상황과 방향 — 긍정 신호
+  const nwUp = nw.length >= 2 && nw.every((w, i) => i === 0 || w[3] > nw[i - 1][3]);
+  const ncl = IX.naverCollected || [];
+  const two = T ? (T.d1209 + T.users) / 2 : null;
+  const nowRows = [
+    ['네이버 검색', `네이버 검색 방문 주별 ${nw.map(w => w[3] + '명').join(' → ')}${nwUp ? ` — <b>${nw.length}주 연속 증가</b>` : ''} · 12월 하루 평균 ${f1(naverGrow)}배(11월 대비)${ncl.length ? ` · 네이버 웹문서 수집 ${ncl[0][1]}편 → ${ncl.at(-1)[1]}편` : ''}`, TAG.up],
+    ['AI 답변', `퀵서비스다.kr 직접 노출 첫 주 0건 → 하루 <b>${krMax.kr}건</b>(${md(krMax.d)}) · 네이버 AI탭이 퀵서비스다.kr 안내문을 출처로 인용(12/3부터) · 네이버 AI탭 대표번호 언급 ${pct(nai.nov.phone, nai.nov.n)}% → <b>${pct(nai.last.phone, nai.last.n)}%</b> · 상호·대표번호 노출 하루 ${h.exposed[0]} → ${h.exposed[1]}건`, TAG.up],
+    ['방문', T ? `오늘(${todayLab}) 방문 <b>${T.users}명</b>·페이지뷰 <b>${T.pageviews}회</b> — 12월 하루 최고 · 12/9~10 하루 평균 ${f1(two)}명(12/1~8 평균 ${f1(dec18)}명의 ${f1(two / dec18)}배) · 오늘 유입의 ${pct(naverToday, T.sessions)}%가 네이버 검색` : `12월 하루 평균 방문 ${f1(decAvgU)}명`, TAG.up],
+    ['문의 연결', `문의로 이어진 행동 ${totalAct}회(전화·카카오톡·온라인 접수 등), 그중 ${pct(naverAct, totalAct)}%가 네이버 검색 방문에서 발생 · 자주 묻는 질문 51개 답변마다 카카오톡·전화 연결 적용(12/10)`, TAG.keep],
+    ['구글', `운영 초기 ${early.days}일 노출 ${n(early.imp)}회, 요금·차량 크기 검색어 ${gOnes.length}개 1위 기록 후 재평가 구간(색인 ${s.indexedPeak}쪽 → ${s.indexed}쪽) · 개편 페이지 ${reqLast.size}쪽 색인 재요청(12/8~9)${IX.google && IX.google.sitemap.resubmitted ? ` · 사이트맵 다시 제출(${md(IX.google.sitemap.resubmitted)})` : ''}`, '<span class="tg run">회복 대기</span>'],
+  ];
+  const secNow = `<h2>지금 상황과 방향</h2>
+<div class="stat"><div class="sh"><span class="tg up">긍정 신호</span> 운영 6주차 — 네이버 검색과 AI 답변에서 퀵서비스다.kr이 자리 잡는 단계로, 12월 들어 방문·노출이 꾸준히 늘고 있음 확인. 구글은 재평가를 지나 회복을 기다리는 구간</div>
+<table class="sum">${nowRows.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+<h3>앞으로의 방향</h3>
+${li([
+    `<b>성과가 나는 곳에 집중</b> — 네이버 검색·네이버 AI탭에서 출처로 쓰이는 자주 묻는 질문·요금 안내를 기준으로 질문형 답변 보강, 12/14 질문형 검색어 첫 주간 비교 보고 예정`,
+    `<b>노출을 문의로 연결</b> — 답변별 카카오톡·전화 연결 기록으로 어떤 질문이 문의로 이어지는지 다음 보고부터 숫자로 보고 예정`,
+    `<b>구글 회복</b> — 글 수를 다시 늘리지 않고 기본 페이지(홈·요금·자주 묻는 질문) 품질에 집중, 색인·하루 노출 12/21·1/4 재확인 예정. 회복되면 운영 초기처럼 요금·차량 크기 검색 노출이 다시 늘 것으로 판단(추정)`,
+    `<b>변화 추적</b> — AI·검색 노출 매일, 구글 서치콘솔 매일, Claude 주 1회 측정을 이어 가며 주간·월간 보고 예정`,
+  ])}</div>`;
 
   const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>퀵서비스다 통합 리포트 ${DATE}</title>${FONT_LINK}<style>${REPORT_CSS}${CHART_CSS}
 .hero{background:linear-gradient(135deg,#0b2545,#1e5fa8);color:#fff;border-radius:10px;padding:8mm 9mm 7mm;margin-bottom:5mm}.hero .k{font-size:9pt;letter-spacing:.12em;font-weight:800;color:#9fd0ff}.hero h1{font-size:21pt;margin:4px 0 2px}.hero p{margin:0;color:#d6e8fb;font-size:9.6pt}
@@ -363,6 +348,7 @@ tr.hl td{background:#f3faf6}.up{color:var(--green);font-weight:800}
 .evg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.evg .item{margin:0}.evg figure img{max-height:78mm;object-fit:cover;object-position:top}.evg .q{max-height:22mm;overflow:hidden}
 .qa{border:1px solid #cfe0f2;border-radius:10px;padding:3mm 5mm 2mm;margin:3mm 0;page-break-inside:avoid}.qa h3{margin:0 0 2mm;font-size:11pt}.qn{display:inline-block;background:var(--navy);color:#fff;border-radius:5px;padding:0 7px;margin-right:6px;font-size:10pt}
 .today{border:1.5px solid #f4b183;border-radius:10px;padding:3mm 5mm 2mm;margin:3mm 0;background:#fffdfb;page-break-inside:avoid}.today .th{font-weight:800;color:var(--navy);font-size:11.5pt}
+.stat{border:1.5px solid #9fd3b4;border-radius:10px;padding:4mm 5mm 2mm;margin:2mm 0 4mm;background:#f7fcf9;page-break-inside:avoid}.stat .sh{font-size:10.4pt;font-weight:700;color:var(--navy);margin-bottom:2mm;line-height:1.55}.stat h3{margin:3mm 0 1mm}.stat .sum td:first-child{background:#eef8f2}
 .tl td:first-child{white-space:nowrap;font-weight:800;color:var(--navy);width:62px}
 figure.shot img{max-height:95mm;object-fit:cover;object-position:top}
 h2{page-break-after:avoid}.pb{page-break-before:always}</style></head><body>
@@ -374,16 +360,15 @@ h2{page-break-after:avoid}.pb{page-break-before:always}</style></head><body>
 <table class="sum">${sumRows.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
 <div class="kpi">${kpis.map(([b, sp, cls]) => `<div class="${cls}"><b>${b}</b><span>${sp}</span></div>`).join('')}</div>
 
+${secNow}
 ${sec1}
 ${sec2}
 ${sec3}
 ${sec4}
 ${sec5}
 ${sec6}
-${sec7}
 ${sec8}
 ${sec9}
-${sec10}
 </body></html>`;
   const base = path.join(REPORT_DIR, `퀵서비스다_통합리포트_${DATE}`);
   fs.writeFileSync(base + '.html', html);
