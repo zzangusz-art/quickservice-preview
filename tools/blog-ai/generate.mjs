@@ -154,7 +154,16 @@ function validate(md, { allowed, slugs, keyword, v2 }) {
     if (miss.length) errs.push(`제목에 키워드 「${miss.join('」「')}」가 빠짐(현재: ${meta.title})`);
     for (let i = 0; i < w.length - 1; i++) if (w[i + 1].startsWith(w[i]) && meta.title.includes(`${w[i]} ${w[i + 1]}`)) errs.push(`제목에 「${w[i]} ${w[i + 1]}」처럼 같은 말을 붙여 반복하지 않음`);
   }
-  if (meta.description && (meta.description.length < 40 || meta.description.length > 150)) errs.push(`설명은 40~150자(현재 ${meta.description.length}자)`);
+  // 검색 결과 제목·설명(2026-12-14, 네이버 노출용): seo_title은 「OO퀵」처럼 붙여 쓴 퀵 검색어로 시작하고, 상호 「 | 퀵서비스다」는 빌드가 붙인다(build.mjs postTitle)
+  if (!meta.seo_title) errs.push('머리말 seo_title 누락(검색 결과 제목, 상호는 빌드가 붙임)');
+  else {
+    const full = [...`${meta.seo_title} | 퀵서비스다`].length;
+    if (full < 20 || full > 32) errs.push(`검색 제목은 상호 포함 20~32자(현재 ${full}자: ${meta.seo_title} | 퀵서비스다)`);
+    if (meta.seo_title.includes('퀵서비스다')) errs.push('seo_title에는 상호를 넣지 않음(빌드가 붙임)');
+    if (!/퀵|용달|화물|택배/.test(meta.seo_title)) errs.push('seo_title에 퀵 관련 검색어(OO퀵·용달·화물·택배)가 없음');
+    if (keyword && !meta.seo_title.startsWith(kwTokens(keyword)[0])) errs.push(`seo_title은 「${kwTokens(keyword)[0]}」로 시작해야 함(현재: ${meta.seo_title})`);
+  }
+  if (meta.description && (meta.description.length < 60 || meta.description.length > 95)) errs.push(`설명은 60~95자(현재 ${meta.description.length}자, 네이버 검색 결과에 잘리지 않게)`);
   const len = (body || '').replace(/\s+/g, '').length;
   if (!/\n##\s+자주 묻는 질문/.test('\n' + body)) errs.push('"## 자주 묻는 질문" 섹션 없음');
   if (isV2(meta, v2)) errs.push(...checkV2(body || '', keyword));
@@ -206,8 +215,9 @@ const SYSTEM = sheet => `당신은 퀵서비스·화물운송 주선 업체 "퀵
 
 # 출력 형식 (이 형식 외의 말은 출력하지 않습니다)
 ---
-title: (12~60자, 검색 질문이 드러나게)
-description: (40~150자, 글의 답을 한 문장으로)
+title: (12~60자, 검색 질문이 드러나게. 글 맨 위에 보이는 제목)
+seo_title: (검색 결과 제목. 「안산퀵」「다마스퀵」「지방퀵」처럼 붙여 쓴 퀵 검색어로 시작해 핵심 내용을 쉼표로 잇습니다. 상호 「| 퀵서비스다」는 빌드가 붙이므로 빼고 12~24자. 예: 안산퀵 비용과 차량, 공단 부품 급송까지)
+description: (60~95자, 퀵 검색어로 시작해 글의 답을 한두 문장으로)
 slug: (영문 소문자-하이픈, 주제 뜻이 드러나게)
 category: (${BLOG_CATEGORIES.join(' | ')} 중 하나)
 tags: (쉼표로 구분 3~5개)
@@ -276,7 +286,7 @@ function userMsg(topic, posts, today) {
 다룰 방향: ${topic.angle}
 포함할 검색어: ${(topic.keywords || []).join(', ')}
 권장 카테고리: ${topic.category}${topic.titleKeyword ? `
-제목 키워드: 제목은 반드시 「${kwTokens(topic.titleKeyword)[0]}」로 시작하고 「${kwTokens(topic.titleKeyword).join('」「')}」를 모두 넣습니다(각 단어는 글자 그대로). 같은 말을 붙여 늘어놓지 말고 쉼표나 「·」로 자연스럽게 잇습니다(예: 「하남퀵 하남화물 비용」 → 「하남퀵·하남화물 비용, 짐 크기로 고르는 차」). 뒤에 이어지는 말은 새로 씁니다. 설명(description)과 첫 문단에는 키워드를 자연스러운 문장으로 한 번 씁니다. 「안산퀵 안산퀵서비스 비용」처럼 같은 말을 붙여 늘어놓은 키워드는 「안산퀵서비스 비용은」처럼 풀어 쓰고, 본문에서 키워드를 반복해 채우지 않습니다.` : ''}${topic.case ? caseBlock(topic.case) : ''}
+제목 키워드: 제목은 반드시 「${kwTokens(topic.titleKeyword)[0]}」로 시작하고 「${kwTokens(topic.titleKeyword).join('」「')}」를 모두 넣습니다(각 단어는 글자 그대로). seo_title도 「${kwTokens(topic.titleKeyword)[0]}」로 시작합니다. 같은 말을 붙여 늘어놓지 말고 쉼표나 「·」로 자연스럽게 잇습니다(예: 「하남퀵 하남화물 비용」 → 「하남퀵·하남화물 비용, 짐 크기로 고르는 차」). 뒤에 이어지는 말은 새로 씁니다. 설명(description)과 첫 문단에는 키워드를 자연스러운 문장으로 한 번 씁니다. 「안산퀵 안산퀵서비스 비용」처럼 같은 말을 붙여 늘어놓은 키워드는 「안산퀵서비스 비용은」처럼 풀어 쓰고, 본문에서 키워드를 반복해 채우지 않습니다.` : ''}${topic.case ? caseBlock(topic.case) : ''}
 
 이미 발행된 글(내용이 겹치지 않게 하고, 관련 있으면 내부 링크로 연결):
 ${posts.slice(0, 60).map(p => `- ${p.title} → blog/${p.slug}/`).join('\n') || '- 없음'}
@@ -424,7 +434,7 @@ async function main() {
     try {
       const { meta, body } = parseFrontmatter(out.text);
       let slug = meta.slug || topic.id; while (slugs.has(slug)) slug += '-2';
-      const front = ['---', `title: ${meta.title}`, `description: ${meta.description}`, `slug: ${slug}`, `date: ${today}`, `time: ${time}`,
+      const front = ['---', `title: ${meta.title}`, `seo_title: ${meta.seo_title}`, `description: ${meta.description}`, `slug: ${slug}`, `date: ${today}`, `time: ${time}`,
         `category: ${meta.category}`, `tags: ${meta.tags.join(', ')}`, `service: ${topic.service || ''}`, 'author: 퀵서비스다 운영팀', `generated: ${MODEL} ${today}`, 'rules: v2', `topic: ${topic.id}`, '---'].join('\n');
       md = `${front}\n${body}\n`;
       if (v.ok) {
