@@ -48,7 +48,6 @@
     const frag = t.content;
     initAcc(frag);
     t.replaceWith(frag);
-    initQuote();
   }
   function openLayer(id, opener) {
     ensureLayers();
@@ -499,88 +498,7 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(setup); addEventListener('load', setup); setup();
   }
 
-  // ── 요금 문의 모달 ───────────────────────────────────
-  // ── 문의 접수(DB): 서버(/api/lead, tools/admin/admin.mjs)에 저장 → 관리자 「문의 접수」·알림 ──
-  const sid = () => { try { return sessionStorage.getItem('qs_sid') || ''; } catch (_) { return ''; } };
-  const phoneOk = v => /^0\d{8,10}$/.test(String(v || '').replace(/\D/g, ''));
-  async function sendLead(type, form) {
-    const f = new FormData(form); const data = { type, page: location.pathname, s: sid() };
-    for (const [k, v] of f.entries()) data[k] = typeof v === 'string' ? v.trim() : v;
-    data.agree = !!form.elements.agree && form.elements.agree.checked; data.round = !!(form.elements.round && form.elements.round.checked);
-    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-    let j = {}; try { j = await r.json(); } catch (_) { /* 응답 없음 */ }
-    if (!r.ok || !j.ok) throw new Error(j.error || '접수하지 못했습니다. 1661-7462로 전화 주세요.');
-    trackEv('lead_submit', { lead_type: type });
-    return { ...data, phone: j.phone || data.phone };
-  }
-  const leadMsg = (form, text) => { const m = $('.lead-msg', form); if (!m) return; m.textContent = text || ''; m.hidden = !text; };
-  // 필수 칸 확인: 비어 있거나 틀린 첫 칸으로 옮기고 안내
-  function checkLead(form, need) {
-    for (const [name, ok, msg] of need) {
-      const inp = form.elements[name]; const good = ok(inp);
-      if (inp && inp.setAttribute) inp.setAttribute('aria-invalid', good ? 'false' : 'true');
-      if (!good) { leadMsg(form, msg); if (inp && inp.focus) inp.focus(); return false; }
-    }
-    leadMsg(form, ''); return true;
-  }
-  const filled = inp => !!(inp && inp.value.trim());
-
-  // 레이어를 붙인 뒤(ensureLayers) 한 번 실행된다
-  function initQuote() {
-  const qf = $('#quoteForm'), qd = $('#quoteDone'), qp = $('#quotePreview'), qo = $('#quoteOk');
-  let quoteText = '';
-  const buildText = () => {
-    const f = new FormData(qf);
-    return ['[퀵서비스다 요금 문의]', `출발: ${f.get('from').trim()}`, `도착: ${f.get('to').trim()}`, `물건: ${f.get('item')} (${f.get('weight')})`, `시간: ${f.get('when')}`,
-      f.get('round') ? '왕복: 예' : null, (f.get('memo') || '').trim() ? `메모: ${f.get('memo').trim()}` : null].filter(Boolean).join('\n');
-  };
-  const needRoute = [['from', filled, '출발지 동 이름을 적어 주세요'], ['to', filled, '도착지 동 이름을 적어 주세요']];
-  if (qf) {
-    qf.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!checkLead(qf, [...needRoute, ['phone', inp => phoneOk(inp.value), '연락받을 연락처를 적어 주세요(예: 010-1234-5678)'], ['agree', inp => inp.checked, '개인정보 수집·이용에 동의해 주세요']])) return;
-      const btn = $('button[type=submit]', qf); btn.disabled = true;
-      try {
-        const data = await sendLead('quote', qf);
-        quoteText = buildText(); qp.textContent = quoteText;
-        qo.textContent = `접수됐습니다. 상담원이 확인 후 ${data.phone}(으)로 연락드립니다.`;
-        qf.hidden = true; qd.hidden = false;
-        $('[data-copy-quote]', qd).focus();
-      } catch (err) { leadMsg(qf, err.message); } finally { btn.disabled = false; }
-    });
-    d.addEventListener('click', async e => {
-      // 연락처 없이 카카오톡으로만 보내기(접수 기록은 남지 않음)
-      if (e.target.closest('[data-kakao-quote]')) {
-        if (!checkLead(qf, needRoute)) return;
-        quoteText = buildText(); trackEv('quote_submit', { item: qf.elements.item.value, weight: qf.elements.weight.value, when: qf.elements.when.value, round: qf.elements.round.checked ? 'yes' : 'no' });
-      }
-      if (e.target.closest('[data-copy-quote]') || e.target.closest('[data-kakao-quote]')) {
-        if (!quoteText) quoteText = buildText();
-        const ok = await copy(quoteText);
-        trackEv('quote_kakao', { copied: ok ? 'yes' : 'no' });
-        toast(ok ? '문의 내용을 복사했습니다. 카카오톡 채팅창에 붙여 넣어 주세요' : '복사하지 못했습니다. 내용을 길게 눌러 복사해 주세요', ok ? 'ok' : 'info', 3600);
-        window.open(KAKAO, '_blank', 'noopener');
-      }
-      if (e.target.closest('[data-quote-back]')) { qd.hidden = true; qf.hidden = false; qf.reset(); qf.elements.from.focus(); }
-    });
-  }
-  }
-
-  // 그 밖의 문의 폼(form[data-lead]): 기업 월 정산 상담 등 — 레이어 안에 있어도 되도록 문서에서 받는다
-  d.addEventListener('submit', async e => {
-    const form = e.target.closest('form[data-lead]'); if (!form) return;
-    e.preventDefault();
-    const type = form.dataset.lead;
-    const need = [...(form.elements.company ? [['company', filled, '회사명을 적어 주세요']] : []), ...(form.elements.vehicle ? [['vehicle', filled, '운행할 차량을 골라 주세요']] : []), ['phone', inp => phoneOk(inp.value), '연락받을 연락처를 적어 주세요(예: 010-1234-5678)'], ['agree', inp => inp.checked, '개인정보 수집·이용에 동의해 주세요']];
-    if (!checkLead(form, need)) return;
-    const btn = $('button[type=submit]', form); btn.disabled = true;
-    try {
-      const data = await sendLead(type, form);
-      form.innerHTML = `<p class="lead-done">접수됐습니다. 담당자가 ${data.phone.replace(/[<>&"]/g, '')}(으)로 연락드립니다. 급하면 <a href="tel:${TEL.replace(/-/g, '')}">${TEL}</a>로 전화 주세요.</p>`;
-    } catch (err) { leadMsg(form, err.message); btn.disabled = false; }
-  });
-  // 안내가 떠 있는 상태에서 칸을 고치면 안내를 지운다(고른 뒤에도 「골라 주세요」가 남지 않게)
-  d.addEventListener('change', e => { const form = e.target.closest && e.target.closest('form[data-lead]'); if (form) leadMsg(form, ''); });
+  // ── 요금 문의 모달: 전화·카카오톡·온라인 접수 바로가기만 둔다(2026-12-16, 홈페이지에 연락처를 받지 않음) ──
 
   // ── FAQ 분류 ──
   d.addEventListener('click', e => {

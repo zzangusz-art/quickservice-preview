@@ -160,7 +160,6 @@ function healthz(res) {
   if (!live) warnings.push('사이트를 빌드하는 중입니다');
   // 알림(ok 값에는 넣지 않음 — 배포 확인과는 별개)
   const notices = [];
-  if (PROD && !leadNotifyStatus().on.length) notices.push('새 문의 알림이 꺼져 있습니다(Railway Variables 에 TELEGRAM_BOT_TOKEN·TELEGRAM_CHAT_ID 또는 LEAD_WEBHOOK_URL)');
   const body = {
     ok: !!live && !warnings.length,
     commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null,

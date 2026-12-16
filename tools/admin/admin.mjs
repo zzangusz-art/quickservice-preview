@@ -292,59 +292,17 @@ function exportCsv(res, A) {
 }
 
 
-// ── 문의 접수(DB): 홈페이지 요금 문의·기업 월 정산 상담 폼 → DATA_DIR/leads.jsonl (상태·메모 변경은 leads-status.jsonl 에 덧붙임)
+// ── 문의 접수(DB): 2026-12-16 홈페이지 양식 폐지 → 새 접수는 받지 않는다(/api/lead 410). 아래는 그 전에 받은 기록을 보고 1년 뒤 지우기 위한 읽기용
+//  (이전: 홈페이지 요금 문의·기업 월 정산 상담 폼 → DATA_DIR/leads.jsonl, 상태·메모 변경은 leads-status.jsonl 에 덧붙임)
 //  알림(선택, Railway Variables): LEAD_WEBHOOK_URL(슬랙·디스코드·구글챗 등 {text|content}), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
 const LEAD_FILE = () => path.join(DATA_DIR, 'leads.jsonl');
 const LEAD_STATUS_FILE = () => path.join(DATA_DIR, 'leads-status.jsonl');
 const LEAD_TYPES = { quote: '요금 문의', biz: '기업 월 정산 상담', callback: '전화 요청', driver: '기사 가입 상담' };
 const LEAD_STATUS = { new: '새 문의', called: '연락함', done: '완료', cancel: '취소' };
-const phoneFmt = (d) => d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? (d.startsWith('02') ? `02-${d.slice(2, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`) : d.length === 9 ? `02-${d.slice(2, 5)}-${d.slice(5)}` : d;
-const leadRate = new Map();
 // 운영 점검용 접수(메모가 admin_check 로 시작)는 목록·알림에서 뺀다 — 방문 기록의 utm_campaign=admin_check 와 같은 약속
 const isCheck = (r) => String(r.memo || '').startsWith('admin_check');
-async function collectLead(req, res, ctx) {
-  const json = (code, o) => res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(o));
-  const origin = req.headers.origin;
-  if (isBot(String(req.headers['user-agent'] || '')) || (origin && ctx.CANON && origin !== ctx.CANON.origin)) { req.resume(); return json(403, { ok: false, error: '허용되지 않은 요청입니다' }); }
-  const ip = ipOf(req), now = Date.now(); const recent = (leadRate.get(ip) || []).filter(t => now - t < 10 * 60e3);
-  if (recent.length >= 5) { req.resume(); return json(429, { ok: false, error: '접수가 너무 많습니다. 잠시 뒤 다시 보내거나 1661-7462로 전화 주세요.' }); }
-  const raw = await readBody(req, 8 * 1024); let b = null; try { b = JSON.parse(raw || ''); } catch (_) { /* 아래에서 거절 */ }
-  if (!b || typeof b !== 'object') return json(400, { ok: false, error: '접수 형식이 맞지 않습니다' });
-  if (b.website) return json(200, { ok: true }); // 숨은 칸을 채운 자동 등록 — 저장하지 않고 성공처럼
-  const type = LEAD_TYPES[b.type] ? b.type : 'quote';
-  const digits = String(b.phone || '').replace(/\D/g, '');
-  if (!/^0\d{8,10}$/.test(digits)) return json(400, { ok: false, error: '연락처를 확인해 주세요(예: 010-1234-5678)' });
-  if (!(b.agree === true || b.agree === 'on' || b.agree === 'true')) return json(400, { ok: false, error: '개인정보 수집·이용에 동의해 주세요' });
-  if (type === 'quote' && (!clip(b.from, 40) || !clip(b.to, 40))) return json(400, { ok: false, error: '출발지와 도착지 동 이름을 적어 주세요' });
-  if (type === 'biz' && !clip(b.company, 40)) return json(400, { ok: false, error: '회사명을 적어 주세요' });
-  if (type === 'driver' && !clip(b.vehicle, 20)) return json(400, { ok: false, error: '운행할 차량을 골라 주세요' });
-  recent.push(now); leadRate.set(ip, recent); if (leadRate.size > 5000) leadRate.clear();
-  const rec = { id: now.toString(36) + crypto.randomBytes(3).toString('hex'), ts: kst(now).slice(0, 19), d: kstDate(now), type, name: clip(b.name, 20), phone: phoneFmt(digits),
-    from: clip(b.from, 40), to: clip(b.to, 40), item: clip(b.item, 30), weight: clip(b.weight, 20), when: clip(b.when, 20), round: !!b.round, memo: clip(b.memo, 300),
-    company: clip(b.company, 40), volume: clip(b.volume, 30), vehicle: clip(b.vehicle, 20), insung: clip(b.insung, 20), area: clip(b.area, 40), page: clip(b.page, 200), s: /^[a-z0-9]{8,40}$/i.test(String(b.s || '')) ? String(b.s) : '',
-    ip: crypto.createHash('sha256').update('qs-lead|' + ip).digest('hex').slice(0, 12) };
-  try { fs.appendFileSync(LEAD_FILE(), JSON.stringify(rec) + '\n'); } catch (e) { console.error('[lead] 저장 실패:', e.message); return json(500, { ok: false, error: '접수 중 오류가 났습니다. 1661-7462로 전화 주세요.' }); }
-  if (!isCheck(rec)) notifyLead(rec, ctx);
-  json(200, { ok: true, id: rec.id, phone: rec.phone });
-}
-function leadText(r, ctx) {
-  const site = ctx && ctx.CANON ? ctx.CANON.origin : '';
-  return [`[퀵서비스다 홈페이지 ${LEAD_TYPES[r.type]}] ${r.ts.slice(5, 16).replace('T', ' ')}`,
-    `${r.name || '(이름 없음)'} ${r.phone}${r.company ? ` · ${r.company}` : ''}`,
-    r.from || r.to ? `${r.from} → ${r.to}${r.item ? ` · ${r.item}` : ''}${r.weight ? `(${r.weight})` : ''}${r.when ? ` · ${r.when}` : ''}${r.round ? ' · 왕복' : ''}` : '',
-    r.volume ? `월 이용: ${r.volume}` : '', r.vehicle ? `차량: ${r.vehicle}${r.insung ? ` · 인성 ${r.insung}` : ''}${r.area ? ` · 지역 ${r.area}` : ''}` : '', r.memo ? `메모: ${r.memo}` : '', site ? `관리자: ${site}/admin/?tab=leads` : ''].filter(Boolean).join('\n');
-}
 const LEAD_NOTIFY = { last: '', fail: '' };
 const HOOK_OK = /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/; // 로컬 시험용 http 만 허용
-function notifyLead(r, ctx) {
-  const text = leadText(r, ctx); const jobs = [];
-  const hook = process.env.LEAD_WEBHOOK_URL || '';
-  if (HOOK_OK.test(hook)) jobs.push(['웹훅', fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, content: text }) })]);
-  const tg = process.env.TELEGRAM_BOT_TOKEN || '', chat = process.env.TELEGRAM_CHAT_ID || '';
-  if (tg && chat) jobs.push(['텔레그램', fetch(`https://api.telegram.org/bot${tg}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text }) })]);
-  for (const [name, p] of jobs) p.then(res => { if (res.ok) LEAD_NOTIFY.last = `${stamp()} ${name}`; else { LEAD_NOTIFY.fail = `${stamp()} ${name} ${res.status}`; console.error('[lead] 알림 실패', name, res.status); } })
-    .catch(e => { LEAD_NOTIFY.fail = `${stamp()} ${name} ${e.message}`; console.error('[lead] 알림 실패', name, e.message); });
-}
 const notifyOn = () => [HOOK_OK.test(process.env.LEAD_WEBHOOK_URL || '') ? '웹훅' : '', process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID ? '텔레그램' : ''].filter(Boolean);
 function readLeads() {
   const map = new Map();
@@ -390,7 +348,8 @@ function leadsHtml(url) {
 <td class="muted">${v ? `${esc(chLabel(v.ch))}<br>${esc(v.src)}${v.kw ? ` 「${esc(v.kw)}」` : ''}` : '-'}<br><span style="font-size:12px">${esc(r.page || '')}</span></td><td>${act(r)}</td></tr>`; };
   return `<div class="kpi"><div><b>${n(cnt(r => r.status === 'new'))}</b><span>새 문의(아직 연락 전)</span></div><div><b>${n(cnt(r => r.d === today))}</b><span>오늘 접수</span></div><div><b>${n(cnt(r => r.d >= weekAgo))}</b><span>최근 7일</span></div><div><b>${n(cnt(r => r.d.startsWith(month)))}</b><span>이번 달</span></div><div><b>${n(all.length)}</b><span>전체</span></div></div>
 ${on.length ? `<p class="muted">새 문의 알림: ${on.join('·')} 켜짐${LEAD_NOTIFY.last ? ` · 마지막 알림 ${esc(LEAD_NOTIFY.last)}` : ''}${LEAD_NOTIFY.fail ? ` · <span class="warn">마지막 실패 ${esc(LEAD_NOTIFY.fail)}</span>` : ''}</p>` : '<div class="note">새 문의 알림이 꺼져 있어 문의가 이 화면에만 쌓입니다. Railway → Variables 에 <b>TELEGRAM_BOT_TOKEN</b>·<b>TELEGRAM_CHAT_ID</b>(텔레그램) 또는 <b>LEAD_WEBHOOK_URL</b>(슬랙·디스코드 등)을 넣으면 접수될 때마다 바로 알림이 갑니다.</div>'}
-<h2>문의 접수 <small>홈페이지 요금 문의·기업 월 정산 상담·기사 가입 상담 폼으로 남긴 연락처 · <a href="/admin/leads.csv">CSV 내려받기</a></small></h2>
+<div class="note">2026년 12월 16일부터 홈페이지 접수 양식을 없앴습니다. 새 문의는 전화·카카오톡·온라인 접수로 바로 들어가고 여기에는 쌓이지 않습니다. 아래는 그 전에 받은 기록이며 접수일로부터 1년이 지나면 지웁니다.</div>
+<h2>지난 문의 <small>홈페이지 요금 문의·기업 월 정산 상담·기사 가입 상담 폼으로 남긴 연락처 · <a href="/admin/leads.csv">CSV 내려받기</a></small></h2>
 <p>${[['', '전체'], ...Object.entries(LEAD_STATUS)].map(([k, v]) => `<a class="tag" style="margin-right:4px;${k === f ? 'background:#1e88e5;color:#fff' : ''}" href="/admin/?tab=leads${k ? '&f=' + k : ''}">${v} ${n(k ? cnt(r => r.status === k) : all.length)}</a>`).join('')}</p>
 <div class="card">${tbl(['접수 시각', '종류', '이름·연락처', '내용', '유입', '처리'], L.slice(0, 300).map(row), '아직 접수된 문의가 없습니다')}</div>
 <p class="muted" style="font-size:12px">연락처는 요금 안내·배차 상담에만 쓰고 접수일로부터 1년이 지나면 지웁니다(개인정보처리방침 10항).</p>`;
@@ -435,7 +394,8 @@ export function storageStatus() {
 // serve.mjs 에서 부른다. 처리했으면 true
 export async function handleAdmin(req, res, ctx) {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/api/lead') { if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end(); return true; } await collectLead(req, res, ctx); return true; }
+  // 2026-12-16: 홈페이지 접수 양식 폐지 — 저장·알림 없이 전화·카카오톡·온라인 접수로 안내만 한다
+  if (url.pathname === '/api/lead') { req.resume(); res.writeHead(410, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ ok: false, error: '홈페이지 접수는 받지 않습니다. 1661-7462로 전화하거나 카카오톡·온라인 접수를 이용해 주세요.' })); return true; }
   if (url.pathname === '/api/t') { if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end(); return true; } await collect(req, res, ctx); return true; }
   if (url.pathname === '/admin') { res.writeHead(301, { Location: '/admin/' }).end(); return true; }
   if (!url.pathname.startsWith('/admin/')) return false;
@@ -450,12 +410,12 @@ export async function handleAdmin(req, res, ctx) {
   if (url.pathname === '/admin/export.csv') { exportCsv(res, A); return true; }
   if (url.pathname === '/admin/leads.csv') { leadsCsv(res); return true; }
   const tab = ['content', 'leads', 'bots'].includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'traffic';
-  const nNew = newLeads();
+  const hasLeads = readLeads().length > 0, nNew = hasLeads ? newLeads() : 0;
   const link = (t, d) => `/admin/?tab=${t}&days=${d}`;
   const warn = STORE.err
     ? `<div class="note"><b>방문 기록을 볼륨에 저장하지 못하고 있습니다</b>(${esc(WANTED)}: ${esc(STORE.err)}). 지금은 임시 폴더에 쌓이며 배포 때마다 초기화됩니다. Railway → 서비스 → Variables 에 <b>RAILWAY_RUN_UID</b> = <b>0</b> 을 추가하면(자동 재배포) 볼륨에 저장됩니다.</div>`
     : ctx.PROD && !VOLUME && !process.env.QS_DATA_DIR ? '<div class="note">Railway 볼륨이 연결되지 않아 방문 기록이 배포 때마다 초기화됩니다. Railway → 서비스 → Settings → Volumes 에서 볼륨(마운트 경로 /data)을 연결하면 계속 쌓입니다.</div>' : '';
-  page(res, shell('퀵서비스다 관리자', `<header><b>퀵서비스다 관리자</b><nav><a class="${tab === 'traffic' ? 'on' : ''}" href="${link('traffic', days)}">유입·트래픽</a><a class="${tab === 'content' ? 'on' : ''}" href="${link('content', days)}">콘텐츠</a><a class="${tab === 'bots' ? 'on' : ''}" href="${link('bots', days)}">검색 로봇</a><a class="${tab === 'leads' ? 'on' : ''}" href="/admin/?tab=leads">문의 접수${nNew ? ` <b style="background:#e53935;color:#fff;border-radius:9px;padding:0 6px;font-size:12px">${nNew}</b>` : ''}</a></nav><span class="sp"></span><nav>${[7, 30, 90].map(d => `<a class="${d === days ? 'on' : ''}" href="${link(tab, d)}">${d}일</a>`).join('')}</nav><a href="/admin/logout">로그아웃</a></header>
+  page(res, shell('퀵서비스다 관리자', `<header><b>퀵서비스다 관리자</b><nav><a class="${tab === 'traffic' ? 'on' : ''}" href="${link('traffic', days)}">유입·트래픽</a><a class="${tab === 'content' ? 'on' : ''}" href="${link('content', days)}">콘텐츠</a><a class="${tab === 'bots' ? 'on' : ''}" href="${link('bots', days)}">검색 로봇</a>${hasLeads ? `<a class="${tab === 'leads' ? 'on' : ''}" href="/admin/?tab=leads">지난 문의${nNew ? ` <b style="background:#e53935;color:#fff;border-radius:9px;padding:0 6px;font-size:12px">${nNew}</b>` : ''}</a>` : ''}</nav><span class="sp"></span><nav>${[7, 30, 90].map(d => `<a class="${d === days ? 'on' : ''}" href="${link(tab, d)}">${d}일</a>`).join('')}</nav><a href="/admin/logout">로그아웃</a></header>
 <main>${warn}${url.pathname === '/admin/import' ? importHtml() : tab === 'leads' ? leadsHtml(url) : tab === 'bots' ? botsHtml(days) : tab === 'content' ? contentHtml(A) : trafficHtml(A)}${storeLine()}</main>`));
   return true;
 }

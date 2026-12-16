@@ -1063,3 +1063,7 @@ a.area-chip:hover { background: var(--sky-100); border-color: var(--sky-500); }
 .info-fig { margin: 26px 0 0; max-width: 520px; }
 .info-fig img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
 .info-fig figcaption { margin-top: 8px; font-size: .9rem; color: var(--ink-500); }
+
+/* 바로 연결 버튼(요금 문의·월 정산·기사 가입) — 2026-12-16 양식 대신 */
+.direct-cta { display: grid; gap: 8px; margin: 6px 0 12px; }
+.direct-tips { margin: 8px 0 14px; padding-left: 1.2em; color: var(--ink-600, #334); line-height: 1.8; }

@@ -492,7 +492,7 @@ export function recruit(u) {
         <p class="note">‘인성퀵’은 인성 프로그램으로 오더를 주고받는 퀵을 흔히 부르는 말입니다. 퀵서비스다는 인성 프로그램으로 배차하는 화물운송주선 허가 업체(제90143호)입니다.</p>
         <h2 id="steps">퀵 기사 가입은 어떻게 하나요?</h2>
         <ol class="steps-num">
-          <li><strong>상담 신청</strong> — 카카오톡에서 채널 ‘퀵서비스다’를 추가하고 기사 가입 상담을 남깁니다. <a href="#apply">아래 양식</a>이나 전화(<a href="tel:${SITE.tel}">${SITE.phone}</a>)도 됩니다.</li>
+          <li><strong>상담 신청</strong> — 카카오톡에서 채널 ‘퀵서비스다’를 추가하고 기사 가입 상담을 남깁니다. 전화(<a href="tel:${SITE.tel}">${SITE.phone}</a>)도 됩니다.</li>
           <li><strong>서류 제출</strong> — 신분증, 운전면허증, 차량등록증, 통장 사본을 카카오톡으로 보냅니다.</li>
           <li><strong>인성 교육</strong> — 인성 프로그램을 처음 쓰는 분은 양재동에서 신규 인성 교육(4시간)을 받습니다. 다른 회사에서 인성 기사로 일하던 분은 교육 없이 바로 가입합니다.</li>
           <li><strong>운행 시작</strong> — 인성 기사 앱을 설치하고 원하는 시간에 앱으로 출근해 오더를 받습니다.</li>
@@ -507,28 +507,14 @@ export function recruit(u) {
     `<section class="sec sec-soft" id="apply" aria-labelledby="applyH"><div class="wrap recruit-apply">
       <div class="sec-hd sec-hd-left">
         <p class="eyebrow">기사 가입 상담</p>
-        <h2 id="applyH">연락처를 남기시면 가입 절차를 안내해 드립니다</h2>
-        <p class="sec-lead">운행할 차량과 연락처만 있으면 됩니다. 바로 이야기하고 싶으면 카카오톡이 가장 빠릅니다.</p>
-        <p class="apply-alt">${kakao}<a class="btn btn-line" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a></p>
+        <h2 id="applyH">카카오톡이나 전화로 바로 가입 상담하세요</h2>
+        <p class="sec-lead">운행할 차량과 활동 지역만 알려 주시면 가입 절차와 교육 일정을 안내합니다. 가장 빠른 건 카카오톡입니다.</p>
       </div>
-      <form class="lead-form apply-card" id="driverForm" data-lead="driver" novalidate>
-        <fieldset class="f seg-f"><legend>운행할 차량 <em>필수</em></legend>
-          <div class="seg" role="radiogroup">${['오토바이', '다마스', '라보', '1톤 용달'].map(v => `<label><input type="radio" name="vehicle" value="${v}" required><span>${v}</span></label>`).join('')}</div>
-        </fieldset>
-        <div class="f-row f-2">
-          <label class="f"><span>연락처 <em>필수</em></span><input name="phone" type="tel" inputmode="tel" required placeholder="010-1234-5678" autocomplete="tel"></label>
-          <label class="f"><span>이름 <em>선택</em></span><input name="name" placeholder="예: 김민수" autocomplete="name"></label>
-        </div>
-        <div class="f-row f-2 f-stack-m">
-          <label class="f"><span>인성 프로그램</span><select name="insung"><option>처음이에요</option><option>다른 회사에서 쓰는 중</option><option>예전에 써 봤어요</option></select></label>
-          <label class="f"><span>활동 지역 <em>선택</em></span><input name="area" maxlength="40" placeholder="예: 성동구, 경기 남부" autocomplete="off"></label>
-        </div>
-        <label class="f"><span>문의 내용 <em>선택</em></span><textarea name="memo" rows="2" placeholder="예: 평일 낮에만 하고 싶어요, 노란 번호판 있어요"></textarea></label>
-        <label class="hp" aria-hidden="true">홈페이지<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="chk agree"><input type="checkbox" name="agree" required><span><b>[필수]</b> 개인정보 수집·이용 동의 — 연락처·이름·차량·인성 사용 경험·활동 지역·문의 내용을 기사 가입 절차와 교육 안내 연락에만 쓰고 접수일로부터 1년 뒤 지웁니다. 동의하지 않으면 카카오톡이나 전화(${SITE.phone})로 문의해 주세요. <a href="${u('privacy/')}#p10" target="_blank" rel="noopener">자세히</a></span></label>
-        <p class="lead-msg" role="alert" hidden></p>
-        <button class="btn btn-signal btn-block" type="submit">가입 상담 신청하기${ico('arrow')}</button>
-      </form>
+      <div class="apply-card">
+        <p><b>상담할 때 알려 주세요</b></p>
+        <ul class="direct-tips"><li>운행할 차량(오토바이·다마스·라보·1톤 용달)</li><li>인성 프로그램 사용 경험(처음·다른 회사에서 사용 중)</li><li>활동하고 싶은 지역과 시간대</li></ul>
+        <div class="direct-cta">${kakao}<a class="btn btn-line btn-block" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone} 전화 상담</a></div>
+      </div>
     </div></section>`,
     `<section class="sec" id="faq"><div class="wrap faq-grid"><div class="sec-hd sec-hd-left"><p class="eyebrow">FAQ</p><h2>기사 가입 자주 묻는 질문</h2><p class="sec-lead">더 궁금한 점은 카카오톡 채널 ‘퀵서비스다’로 물어보세요.</p></div><div>${faqList(RECRUIT_FAQ, { id: 'faq-recruit' })}</div></div></section>`,
   ].join('\n');
@@ -585,21 +571,16 @@ export function privacyBody(u, raw) {
     const start = text.indexOf(h, pos); const next = i < H.length - 1 ? text.indexOf(H[i + 1], start + h.length) : text.length;
     pos = next; return { h, body: text.slice(start + h.length, next).trim() };
   });
-  return legalWrap(u, '개인정보처리방침', 'privacy/', `<p>${esc(intro)}</p><nav class="legal-toc"><ol>${secs.map((s, i) => `<li><a href="#p${i + 1}">${esc(s.h.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}<li><a href="#p10">홈페이지 문의 접수와 방문 통계</a></li></ol></nav>
+  return legalWrap(u, '개인정보처리방침', 'privacy/', `<p>${esc(intro)}</p><nav class="legal-toc"><ol>${secs.map((s, i) => `<li><a href="#p${i + 1}">${esc(s.h.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}<li><a href="#p10">홈페이지 방문 통계</a></li></ol></nav>
     ${secs.map((s, i) => `<h2 id="p${i + 1}">${esc(s.h)}</h2>${paras(s.body.replace(/\s-(?=[가-힣])/g, '\n- ').replace(/ ([가-다])\. /g, '\n$1. ')).replace(/\n/g, '<br>')}`).join('')}
 
-    <h2 id="p10">10. 홈페이지 문의 접수와 방문 통계(퀵서비스다.kr)</h2>
-    <p>홈페이지의 요금 문의·기업 월 정산 상담·기사 가입 상담 신청 양식으로 남긴 정보는 아래와 같이 처리합니다.</p>
+    <h2 id="p10">10. 홈페이지 방문 통계(퀵서비스다.kr)</h2>
+    <p>홈페이지에는 요금 문의·상담 신청 양식이 없으며 이름·연락처 같은 개인정보를 받지 않습니다. 문의와 접수는 전화(${SITE.phone}), 카카오톡 채널, 온라인 접수 페이지로 바로 연결됩니다.</p>
     <ul>
-      <li><b>수집 항목</b> — 요금 문의: [필수] 연락처, 출발지·도착지(동 이름) / [선택] 이름, 보낼 물건·대략 무게·보낼 시간·왕복 여부, 메모. 기업 월 정산 상담: [필수] 회사명, 연락처 / [선택] 담당자 이름, 한 달 예상 이용 금액, 문의 내용. 기사 가입 상담: [필수] 연락처, 운행할 차량 / [선택] 이름, 인성 프로그램 사용 경험, 활동 지역, 문의 내용.</li>
-      <li><b>함께 기록되는 정보</b> — 접수한 페이지 주소, 같은 방문의 유입 경로(검색·직접 방문 등), 반복 접수를 막기 위한 접속 정보의 요약값(IP 주소 원문은 저장하지 않습니다).</li>
-      <li><b>이용 목적</b> — 요금 안내, 배차 상담, 기업 신용 거래(월 정산) 상담 연락, 기사 가입 절차·교육 안내 연락. 이 밖의 목적으로 쓰지 않습니다.</li>
-      <li><b>보유 기간</b> — 접수일로부터 1년이 지나면 지웁니다. 이용자가 삭제를 요청하면 지체 없이 지웁니다.</li>
-      <li><b>보관 위치(국외 이전)</b> — 홈페이지 서버를 운영하는 Railway Corp.(미국)의 클라우드 서버에 접수할 때 전송되어 보관됩니다. 새 문의 알림을 켠 경우 접수 내용이 알림 메신저로 함께 전달됩니다.</li>
-      <li><b>동의를 거부할 권리</b> — 동의하지 않을 수 있으며, 이 경우 전화(${SITE.phone})나 카카오톡 채널로 문의하실 수 있습니다.</li>
       <li><b>방문 통계</b> — 홈페이지는 쿠키 없이 브라우저 탭마다 임시 번호를 만들어 유입 경로, 본 페이지, 문의 버튼 클릭만 기록합니다(IP 주소 저장 없음). 이와 별도로 Google 애널리틱스와 네이버 애널리틱스가 각 회사의 쿠키로 방문 통계를 수집하며, 브라우저 설정에서 쿠키를 거부할 수 있습니다.</li>
+      <li><b>이전에 받은 정보</b> — 2026년 11월 30일부터 12월 16일까지 홈페이지 양식으로 받은 정보는 접수일로부터 1년이 지나면 지우고, 삭제를 요청하면 지체 없이 지웁니다.</li>
     </ul>
-    <p class="muted">10항 추가: 2026년 11월 30일 · 기사 가입 상담 추가: 2026년 12월 2일</p>
+    <p class="muted">10항 추가: 2026년 11월 30일 · 홈페이지 접수 양식 폐지: 2026년 12월 16일</p>
     <p class="muted">시행일자: 2021년 10월 14일(Ver 1.0)</p>`);
 }
 export function termsBody(u, raw) {
