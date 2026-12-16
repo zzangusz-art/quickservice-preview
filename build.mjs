@@ -141,8 +141,8 @@ const CORE_MOD = '2026-12-07';
   const out = 'index.html', url = pageUrl(out);
   const homeFaq = FAQ.filter(f => f.pages.includes('home'));
   emit({ out, pri: '1.0', mod: [lastPost, ASOF, CORE_MOD].sort().pop(), bodyClass: 'home',
-    title: '퀵서비스다 | 서울퀵·인천퀵·경기퀵·다마스퀵·지방퀵 24시', // 2026-12-14: 홈은 상호를 앞에(브랜드 검색), 핵심 퀵 검색어 뒤. 32자 이내(H1·스키마는 긴 설명 유지)
-    description: '퀵서비스다는 서울퀵·인천퀵·경기퀵을 24시간 접수합니다. 오토바이퀵 8,000원, 다마스퀵 20,000원부터, 지방퀵은 KTX·항공 연계로 당일 배송합니다.',
+    title: '퀵서비스다 | 오토바이퀵·다마스퀵·라보퀵·당일퀵·지방퀵', // 2026-12-16: 홈은 상호를 앞에(브랜드 검색), 차량·배송 방식 퀵 검색어 뒤(24시 뺌, 지역 퀵은 설명·/area/). 32자 이내(H1·스키마는 긴 설명 유지)
+    description: '퀵서비스다는 서울퀵·인천퀵·경기퀵을 접수합니다. 오토바이퀵 8,000원, 다마스퀵 20,000원부터 라보퀵까지, 지방퀵은 KTX·항공 연계 당일퀵으로 보냅니다.',
     schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: '퀵서비스다 — 서울·경기·인천 퀵서비스와 전국 화물운송', description: '오토바이 퀵부터 25톤 화물, KTX·항공 연계배송까지 24시간 접수' }), S.faqPage(homeFaq, url)),
     body: u => homeBody(u, posts) });
 }
