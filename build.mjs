@@ -134,7 +134,7 @@ const naverPosts = await (async () => {
 })();
 
 // 홈·서비스·FAQ 본문을 손본 날(사이트맵 lastmod). 본문을 실제로 고쳤을 때만 올린다
-const CORE_MOD = '2026-12-07';
+const CORE_MOD = '2026-12-16'; // 12-16: 제목 24시 정리·FAQ 한 쪽에 하나·접수 양식 폐지
 
 // ── 홈 ──
 {
@@ -158,13 +158,13 @@ for (const s of SERVICES) {
 
 // ── 안내 페이지 ──
 const info = [
-  { id: 'pricing', out: 'pricing/index.html', name: '요금 안내', render: P.pricing, pri: '0.9', mod: '2026-12-07',
+  { id: 'pricing', out: 'pricing/index.html', name: '요금 안내', render: P.pricing, pri: '0.9', mod: '2026-12-16',
     title: '퀵 요금표·퀵비용, 오토바이 8,000원부터 | 퀵서비스다',
     description: '퀵비용은 오토바이퀵 8,000원, 다마스퀵 20,000원, 1톤 용달 40,000원부터, 지방퀵은 25,000원부터입니다. 할증·취소·왕복 기준 정리.' },
-  { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8', mod: '2026-12-07',
+  { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8', mod: '2026-12-16',
     title: '화물차 적재함 크기표, 다마스·1톤~25톤 | 퀵서비스다',
     description: '다마스 175×126cm, 1톤 270~285×160cm, 2.5톤 430cm, 5톤 620cm, 11톤 900cm. 톤수별 적재함 크기와 파레트 수 정리.' },
-  { id: 'business', out: 'business/index.html', name: '기업 고객', render: P.business, pri: '0.7',
+  { id: 'business', out: 'business/index.html', name: '기업 고객', render: P.business, pri: '0.7', mod: '2026-12-16',
     title: '기업퀵 월정산·세금계산서, 법인 물류 | 퀵서비스다',
     description: '기업퀵 월정산은 월 50만 원 이상 이용하는 법인·사업자가 한 달 이용액을 모아 정산하고 세금계산서를 받는 방식입니다. 수도권 당일부터 전국·제주까지.' },
 ];
@@ -178,14 +178,14 @@ for (const it of info) {
   const out = 'about/index.html', url = pageUrl(out);
   const t = '퀵서비스다 회사 소개, 화물운송주선 허가 업체'; // 상호를 앞에(브랜드 검색)
   const d = '퀵서비스다(QUICKEY SERVICE)는 화물자동차운송주선사업 허가 제90143호 업체입니다. 서울·인천·경기 퀵과 전국 화물을 24시간 접수합니다.';
-  emit({ out, section: 'about/', pri: '0.6', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, type: 'AboutPage' }), bc([['홈', ''], ['회사 소개', 'about/']])), body: u => P.about(u) });
+  emit({ out, section: 'about/', pri: '0.6', mod: '2026-12-16', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, type: 'AboutPage' }), bc([['홈', ''], ['회사 소개', 'about/']])), body: u => P.about(u) });
 }
 {
   // 기사모집: 검색어 「퀵서비스 기사모집」「인성퀵 기사모집」
   const out = 'recruit/index.html', url = pageUrl(out);
   const t = '퀵서비스 기사모집·인성퀵 기사모집 | 퀵서비스다';
   const d = '오토바이·다마스·라보·1톤 퀵서비스 기사모집. 인성1로 배차하는 인성퀵 기사모집으로, 출근 없이 앱에서 오더를 고르고 배송 완료 후 바로 정산됩니다.';
-  emit({ out, section: 'recruit/', pri: '0.7', mod: '2026-12-02', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, modified: '2026-12-02' }), bc([['홈', ''], ['퀵서비스 기사모집', 'recruit/']]), S.faqPage(P.RECRUIT_FAQ, url)), body: u => P.recruit(u) });
+  emit({ out, section: 'recruit/', pri: '0.7', mod: '2026-12-16', title: t, description: d, schema: S.graph(S.organization(), S.website(), S.webpage({ url, title: t, description: d, modified: '2026-12-16' }), bc([['홈', ''], ['퀵서비스 기사모집', 'recruit/']]), S.faqPage(P.RECRUIT_FAQ, url)), body: u => P.recruit(u) });
 }
 {
   const out = 'faq/index.html', url = pageUrl(out);

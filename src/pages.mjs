@@ -460,7 +460,7 @@ export const RECRUIT_FAQ = [
   { cat: 'recruit', q: '1톤 용달로도 가입할 수 있나요?', a: '네. 다만 1톤 용달은 노란 번호판(영업용) 화물차를 가진 사업자만 가입할 수 있습니다. 차량 조건은 가입 상담 때 차량등록증을 보고 안내합니다.' },
   { cat: 'recruit', q: '인성퀵은 회사 이름인가요?', a: '인성퀵은 퀵 업계에서 많이 쓰는 인성데이타 배차 프로그램(인성1·인성2)으로 오더를 주고받는 퀵을 흔히 부르는 말입니다. 퀵서비스다는 인성 프로그램(메인 인성1)으로 배차하는 화물운송주선 허가 업체(제90143호)입니다.' },
   { cat: 'recruit', q: '정산은 언제 되나요?', a: '배송을 마치면 운행 요금이 바로 적립금으로 정산되고, 적립금은 원할 때 출금할 수 있습니다. 수수료와 정산 방식은 가입 상담 때 자세히 안내합니다.' },
-  { cat: 'recruit', q: '기사 가입 문의는 어디로 하나요?', a: '카카오톡 채널 ‘퀵서비스다’에서 1:1로 상담하거나, 이 페이지의 기사 가입 상담 양식에 연락처를 남기시면 됩니다. 전화는 [1661-7462](tel:16617462)입니다.' },
+  { cat: 'recruit', q: '기사 가입 문의는 어디로 하나요?', a: '카카오톡 채널 ‘퀵서비스다’에서 1:1로 상담하거나 전화 [1661-7462](tel:16617462)로 문의하시면 됩니다.' },
 ];
 export function recruit(u) {
   const crumbs = [{ name: '홈', href: '' }, { name: '퀵서비스 기사모집', href: 'recruit/' }];
@@ -641,8 +641,8 @@ export function blogPost(u, p) {
       ${p.html}
       ${p.faq.length ? `<section class="post-faq" aria-labelledby="pfq"><h2 id="pfq">자주 묻는 질문</h2>${faqList(p.faq.map(f => ({ q: f.q, a: f.a, cat: 'x' })), { id: 'pf' })}</section>` : ''}
       <aside class="post-cta">
-        <div><strong>${svc ? svc.name + ', 바로 접수하세요' : '보낼 물건이 있으신가요?'}</strong><p>출발·도착 동과 연락처를 남기시면 상담원이 거리와 차량을 확인해 전화로 확정 요금을 안내합니다. 24시간 접수.</p></div>
-        <div class="post-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><button class="btn btn-line" type="button" data-open="modalQuote">${ico('receipt')}요금 문의 남기기</button>${svc ? `<a class="btn btn-text" href="${u(svc.slug)}">${svc.name} 안내</a>` : ''}</div>
+        <div><strong>${svc ? svc.name + ', 바로 접수하세요' : '보낼 물건이 있으신가요?'}</strong><p>출발·도착 동과 물건을 알려 주시면 상담원이 거리와 차량을 확인해 확정 요금을 바로 안내합니다. 전화·카카오톡·온라인 접수 모두 됩니다.</p></div>
+        <div class="post-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><button class="btn btn-line" type="button" data-open="modalQuote">${ico('receipt')}요금 문의</button>${svc ? `<a class="btn btn-text" href="${u(svc.slug)}">${svc.name} 안내</a>` : ''}</div>
       </aside>
       <p class="post-tags">${p.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</p>
     </div>
