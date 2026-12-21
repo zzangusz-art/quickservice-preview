@@ -627,6 +627,18 @@ export function blogIndex(u, posts, cats, naver = []) {
   ].join('\n');
 }
 
+// 글 중간 문의 상자(2026-12-21, 미래애드원 postMidCta와 같은 방식): 소제목이 4개 이상이면 세 번째, 아니면 두 번째 소제목 앞.
+// AI가 매일 쓰는 글에도 빌드할 때 붙는다. 클릭은 GA4 placement 「ask-post-mid」
+function postMid(u, p, svc) {
+  const at = [...p.html.matchAll(/<h2[\s>]/g)].map(m => m.index);
+  if (at.length < 2) return p.html;
+  const pos = at[at.length >= 4 ? 2 : 1];
+  const box = p.category === '기업 물류'
+    ? inlineCta('post-mid', '자주 보내는 회사라면', '월 정산 거래는 전화 한 통으로 시작합니다. 보내는 구간과 횟수를 알려 주시면 정산 방식과 요금을 안내합니다.', `<a class="btn btn-text" href="${u('business/')}">기업 월 정산 자세히 보기</a>`)
+    : inlineCta('post-mid', '내 물건은 얼마일까요?', '출발·도착 동과 물건 크기·무게를 알려 주시면 맞는 차와 확정 요금을 먼저 안내합니다.', svc ? `<a class="btn btn-text" href="${u(svc.slug)}">${svc.name} 자세히 보기</a>` : '');
+  return p.html.slice(0, pos) + box + '\n' + p.html.slice(pos);
+}
+
 export function blogPost(u, p) {
   const crumbs = [{ name: '홈', href: '' }, { name: '물류 가이드', href: 'blog/' }, { name: p.title, href: `blog/${p.slug}/` }];
   const rel = p.related;
@@ -644,11 +656,11 @@ export function blogPost(u, p) {
   <div class="wrap post-grid-wrap">
     ${p.toc.length >= 3 ? `<nav class="post-toc" aria-label="글 목차"><p>목차</p><ol>${p.toc.map(t => `<li><a href="#${t.id}">${esc(t.t)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
     <div class="post-body prose">
-      ${p.html}
+      ${postMid(u, p, svc)}
       ${p.faq.length ? `<section class="post-faq" aria-labelledby="pfq"><h2 id="pfq">자주 묻는 질문</h2>${faqList(p.faq.map(f => ({ q: f.q, a: f.a, cat: 'x' })), { id: 'pf' })}</section>` : ''}
       <aside class="post-cta">
         <div><strong>${svc ? svc.name + ', 바로 접수하세요' : '보낼 물건이 있으신가요?'}</strong><p>출발·도착 동과 물건을 알려 주시면 상담원이 거리와 차량을 확인해 확정 요금을 바로 안내합니다. 전화·카카오톡·온라인 접수 모두 됩니다.</p></div>
-        <div class="post-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><button class="btn btn-line" type="button" data-open="modalQuote">${ico('receipt')}요금 문의</button>${svc ? `<a class="btn btn-text" href="${u(svc.slug)}">${svc.name} 안내</a>` : ''}</div>
+        <div class="post-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><a class="btn btn-line" href="${SITE.kakaoChat}" target="_blank" rel="noopener">${ico('chat')}카카오톡 문의</a>${svc ? `<a class="btn btn-text" href="${u(svc.slug)}">${svc.name} 자세히 보기</a>` : ''}</div>
       </aside>
       <p class="post-tags">${p.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</p>
     </div>

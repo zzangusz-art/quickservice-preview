@@ -219,10 +219,10 @@ export function subHero(p, u, { eyebrow, h1, lead, crumbs, aside = '', cta = '' 
 
 // 표·답을 읽은 바로 그 자리에서 묻게 하는 버튼(2026-12-21). 네이버에서 FAQ·서비스·요금 쪽으로 들어온 방문(11/23~12/20 약 100회)은
 // 문의 행동이 거의 0이고 홈은 14% — 정보만 보고 나가는 방문자에게 「내 경우」를 바로 묻게 한다. 한 쪽에 하나만 둔다
-export function inlineCta(id, title, text) {
+export function inlineCta(id, title, text, extra = '') {
   return `<aside class="inline-cta" id="ask-${id}" aria-label="바로 문의">
   <p class="inline-cta-t"><b>${title}</b>${text}</p>
-  <div class="inline-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><a class="btn btn-line" href="${SITE.kakaoChat}" target="_blank" rel="noopener">${ico('chat')}카카오톡 문의</a></div>
+  <div class="inline-cta-act"><a class="btn btn-signal" href="tel:${SITE.tel}">${ico('phone')}${SITE.phone}</a><a class="btn btn-line" href="${SITE.kakaoChat}" target="_blank" rel="noopener">${ico('chat')}카카오톡 문의</a>${extra}</div>
 </aside>`;
 }
 

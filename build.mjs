@@ -134,7 +134,7 @@ const naverPosts = await (async () => {
 })();
 
 // 홈·서비스·FAQ 본문을 손본 날(사이트맵 lastmod). 본문을 실제로 고쳤을 때만 올린다
-const CORE_MOD = '2026-12-16'; // 12-16: 제목 24시 정리·FAQ 한 쪽에 하나·접수 양식 폐지
+const CORE_MOD = '2026-12-21'; // 12-16: 제목 24시 정리·FAQ 한 쪽에 하나·접수 양식 폐지 / 12-21: 표 뒤 문의 상자·요금 쪽 소제목
 
 // ── 홈 ──
 {
@@ -158,10 +158,10 @@ for (const s of SERVICES) {
 
 // ── 안내 페이지 ──
 const info = [
-  { id: 'pricing', out: 'pricing/index.html', name: '요금 안내', render: P.pricing, pri: '0.9', mod: '2026-12-16',
+  { id: 'pricing', out: 'pricing/index.html', name: '요금 안내', render: P.pricing, pri: '0.9', mod: CORE_MOD,
     title: '퀵 요금표·퀵비용, 오토바이 8,000원부터 | 퀵서비스다',
     description: '퀵비용은 오토바이퀵 8,000원, 다마스퀵 20,000원, 1톤 용달 40,000원부터, 지방퀵은 25,000원부터입니다. 할증·취소·왕복 기준 정리.' },
-  { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8', mod: '2026-12-16',
+  { id: 'vehicles', out: 'vehicles/index.html', name: '차량 제원', render: P.vehicles, pri: '0.8', mod: CORE_MOD,
     title: '화물차 적재함 크기표, 다마스·1톤~25톤 | 퀵서비스다',
     description: '다마스 175×126cm, 1톤 270~285×160cm, 2.5톤 430cm, 5톤 620cm, 11톤 900cm. 톤수별 적재함 크기와 파레트 수 정리.' },
   { id: 'business', out: 'business/index.html', name: '기업 고객', render: P.business, pri: '0.7', mod: '2026-12-16',
