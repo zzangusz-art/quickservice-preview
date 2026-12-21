@@ -1067,3 +1067,10 @@ a.area-chip:hover { background: var(--sky-100); border-color: var(--sky-500); }
 /* 바로 연결 버튼(요금 문의·월 정산·기사 가입) — 2026-12-16 양식 대신 */
 .direct-cta { display: grid; gap: 8px; margin: 6px 0 12px; }
 .direct-tips { margin: 8px 0 14px; padding-left: 1.2em; color: var(--ink-600, #334); line-height: 1.8; }
+
+/* 표·답 바로 뒤 문의 버튼(2026-12-21) */
+.inline-cta { margin: 24px 0; padding: 16px 18px; border: 1px solid var(--line-strong); border-left: 4px solid var(--signal); border-radius: var(--radius); background: #FFFAEB; display: grid; gap: 12px; }
+.inline-cta-t { margin: 0; color: var(--ink-700); line-height: 1.65; }
+.inline-cta-t b { display: block; color: var(--ink-900); font-size: 1.05em; margin-bottom: 2px; }
+.inline-cta-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.inline-cta-act .btn { flex: 1 1 160px; justify-content: center; }
