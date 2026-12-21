@@ -5522,7 +5522,9 @@
       "퀵 보낼 때 포장"
     ],
     "service": "",
-    "status": "todo"
+    "status": "done",
+    "slug": "quick-packing-tips",
+    "date": "2026-12-22"
   },
   {
     "id": "quick-damage-compensation",
