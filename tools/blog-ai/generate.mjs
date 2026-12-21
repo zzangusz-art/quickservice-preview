@@ -1,4 +1,4 @@
-// 퀵서비스다 물류 가이드 — AI 글 자동 작성기 (GitHub Actions가 월·수·금 09:23 KST 실행. 실제 배송 사례가 있으면 사례 글이 먼저)
+// 퀵서비스다 물류 가이드 — AI 글 자동 작성기 (GitHub Actions가 매일 09:23·15:23 KST 실행, 하루 1편. 실제 배송 사례가 있으면 사례 글이 먼저)
 // 사용:
 //   node tools/blog-ai/generate.mjs              다음 주제 1편 작성 → 검증 통과 시 content/blog/<slug>.md 로 발행
 //   node tools/blog-ai/generate.mjs --count 3    3편 연속 작성
@@ -6,6 +6,7 @@
 //   node tools/blog-ai/generate.mjs --check      API 호출 없이 기존 글 전체를 같은 검증기로 검사
 //   node tools/blog-ai/generate.mjs --facts      글에 쓸 수 있는 사실 목록 출력(사람이 직접 쓸 때)
 //   node tools/blog-ai/generate.mjs --weekly     예약 실행용: 사례가 없으면 금요일 회차만 써서 주 1편(사례가 있으면 월·수·금 주 3편까지). 2026-12-07 비슷한 글이 쌓여 색인이 빠진 뒤 주 2편에서 줄임
+//   node tools/blog-ai/generate.mjs --daily      예약 실행용(2026-12-21~): 오늘 날짜 글이 없을 때만 1편. 미리 써 둔 예약 글이 있는 날은 쉼. 두 번째 회차는 첫 회차가 실패했을 때만 씀
 //   node tools/blog-ai/generate.mjs --dry-run    API 호출 없이 다음에 쓸 글(사례·주제)만 출력
 //   node tools/blog-ai/generate.mjs --check-key  글을 쓰지 않고 API 키가 작동하는지만 확인(모델 목록 조회 + 같은 옵션으로 16토큰 호출 1번)
 // 실제 배송 사례: content/cases/*.json(작성법은 content/cases/README.md). 사례에 적힌 사실만 쓰고 지어내지 않는다.
@@ -317,6 +318,7 @@ async function refillTopics(client, system, topics, posts) {
 - 아래 기존 주제·글과 겹치지 않을 것
 - [사실 목록]만으로 정확하게 쓸 수 있을 것(목록에 없는 숫자가 필요한 주제는 제외)
 - 카테고리(${BLOG_CATEGORIES.join(', ')})를 고르게 섞고, 지역 이름만 바꾼 비슷한 주제는 내지 않을 것
+- 제목에 지역(시·구·동) 이름을 넣지 말 것. 기존 글과 같은 질문을 말만 바꾼 주제도 내지 말 것(하루 1편씩 나가므로 겹치면 검색 평가가 떨어짐)
 - 사람들이 실제로 검색하는 질문 형태
 
 기존 주제·글:
@@ -374,7 +376,10 @@ async function main() {
     const queued = posts.filter(p => `${p.date} ${p.time || '00:00'}` > nowKST);
     // 미리 써 둔 글은 월·금에 나가므로, 11/14 이후 수요일 회차에 실제 사례가 있으면 사례 글은 쓴다
     const caseDay = flag('--weekly') && nowKST >= '2026-11-14' && new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date()) === 'Wed' && loadCases().length > 0;
-    if (queued.length && !flag('--force') && !caseDay) {
+    if (flag('--daily')) { // 하루 1편: 날짜가 오늘인 글(예약 글 포함)이 있으면 쉰다. 다른 날 예약 글은 막지 않는다
+      const day = nowKST.slice(0, 10), has = posts.find(p => p.date === day);
+      if (has && !flag('--force')) { console.log(`오늘(${day}) 글이 이미 있어 AI 글 작성을 건너뜁니다: ${has.slug}`); return; }
+    } else if (queued.length && !flag('--force') && !caseDay) {
       console.log(`예약 글 ${queued.length}편이 남아 있어 AI 글 작성을 건너뜁니다(마지막 예약: ${queued.map(p => p.date + ' ' + (p.time || '')).sort().pop()}). 강제로 쓰려면 --force`);
       return;
     }
