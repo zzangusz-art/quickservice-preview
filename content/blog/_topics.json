@@ -5537,7 +5537,9 @@
       "퀵 손해배상"
     ],
     "service": "",
-    "status": "todo"
+    "status": "done",
+    "slug": "quick-damage-compensation",
+    "date": "2026-12-23"
   },
   {
     "id": "quick-items-refused",
