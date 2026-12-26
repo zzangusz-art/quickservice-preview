@@ -5552,7 +5552,9 @@
       "퀵 보낼 수 없는 물건"
     ],
     "service": "",
-    "status": "todo"
+    "status": "done",
+    "slug": "quick-items-refused",
+    "date": "2026-12-26"
   },
   {
     "id": "contract-documents-quick",
